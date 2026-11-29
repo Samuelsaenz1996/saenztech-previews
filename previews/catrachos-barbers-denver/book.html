@@ -7,7 +7,7 @@
 <meta name="description" content="Book your haircut, beard or kids cut at Catrachos Barbershop, Denver. Pick your barber and time in under a minute.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3bc5fade">
+<link rel="stylesheet" href="style.css?v=1021faaf">
 <meta name="theme-color" content="#0a0c11">
 <link rel="manifest" href="manifest.webmanifest" id="mf">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -123,8 +123,14 @@ function summary(){
   document.getElementById('tot').textContent = '$'+(reward?Math.max(tot-5,0):tot)+(sv.some(s=>s.from)?'+':'');
   document.getElementById('disc').innerHTML = (S.rw && S.rw.member && !S.rw.new ? (S.rw.stamps >= S.rw.needed ? L('Free cut ready — tell your barber.','Corte gratis listo — díselo a tu barbero.') : L(`This visit adds a stamp (${S.rw.stamps + 1}/${S.rw.needed}).`,`Esta visita suma un sello (${S.rw.stamps + 1}/${S.rw.needed}).`)) : reward ? L('Includes $5 first-visit reward (new customers).','Incluye $5 de recompensa de primera visita (clientes nuevos).') : L('Join rewards on the last step for $5 off your first visit.','Únete a recompensas en el último paso: $5 menos en tu primera visita.')) + ' ' + L('Cash only.','Solo efectivo.');
 }
+function toSteps(){
+  const hdr = document.querySelector('header'), bar = document.getElementById('bar');
+  const y = bar.getBoundingClientRect().top + window.scrollY - (hdr ? hdr.offsetHeight : 0) - 10;
+  window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+}
 stage.addEventListener('click', e => {
   const o = e.target.closest('.opt'); if (!o || o.disabled) return;
+  if (o.dataset.b && S.step === 1) { S.barber = o.dataset.b; S.time = null; S.slots = null; S.step = 2; if (S.date) loadSlots(); else render(); toSteps(); return; }
   if (o.dataset.s) { S.svcs = toggleService(S.svcs, o.dataset.s); S.time=null; S.slots=null; }
   if (o.dataset.b) { S.barber = o.dataset.b; S.time=null; S.slots=null; }
   if (o.dataset.d) { S.date = o.dataset.d; S.time = null; loadSlots(); return; }
@@ -161,7 +167,7 @@ document.getElementById('next').addEventListener('click', async () => {
     S.step++;
     if (S.step===2 && S.date && !S.slots) { loadSlots(); }
     else render();
-    window.scrollTo({top:document.querySelector('.booker').offsetTop-90});
+    toSteps();
     return;
   }
   const n = stage.querySelector('#fn').value.trim(), p = stage.querySelector('#fp').value.replace(/\D/g,''), em = stage.querySelector('#fe').value.trim(), er = stage.querySelector('#ferr');

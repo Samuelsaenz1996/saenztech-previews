@@ -225,3 +225,9 @@ dialog .x{float:right;background:none;border:0;color:#fff;font-size:30px;min-wid
 .fstat .punch b{font-size:10px}
 @media (display-mode: standalone){ .hide-in-app{display:none!important} }
 .myr .punch b.free,.fstat .punch b.free{font-size:8px;letter-spacing:-.02em}
+@media(max-width:600px){
+  body[data-page=book] .sticky-cta{display:none}
+  body[data-page=book]{padding-bottom:0}
+  body[data-page=book] #nav{position:sticky;bottom:0;z-index:30;margin:16px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(10,12,17,.96);border-top:3px solid var(--red)}
+}
+@media(max-width:600px){.stepbar{flex-wrap:nowrap;gap:4px;margin-bottom:14px}.stepbar>span{min-width:0;padding:8px 6px;font-size:12px;line-height:1.2;text-align:center}}
