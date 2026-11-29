@@ -53,6 +53,9 @@ const ERR = {
   not_enough_stamps: ['Not enough stamps for a free cut yet.', 'Aún no tiene suficientes sellos para un corte gratis.'],
   note_required: ['Add a reason for the change.', 'Escribe el motivo del cambio.'],
   bad_amount: ['That change would put stamps below zero or is too big.', 'Ese cambio deja los sellos bajo cero o es muy grande.'],
+  schedule_empty: ['Pick at least one work day.', 'Escoge al menos un día de trabajo.'],
+  bad_hours: ['Each day must end after it starts.', 'Cada día debe terminar después de empezar.'],
+  bad_time: ['That time already passed.', 'Esa hora ya pasó.'],
   bad_status: ['That person was already moved — refreshing.', 'Esa persona ya se movió — actualizando.'],
   network: ["We couldn't reach the shop's system. Check your connection and try again.", 'No pudimos conectar. Revisa tu conexión e intenta de nuevo.']
 };
