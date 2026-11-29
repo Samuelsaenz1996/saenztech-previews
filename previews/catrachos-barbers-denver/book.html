@@ -124,9 +124,12 @@ function summary(){
   document.getElementById('disc').innerHTML = (S.rw && S.rw.member && !S.rw.new ? (S.rw.stamps >= S.rw.needed ? L('Free cut ready — tell your barber.','Corte gratis listo — díselo a tu barbero.') : L(`This visit adds a stamp (${S.rw.stamps + 1}/${S.rw.needed}).`,`Esta visita suma un sello (${S.rw.stamps + 1}/${S.rw.needed}).`)) : reward ? L('Includes $5 first-visit reward (new customers).','Incluye $5 de recompensa de primera visita (clientes nuevos).') : L('Join rewards on the last step for $5 off your first visit.','Únete a recompensas en el último paso: $5 menos en tu primera visita.')) + ' ' + L('Cash only.','Solo efectivo.');
 }
 function toSteps(){
-  const hdr = document.querySelector('header'), bar = document.getElementById('bar');
-  const y = bar.getBoundingClientRect().top + window.scrollY - (hdr ? hdr.offsetHeight : 0) - 10;
-  window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  // wait for the new step to be laid out, then bring the step bar just under the sticky header
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const hdr = document.querySelector('header'), bar = document.getElementById('bar');
+    const y = bar.getBoundingClientRect().top + window.scrollY - (hdr ? hdr.offsetHeight : 0) - 10;
+    try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch(e) { window.scrollTo(0, Math.max(0, y)); }
+  }));
 }
 stage.addEventListener('click', e => {
   const o = e.target.closest('.opt'); if (!o || o.disabled) return;
