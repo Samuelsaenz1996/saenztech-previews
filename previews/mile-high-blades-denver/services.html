@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Services & Prices · Mile High Blades</title>
+<meta name="description" content="Haircuts, beards, kids cuts, designs and facemasks at Mile High Blades, Denver. See prices and book online.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2cad0fee">
+<meta name="theme-color" content="#0a0c11">
+<link rel="manifest" href="manifest.webmanifest" id="mf">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Mile High Blades">
+<script>(function(){try{var m=location.search.match(/[?&]shop=([a-z0-9-]+)/),s=m?m[1]:sessionStorage.getItem('mhb-shop');if(s==='milehighblades-demo')document.getElementById('mf').href='manifest-demo.webmanifest'}catch(e){}})()</script>
+</head>
+<body data-page="services">
+<script src="data.js?v=2d5567ee"></script>
+<section class="phead"><div class="wrap">
+  <p class="eyebrow"><span lang="en">Services & prices</span><span lang="es">Servicios y precios</span></p>
+  <h1><span lang="en">Every cut, finished right.</span><span lang="es">Cada corte, bien terminado.</span></h1>
+  <p class="lead"><span lang="en">Pay at the shop. Walk-ins welcome; appointments get the chair at their time.</span><span lang="es">Pagas en la barbería. Bienvenidos sin cita; las citas tienen la silla a su hora.</span></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="grid g2" id="list"></div>
+  <p class="note" style="margin-top:18px"><span lang="en">Times are approximate. Design pricing depends on detail; your barber will confirm before starting.</span><span lang="es">Los tiempos son aproximados. El precio del diseño depende del detalle; tu barbero lo confirma antes de empezar.</span></p>
+</div></section>
+
+<section class="band alt"><div class="wrap split">
+  <div>
+    <h2><span lang="en">Bring the kids.</span><span lang="es">Trae a los niños.</span></h2>
+    <p class="lead"><span lang="en">We're a family shop. Book back-to-back slots for you and your son, or check each of you into the line.</span><span lang="es">Somos una barbería familiar. Reserva dos turnos seguidos para ti y tu hijo, o registra a cada uno en la fila.</span></p>
+    <div class="cta" style="justify-content:flex-start"><a class="btn primary" href="book.html"><span lang="en">Book now</span><span lang="es">Reservar</span></a><button class="btn ghost" data-join type="button"><span lang="en">Join the line</span><span lang="es">Unirme a la fila</span></button></div>
+  </div>
+  <div class="card"><h3><span lang="en">Good to know</span><span lang="es">Bueno saber</span></h3>
+    <ul class="muted" style="padding-left:18px;margin:0;display:grid;gap:8px">
+      <li><span lang="en">Running late? Call us at (720) 628-2481.</span><span lang="es">¿Vas tarde? Llámanos al (720) 628-2481.</span></li>
+      <li><span lang="en">Add a design to any cut, from $5.</span><span lang="es">Agrega un diseño a cualquier corte, desde $5.</span></li>
+      <li><span lang="en">Rewards members get $5 off their first visit.</span><span lang="es">Los miembros de recompensas tienen $5 de descuento en su primera visita.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<script src="app.js?v=e7772ef7"></script>
+
+<script>
+ready.then(() => {
+const ic = {cut:'<path d="M6 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm0 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8.5 8.5 20 20M8.5 15.5 20 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
+beard:'<path d="M5 6c0 9 3 14 7 14s7-5 7-14M8 13c2 1 6 1 8 0" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
+kids:'<circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
+design:'<path d="M4 18c3-6 5-6 8 0s5 6 8 0M4 10c3-6 5-6 8 0s5 6 8 0" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
+mask:'<path d="M4 9c0-3 4-5 8-5s8 2 8 5v3c0 5-4 8-8 8s-8-3-8-8z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 11h2M14 11h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
+document.getElementById('list').innerHTML = SERVICES.map(s => `<article class="card">
+ <div class="icon"><svg viewBox="0 0 24 24">${ic[s.id]}</svg></div>
+ <div class="svc"><div><h3>${L(s.en,s.es)}</h3><span class="meta">~${s.mins} min${s.addon?' · '+L('add-on','adicional'):''}</span></div><span class="price">${money(s)}</span></div>
+ <p class="muted" style="margin:10px 0 16px">${L(s.den,s.des)}</p>
+ <a class="btn ghost sm" href="book.html#${s.id}">${L('Book this','Reservar esto')} →</a></article>`).join('');
+});
+</script>
+
+</body>
+</html>

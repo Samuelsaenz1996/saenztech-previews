@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visit · Mile High Blades Denver</title>
+<meta name="description" content="Mile High Blades, 2922 W Jewell Ave, Denver CO 80219. Hours, directions, phone and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2cad0fee">
+<meta name="theme-color" content="#0a0c11">
+<link rel="manifest" href="manifest.webmanifest" id="mf">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Mile High Blades">
+<script>(function(){try{var m=location.search.match(/[?&]shop=([a-z0-9-]+)/),s=m?m[1]:sessionStorage.getItem('mhb-shop');if(s==='milehighblades-demo')document.getElementById('mf').href='manifest-demo.webmanifest'}catch(e){}})()</script>
+</head>
+<body data-page="visit">
+<script src="data.js?v=2d5567ee"></script>
+<section class="phead"><div class="wrap">
+  <p class="eyebrow"><span lang="en">Visit</span><span lang="es">Visítanos</span></p>
+  <h1><span lang="en">On Jewell, open every day.</span><span lang="es">Sobre la Jewell, abiertos todos los días.</span></h1>
+</div></section>
+<section class="band"><div class="wrap grid g2">
+  <div class="card" style="padding:28px">
+    <h3><span lang="en">Find us</span><span lang="es">Encuéntranos</span></h3>
+    <p class="lead" style="margin-bottom:6px">2922 W Jewell Ave<br>Denver, CO 80219</p>
+    <p class="muted"><span lang="en">On W Jewell Ave, just west of Federal Blvd.</span><span lang="es">Sobre la W Jewell Ave, justo al oeste de la Federal.</span></p>
+    <div class="cta" style="justify-content:flex-start"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=2922+W+Jewell+Ave+Denver+CO+80219"><span lang="en">Get directions</span><span lang="es">Cómo llegar</span></a><a class="btn ghost" href="tel:+17206282481">(720) 628-2481</a></div>
+    <p><span class="tape red"><span lang="en">Walk-ins welcome</span><span lang="es">Bienvenidos sin cita</span></span></p>
+    <h3 style="margin-top:12px"><span lang="en">Hours</span><span lang="es">Horario</span></h3>
+    <table><tbody id="hrs"></tbody></table>
+  </div>
+  <div class="card" style="padding:28px">
+    <h3><span lang="en">Send us a message</span><span lang="es">Mándanos un mensaje</span></h3>
+    <p class="muted"><span lang="en">Group bookings, events, weddings or questions — we'll get back to you.</span><span lang="es">Grupos, eventos, bodas o preguntas — te respondemos.</span></p>
+    <form id="msg" novalidate>
+      <div class="row2"><div class="field"><label for="mn"><span lang="en">Name</span><span lang="es">Nombre</span></label><input id="mn" autocomplete="name"></div>
+      <div class="field"><label for="mp"><span lang="en">Phone or email</span><span lang="es">Teléfono o correo</span></label><input id="mp" autocomplete="email"></div></div>
+      <div class="field"><label for="mt"><span lang="en">Message</span><span lang="es">Mensaje</span></label><textarea id="mt" rows="5"></textarea></div>
+      <p class="err" id="merr" hidden></p>
+      <button class="btn primary"><span lang="en">Send</span><span lang="es">Enviar</span></button>
+    </form>
+    <div id="mok" hidden class="ok"><div class="big">✓</div><h3><span lang="en">Got it — talk soon.</span><span lang="es">Recibido — hablamos pronto.</span></h3></div>
+  </div>
+</div></section>
+
+<script src="app.js?v=e7772ef7"></script>
+
+<script>
+{
+ready.then(() => { document.getElementById('hrs').innerHTML = hoursRows(); });
+const f = document.getElementById('msg');
+f.addEventListener('submit', e => { e.preventDefault();
+  const ok = ['mn','mp','mt'].every(id => f.querySelector('#'+id).value.trim());
+  const er = document.getElementById('merr');
+  if (!ok) { er.hidden=false; er.textContent = lang()==='es'?'Completa todos los campos.':'Please fill in every field.'; return; }
+  f.hidden = true; document.getElementById('mok').hidden = false; });
+}
+</script>
+
+</body>
+</html>

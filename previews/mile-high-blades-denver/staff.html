@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barber Dashboard · Mile High Blades</title>
+<meta name="description" content="Mile High Blades staff dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2cad0fee">
+<meta name="theme-color" content="#0a0c11">
+<link rel="manifest" href="manifest.webmanifest" id="mf">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Mile High Blades">
+<script>(function(){try{var m=location.search.match(/[?&]shop=([a-z0-9-]+)/),s=m?m[1]:sessionStorage.getItem('mhb-shop');if(s==='milehighblades-demo')document.getElementById('mf').href='manifest-demo.webmanifest'}catch(e){}})()</script>
+</head>
+<body data-page="staff" data-chrome="none">
+<script src="data.js?v=2d5567ee"></script>
+<style>
+body{padding:0!important}
+.sb{min-height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.sb-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(3vw,14px);background:rgba(10,12,17,.96);border-bottom:3px solid var(--red)}
+.sb-top img{height:46px;transform:rotate(-6deg)}
+.sb-top b{font:400 20px "Archivo Black",sans-serif;margin-right:auto}
+.sb-top select{width:auto;min-height:44px;padding:8px 12px}
+.sb-main{padding:18px max(3vw,14px) 40px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+@media(max-width:1100px){.sb-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.appts{grid-column:1/-1}}
+@media(max-width:720px){.sb-main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:var(--r);padding:16px}
+.panel h2{font-size:22px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.panel h2 small{font:700 13px "Space Grotesk",sans-serif;color:var(--muted);text-transform:none}
+.callnext{width:100%;min-height:84px;font-size:24px;margin-bottom:14px}
+.item{border:2px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:10px;background:var(--bg)}
+.item.called{border-color:var(--red)}
+.item.in_chair{border-color:#fff}
+.item.mine{box-shadow:inset 5px 0 0 var(--red)}
+.item .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.item .hd b{font:400 19px "Archivo Black",sans-serif;text-transform:uppercase}
+.item .meta{font-size:13px;color:var(--muted);margin:4px 0 10px;display:flex;flex-wrap:wrap;gap:4px 10px}
+.badge{font-size:12px;font-weight:700;padding:2px 8px;border:2px solid var(--line);color:#d3d7df;white-space:nowrap}
+.badge.red{background:var(--red);border-color:var(--red);color:#fff}
+.badge.white{background:#fff;border-color:#fff;color:#000}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts .btn{min-height:44px;padding:0 14px;font-size:13px}
+.empty{color:var(--muted);font-weight:700;margin:6px 0}
+.login{max-width:420px;margin:12vh auto;padding:28px}
+.login img{width:160px;margin:0 auto 10px;transform:rotate(-6deg)}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.sum div{background:var(--bg);border:2px solid var(--line);padding:10px;text-align:center}
+.sum b{display:block;font:400 26px "Archivo Black",sans-serif}
+.sum span{font-size:12px;color:var(--muted);font-weight:700}
+.collect{font:400 64px/1 "Archivo Black",sans-serif;color:var(--red);text-align:center;margin:8px 0}
+.stamps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.stamps i{width:28px;height:28px;border-radius:50%;outline:2px dashed #596070;outline-offset:-2px}
+.stamps i.on{background:var(--red);outline:2px solid #fff}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:#000;font-weight:700;padding:12px 18px;z-index:200;box-shadow:6px 6px 0 var(--red)}
+.tabs{display:flex;gap:0;border:2px solid var(--line)}
+.tabs button{min-height:44px;padding:0 14px;background:transparent;color:#d3d7df;border:0;font:700 14px "Space Grotesk",sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--red);color:#fff}
+.cm{padding:18px max(3vw,14px) 40px;max-width:1200px;margin:0 auto}
+.tiles4{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media(max-width:900px){.tiles4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tiles4 button{background:var(--panel);border:2px solid var(--line);padding:14px 10px;text-align:left;color:inherit;cursor:pointer}
+.tiles4 button[aria-pressed=true]{border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+.tiles4 b{display:block;font:400 34px/1 "Archivo Black",sans-serif}
+.tiles4 span{font-size:13px;color:var(--muted);font-weight:700}
+.ctools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.ctools input{flex:1 1 260px;min-height:48px}
+.ctable{width:100%;border-collapse:collapse;background:var(--panel);border:2px solid var(--line)}
+.ctable th{text-align:left;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:10px;border-bottom:2px solid var(--line)}
+.ctable td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ctable tr.row{cursor:pointer}
+.ctable tr.row:hover td{background:rgba(255,255,255,.04)}
+.ctable td b{font-weight:700}
+.mini{display:inline-flex;gap:3px;vertical-align:middle}
+.mini i{width:10px;height:10px;border-radius:50%;outline:1.5px dashed #596070;outline-offset:-1.5px}
+.mini i.on{background:var(--red);outline:1.5px solid #fff}
+@media(max-width:720px){.ctable .hide-sm,.ctable .mini{display:none}.ctable td,.ctable th{padding:10px 8px}}
+.ctable .note{white-space:nowrap}
+.ctable td:nth-child(4){white-space:nowrap}
+.hist{max-height:220px;overflow:auto;border:2px solid var(--line);margin:6px 0 14px}
+.hist div{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line);font-size:14px}
+.hist div small{color:var(--muted)}
+.adj{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:end}
+.adj select,.adj input{min-height:46px}
+#co{max-width:min(620px,94vw)}
+.ov{padding:18px max(3vw,14px) 40px;max-width:1240px;margin:0 auto}
+.ov-now{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:var(--panel);border:2px solid var(--line);padding:12px 16px;margin-bottom:16px;font-weight:700}
+.ov-now .dot{width:10px;height:10px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 4px rgba(46,204,113,.2)}
+.ov-now span.n{font:400 22px "Archivo Black",sans-serif;margin-right:4px}
+.ov-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ov-head h1{font-size:clamp(24px,3.4vw,40px);line-height:1.05;margin:0}
+.ov-head h1 em{font-style:normal;color:var(--red)}
+.ov-head p{margin:6px 0 0;color:var(--muted);font-weight:700}
+.up{color:#2ecc71}.down{color:#ff8a8a}
+.seg{display:flex;border:2px solid var(--line)}
+.seg button{min-height:46px;padding:0 16px;background:transparent;color:#d3d7df;border:0;font:700 14px "Space Grotesk",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#000}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--panel);border:2px solid var(--line);padding:14px}
+.card b{display:block;font:400 34px/1 "Archivo Black",sans-serif}
+.card span{display:block;font-weight:700;margin-top:6px}
+.card small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.tip{background:#f2efe6;color:#111;padding:12px 16px;font-weight:700;margin-bottom:16px;border-left:8px solid var(--red)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--panel);border:2px solid var(--line);padding:16px}
+.box h2{font-size:20px;margin:0 0 4px}
+.box .sub{color:var(--muted);font-size:13px;font-weight:700;margin:0 0 12px}
+.hbar{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:10px;align-items:center;margin:8px 0;font-weight:700}
+.hbar .tr{height:14px;background:rgba(255,255,255,.07)}
+.hbar .fl{height:100%;background:var(--red)}
+.hbar .v{text-align:right;font-variant-numeric:tabular-nums}
+.hbar small{display:block;color:var(--muted);font-size:12px;font-weight:700}
+.vbars{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:18px}
+.vbars div{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.vbars i{display:block;width:100%;background:var(--red);min-height:2px;position:relative}
+.vbars i.top{background:#fff}
+.vbars em{font-style:normal;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.vbars span{font-size:11px;color:var(--muted);margin-top:6px;white-space:nowrap;font-weight:700}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.todo li:last-child{border-bottom:0}
+.todo button.lnk{background:none;border:0;color:#fff;font:700 15px "Space Grotesk",sans-serif;text-align:left;cursor:pointer;padding:0}
+.todo small{display:block;color:var(--muted);font-weight:700}
+.todo a.call{white-space:nowrap;border:2px solid var(--line);padding:6px 10px;color:#fff;text-decoration:none;font-weight:700;font-size:13px}
+.sch{padding:18px max(3vw,14px) 40px;max-width:1100px;margin:0 auto}
+.sch-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sch-head h1{font-size:clamp(24px,3.4vw,38px);margin:0}
+.sch-head select{width:auto;min-height:46px}
+.daystrip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:thin}
+.daystrip button{flex:0 0 auto;width:78px;min-height:84px;background:var(--panel);border:2px solid var(--line);color:#fff;cursor:pointer;font:700 13px "Space Grotesk",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px}
+.daystrip button b{font:400 22px/1 "Archivo Black",sans-serif}
+.daystrip button small{font-size:11px;color:var(--muted)}
+.daystrip button.off{opacity:.55}
+.daystrip button.off small{color:#ff8a8a}
+.daystrip button[aria-pressed=true]{border-color:#fff;background:var(--red)}
+.daystrip button[aria-pressed=true] small{color:#ffe1e5}
+.dayhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.dayhead h2{margin:0;font-size:22px}
+.dayhead p{margin:2px 0 0;color:var(--muted);font-weight:700}
+.slotline{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:stretch;margin:6px 0}
+.slotline .t{font-weight:700;padding-top:10px;font-variant-numeric:tabular-nums}
+.slotline .bk{border:2px solid var(--line);background:var(--bg);padding:10px 12px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.slotline .bk.phone{border-left:6px solid var(--blue)}
+.slotline .bk.web{border-left:6px solid var(--red)}
+.slotline .free{border:2px dashed #2f3440;color:var(--muted);padding:10px 12px;font-weight:700}
+.wk{display:grid;gap:8px}
+.wk .row{display:grid;grid-template-columns:120px 1fr 1fr;gap:10px;align-items:center;background:var(--bg);border:2px solid var(--line);padding:8px 12px}
+.wk .row.off select{opacity:.35}
+.wk select{min-height:44px}
+@media(max-width:600px){.wk .row{grid-template-columns:1fr 1fr}.wk .row label{grid-column:1/-1}}
+.svcpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.svcpick button{min-height:52px;background:var(--bg);border:2px solid var(--line);color:#fff;font:700 14px "Space Grotesk",sans-serif;cursor:pointer;text-align:left;padding:8px 10px}
+.svcpick button[aria-pressed=true]{border-color:#fff;background:var(--red)}
+.times{display:flex;flex-wrap:wrap;gap:6px;max-height:180px;overflow:auto;margin-bottom:10px}
+.times button{min-height:42px;padding:0 12px;background:var(--bg);border:2px solid var(--line);color:#fff;font:700 14px "Space Grotesk",sans-serif;cursor:pointer}
+.times button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.demo-bar{background:#f2efe6;color:#111;font-weight:700;font-size:13px;text-align:center;padding:6px}
+</style>
+
+<div class="sb">
+  <div id="app"></div>
+</div>
+<dialog id="co"><div class="in" id="coBody"></div></dialog>
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js?v=e7772ef7"></script>
+
+<script>
+ready.then(() => {
+const app = document.getElementById('app');
+const T = (en, es) => lang() === 'es' ? es : en;
+const money = c => '$' + (c / 100).toFixed(c % 100 ? 2 : 0);
+const ago = iso => { const m = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000)); return m < 1 ? T('just now','ahora') : `${m} min`; };
+const tm = iso => new Date(iso).toLocaleTimeString(lang()==='es'?'es-US':'en-US', { hour:'numeric', minute:'2-digit', timeZone: CFG.tz });
+const toast = m => { const t = document.getElementById('toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 3500); };
+const svcName = id => { const s = SERVICES.find(x => x.uuid === id || x.id === id); return s ? (lang()==='es' ? s.es : s.en) : ''; };
+const barberName = id => (BARBERS.find(b => (b.uuid || b.id) === id) || {}).name || '';
+const NEEDED = window.STAMPS_NEEDED || 10;
+
+/* ───────── session ───────── */
+const SES = { user:null, staff:null, me: store.get('mhb-me') || '', demo:false, queue:[], appts:[], stamps:{}, phones:{}, view:'today', ov:{ p:'today', d:null }, cq:'', cf:'all', clist:[], csum:null };
+const saveSession = s => store.set('mhb-session', JSON.stringify(s));
+const loadSession = () => { try { return JSON.parse(store.get('mhb-session') || 'null'); } catch(e) { return null; } };
+const jwtSub = t => { try { return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).sub; } catch(e) { return null; } };
+api.onUnauthorized = () => { if (!SES.demo) refreshSession().catch(signOut); };
+async function useSession(s){
+  api.token = s.access_token; SES.user = jwtSub(s.access_token);
+  const rows = await api.req(`staff?select=shop_id,role,barber_id,shop:shops(slug,name,is_demo)&user_id=eq.${SES.user}`);
+  SES.shops = (rows || []).map(r => ({ slug: r.shop && r.shop.slug, demo: r.shop && r.shop.is_demo, name: r.shop && r.shop.name })).filter(x => x.slug && (x.slug === 'milehighblades' || x.slug.startsWith('milehighblades-')));
+  const st = (rows || []).find(r => r.shop_id === window.SHOP_ID);
+  if (!st) throw new ApiError('not_allowed');
+  SES.staff = st;
+  if (!SES.me && st.barber_id) SES.me = st.barber_id;
+}
+async function refreshSession(){
+  const s = loadSession(); if (!s) throw new ApiError('bad_login');
+  const n = await api.auth('refresh_token', { refresh_token: s.refresh_token });
+  saveSession(n); api.token = n.access_token; return n;
+}
+function signOut(){ store.del('mhb-session'); api.token = null; Object.assign(SES, { user:null, staff:null, demo:false }); drawLogin(); }
+
+/* ───────── demo data (preview only) ───────── */
+const D = { seq: 10, now: Date.now() };
+function demoInit(){
+  const b = id => (BARBERS.find(x => x.id === id) || BARBERS[0]);
+  const cut = (SERVICES.find(s=>s.id==='cut')||SERVICES[0]), beard = (SERVICES.find(s=>s.id==='beard')||SERVICES[1]);
+  const m = n => new Date(Date.now() - n * 60000).toISOString();
+  SES.queue = [
+    { id:'q1', display_name:'Andrés M.', party_size:1, barber_pref:null, assigned_barber:b('jenn').uuid||'jenn', service_ids:[cut.uuid||cut.id], status:'in_chair', joined_at:m(40), started_at:m(12), customer_id:'c1', notify_sms:true, source:'kiosk' },
+    { id:'q2', display_name:'Kevin R.', party_size:1, barber_pref:null, assigned_barber:null, service_ids:[cut.uuid||cut.id], status:'waiting', joined_at:m(18), customer_id:'c2', notify_sms:true, source:'web' },
+    { id:'q3', display_name:'Daniel F.', party_size:1, barber_pref:b('cesar').uuid||'cesar', assigned_barber:null, service_ids:[cut.uuid||cut.id], status:'waiting', joined_at:m(11), customer_id:'c3', notify_sms:false, source:'kiosk' },
+    { id:'q4', display_name:'Brayan T.', party_size:1, barber_pref:null, assigned_barber:null, service_ids:[beard.uuid||beard.id], status:'waiting', joined_at:m(4), customer_id:'c4', notify_sms:true, source:'kiosk' }
+  ];
+  demoCustomers();
+  const today = new Date(); const at = h => { const d = new Date(today); d.setHours(h, 0, 0, 0); return d.toISOString(); };
+  SES.appts = [
+    { id:'a1', starts_at:at(15), status:'booked', barber_id:b('cesar').uuid||'cesar', est_total_cents:4500, discount_cents:500, customer:{ name:'Marco Diaz', phone:'+17205550111' }, appointment_services:[{service_id:cut.uuid||cut.id}] },
+    { id:'a2', starts_at:at(17), status:'booked', barber_id:b('jenn').uuid||'jenn', est_total_cents:4000, discount_cents:0, customer:{ name:'Luis Ortega', phone:'+13035550188' }, appointment_services:[{service_id:beard.uuid||beard.id}] }
+  ];
+}
+const DC = [];
+function demoCustomers(){
+  const day = 864e5, bn = id => (BARBERS.find(x => x.id === id) || BARBERS[0]).name;
+  const mk = (id, name, phone, lng, n, last, barber) => {
+    const visits = [], ledger = [];
+    for (let i = 0; i < n; i++) { const at = new Date(Date.now() - (last + i * 14) * day).toISOString();
+      visits.push({ at, barber: bn(barber), amount_cents: 4000, discount_cents: i === n - 1 ? 500 : 0 });
+      ledger.push({ at, delta: 1, reason: 'visit', note: null, by: null }); }
+    const joined = new Date(Date.now() - (n ? last + (n - 1) * 14 + 1 : 0.1) * day).toISOString();
+    DC.push({ id, name, phone, email: null, lang: lng, visits, ledger, sms_ok: true, promo_ok: true, joined, first_visit: n ? visits[n-1].at : null });
+  };
+  DC.length = 0;
+  mk('c1','Andrés Morales','+17205550101','es',3,12,'jenn'); mk('c2','Kevin Ramirez','+17205550102','en',10,9,'cesar');
+  mk('c3','Daniel Flores','+17205550103','es',0,0,'cesar');     mk('c4','Brayan Torres','+17205550104','es',6,16,'julian');
+  mk('a1','Marco Diaz','+17205550111','en',0,0,'cesar');         mk('a2','Luis Ortega','+13035550188','en',2,33,'julian');
+  mk('c7','Jorge Mejía','+17205550107','es',5,44,'jenn');      mk('c8','Carlos Reyes','+17205550108','es',8,6,'julian');
+  DC.forEach(c => SES.stamps[c.id] = c.ledger.reduce((a, l) => a + l.delta, 0));
+}
+const dcRow = c => { const st = c.ledger.reduce((a, l) => a + l.delta, 0), lv = c.visits.length ? c.visits[0].at : null;
+  return { id:c.id, name:c.name, phone:c.phone, email:c.email, lang:c.lang, stamps:st, visits:c.visits.length, last_visit:lv, first_visit:c.first_visit, sms_ok:c.sms_ok, promo_ok:c.promo_ok, joined:c.joined }; };
+const monthStart = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1).getTime(); };
+const est = e => e.service_ids.reduce((a, id) => a + Math.round(((SERVICES.find(s => s.uuid===id || s.id===id) || {}).price || 0) * 100), 0) * e.party_size;
+const demo = {
+  staff_call_next({ p_barber }){ const e = SES.queue.filter(x => x.status==='waiting' && (!x.barber_pref || x.barber_pref===p_barber)).sort((a,b)=>a.joined_at<b.joined_at?-1:1)[0]; if (!e) return null; Object.assign(e,{status:'called',assigned_barber:p_barber,called_at:new Date().toISOString()}); return e; },
+  staff_call({ p_entry, p_barber }){ const e = SES.queue.find(x=>x.id===p_entry); Object.assign(e,{status:'called',assigned_barber:p_barber||e.assigned_barber}); return e; },
+  staff_queue_set({ p_entry, p_status, p_barber }){ const e = SES.queue.find(x=>x.id===p_entry); e.status=p_status; if (p_status==='in_chair'){ e.started_at=new Date().toISOString(); e.assigned_barber=p_barber||e.assigned_barber; } if (p_status==='waiting') e.assigned_barber=null; return e; },
+  checkout(cust, amount, disc, redeem){ const dc = DC.find(c => c.id === cust); if (!dc) return { amount_cents:amount, discount_cents:Math.min(disc,amount), due_cents:amount-Math.min(disc,amount), redeemed:false, stamps:0, member:false, reward_ready:false };
+    const now = new Date().toISOString(); let bal = SES.stamps[cust] || 0; if (!dc.visits.length && !redeem && !disc) disc = 500;
+    if (redeem) { if (bal < NEEDED) throw new ApiError('not_enough_stamps'); dc.ledger.unshift({ at:now, delta:-NEEDED, reason:'redeem', note:null, by:null }); disc = amount; bal -= NEEDED; }
+    else { dc.ledger.unshift({ at:now, delta:1, reason:'visit', note:null, by:null }); bal += 1; }
+    dc.visits.unshift({ at:now, barber: barberName(myId()) || '—', amount_cents:amount, discount_cents:Math.min(disc,amount) }); if (!dc.first_visit) dc.first_visit = now;
+    SES.stamps[cust]=bal; disc=Math.min(disc,amount); return { amount_cents:amount, discount_cents:disc, due_cents:amount-disc, redeemed:!!redeem, stamps:bal, member:true, reward_ready: bal>=NEEDED }; },
+  staff_finish_entry({ p_entry, p_amount_cents, p_redeem }){ const e = SES.queue.find(x=>x.id===p_entry); e.status='done'; return demo.checkout(e.customer_id, p_amount_cents ?? est(e), 0, p_redeem); },
+  staff_appt_set({ p_appt, p_status }){ const a = SES.appts.find(x=>x.id===p_appt) || (demo._sch && demo._sch.appts.find(x=>x.id===p_appt)); a.status=p_status; return a; },
+  staff_attach_phone({ p_entry, p_phone }){ const e = SES.queue.find(x=>x.id===p_entry); const d = String(p_phone||'').replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
+    if (d.length !== 10) throw new ApiError('phone_invalid'); const ph = '+1' + d; let c = DC.find(x => x.phone === ph);
+    if (!c) { c = { id:'n'+(++D.seq), name:e.display_name, phone:ph, email:null, lang:lang(), visits:[], ledger:[], sms_ok:false, promo_ok:false, joined:new Date().toISOString(), first_visit:null }; DC.push(c); SES.stamps[c.id] = 0; }
+    e.customer_id = c.id; return { customer_id:c.id, name:c.name, stamps:SES.stamps[c.id]||0 }; },
+  staff_customers({ p_q, p_filter }){ const q = (p_q||'').trim().toLowerCase(), dg = q.replace(/\D/g,'');
+    return DC.map(dcRow).filter(c => !q || c.name.toLowerCase().includes(q) || (dg.length >= 3 && c.phone.includes(dg)))
+      .filter(c => p_filter==='ready' ? c.stamps >= NEEDED : p_filter==='lapsed' ? (c.last_visit && Date.now()-new Date(c.last_visit) > 30*864e5) : p_filter==='new' ? new Date(c.joined) >= monthStart() : true)
+      .sort((a,b) => (b.last_visit||'') < (a.last_visit||'') ? -1 : 1); },
+  staff_rewards_summary(){ const r = DC.map(dcRow); return { members:r.length, reward_ready:r.filter(c=>c.stamps>=NEEDED).length, lapsed:r.filter(c=>c.last_visit && Date.now()-new Date(c.last_visit) > 30*864e5).length,
+    new_this_month:r.filter(c=>new Date(c.joined)>=monthStart()).length, visits_this_month:DC.reduce((a,c)=>a+c.visits.filter(v=>new Date(v.at)>=monthStart()).length,0), stamps_needed:NEEDED }; },
+  staff_customer_detail({ p_customer }){ const c = DC.find(x=>x.id===p_customer); const r = dcRow(c); return { customer:{ id:c.id, name:c.name, phone:c.phone, email:c.email, lang:c.lang, first_visit:c.first_visit, joined:c.joined }, stamps:r.stamps, visits:c.visits, ledger:c.ledger }; },
+  staff_adjust_stamps({ p_customer, p_delta, p_note }){ const c = DC.find(x=>x.id===p_customer); if (!(p_note||'').trim()) throw new ApiError('note_required');
+    const bal = c.ledger.reduce((a,l)=>a+l.delta,0); if (!p_delta || Math.abs(p_delta) > 20 || bal + p_delta < 0) throw new ApiError('bad_amount');
+    c.ledger.unshift({ at:new Date().toISOString(), delta:p_delta, reason:'adjust', note:p_note.trim(), by:'demo@milehighblades.example' }); SES.stamps[c.id] = bal + p_delta; return { stamps: bal + p_delta }; },
+  _sch: null,
+  _schInit(){ if (demo._sch) return demo._sch; const S = { week:{}, off:{}, appts:[] };
+    BARBERS.forEach((b, i) => { const id = b.uuid || b.id; S.week[id] = [[1,2,3,4,5],[2,3,4,5,6],[3,4,5,6,0],[1,4,5,6,0]][i % 4].map(w => ({ weekday:w, starts:['10:00','09:00','11:00','12:00'][i % 4], ends:['18:00','17:00','19:00','20:00'][i % 4] })); S.off[id] = []; });
+    return demo._sch = S; },
+  staff_get_schedule({ p_barber }){ const S = demo._schInit(); const b = BARBERS.find(x => (x.uuid || x.id) === p_barber) || BARBERS[0];
+    const ap = S.appts.filter(a => a.barber === p_barber).concat(SES.appts.filter(a => a.barber_id === p_barber).map(a => ({ id:a.id, starts_at:a.starts_at, ends_at:new Date(new Date(a.starts_at).getTime() + 45 * 6e4).toISOString(), status:a.status, source:'web', name:a.customer.name, phone:a.customer.phone, services:(a.appointment_services||[]).map(x => svcName(x.service_id)), services_es:(a.appointment_services||[]).map(x => svcName(x.service_id)) })));
+    return { barber:{ id:p_barber, name:b.name }, week:S.week[p_barber] || [], shop_hours:[], days_off:(S.off[p_barber] || []).map(d => ({ day:d, reason:null, shop:false })), appts:ap.filter(a => a.status !== 'cancelled').sort((x, y) => x.starts_at < y.starts_at ? -1 : 1) }; },
+  staff_save_week({ p_barber, p_week }){ demo._schInit().week[p_barber] = p_week.slice().sort((a, b) => a.weekday - b.weekday); return { ok:true }; },
+  staff_set_day_off({ p_barber, p_day, p_off }){ const o = demo._schInit().off; o[p_barber] = (o[p_barber] || []).filter(d => d !== p_day); if (p_off) o[p_barber].push(p_day); return { ok:true }; },
+  get_availability({ p_day, p_minutes, p_barber }){ const S = demo._schInit(); if ((S.off[p_barber] || []).includes(p_day)) return [];
+    const w = (S.week[p_barber] || []).find(x => x.weekday === new Date(p_day + 'T12:00:00Z').getUTCDay()); if (!w) return [];
+    const toM = hm => +hm.slice(0,2) * 60 + +hm.slice(3); const busy = demo.staff_get_schedule({ p_barber }).appts; const out = [];
+    for (let m = toM(w.starts); m + p_minutes <= toM(w.ends); m += 15) { const st = new Date(at(p_day, `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`)), en = new Date(st.getTime() + p_minutes * 6e4);
+      if (st < new Date(Date.now() + 15 * 6e4)) continue; if (busy.some(a => new Date(a.starts_at) < en && new Date(a.ends_at) > st)) continue; out.push({ slot_start: st.toISOString(), barber_ids:[p_barber] }); }
+    return out; },
+  staff_book({ p_barber, p_start, p_service_ids, p_name, p_phone }){ if (!p_name) throw new ApiError('name_required'); const st = new Date(p_start);
+    const mins = p_service_ids.reduce((a, id) => a + ((SERVICES.find(s => (s.uuid || s.id) === id) || {}).mins || 0), 0), en = new Date(st.getTime() + Math.max(mins, 15) * 6e4);
+    if (demo.staff_get_schedule({ p_barber }).appts.some(a => new Date(a.starts_at) < en && new Date(a.ends_at) > st)) throw new ApiError('slot_taken');
+    const a = { id:'p' + (++D.seq), barber:p_barber, starts_at:st.toISOString(), ends_at:en.toISOString(), status:'booked', source:'phone', name:p_name, phone:p_phone ? '+1' + p_phone.replace(/\D/g,'').slice(-10) : null, services:p_service_ids.map(svcName), services_es:p_service_ids.map(svcName) };
+    demo._schInit().appts.push(a); return { id:a.id }; },
+  staff_overview({ p_period }){
+    const k = p_period === 'month' ? 30 : p_period === 'week' ? 7 : 1, f = x => Math.round(x * k);
+    const sv = [['Haircut','Corte de cabello',.72],['Beard','Barba',.36],['Kids cut','Corte de niños',.05],['Facemask','Mascarilla facial',.04],['Design','Diseño',.03]];
+    const cuts = k === 1 ? 12 : f(12.4), names = BARBERS.map(b => b.name);
+    return { cuts, prev_cuts: k === 1 ? 10 : Math.round(cuts * .88), walkins: cuts - (k === 1 ? 1 : f(.6)), booked: k === 1 ? 1 : f(.6),
+      new_customers: k === 1 ? 1 : f(.25), returning: Math.round(cuts * .2), no_phone: Math.round(cuts * .75), free_cuts: k === 1 ? 0 : Math.max(1, f(.08)),
+      no_shows: k === 1 ? 0 : f(.1), left_line: k === 1 ? 0 : f(.07), avg_wait_min: 22,
+      services: sv.map(([en, es, r]) => ({ name_en: en, name_es: es, n: Math.max(1, Math.round(cuts * r)) })),
+      barbers: names.map((n, i) => ({ name: n, cuts: Math.round(cuts * [.28,.26,.24,.22][i % 4]), new_customers: i === 2 ? (k === 1 ? 1 : f(.1)) : 0, free_cuts: 0 })),
+      hours: [10,11,12,13,14,15,16,17,18,19].map((h, i) => ({ h, n: Math.round(cuts * [.05,.07,.09,.08,.09,.1,.13,.14,.15,.1][i]) })),
+      days: [1,2,3,4,5,6,7].map((d, i) => ({ d, n: Math.round(cuts / 7 * [.8,.7,.8,1,1.4,1.8,.5][i]) })),
+      now: { waiting: SES.queue.filter(x => x.status === 'waiting').length, in_chair: SES.queue.filter(x => ['called','in_chair'].includes(x.status)).length,
+        next_appt: SES.appts[0] ? { at: SES.appts[0].starts_at, name: SES.appts[0].customer.name, barber: barberName(SES.appts[0].barber_id) } : null },
+      ready: DC.map(dcRow).filter(c => c.stamps >= NEEDED).map(c => ({ id: c.id, name: c.name, phone: c.phone, st: c.stamps })),
+      lapsed: DC.map(dcRow).filter(c => c.visits >= 2 && c.last_visit && Date.now() - new Date(c.last_visit) > 30 * 864e5).map(c => ({ id: c.id, name: c.name, phone: c.phone, visits: c.visits, last_visit: c.last_visit })),
+      no_shows_today: [] };
+  },
+  staff_finish_appt({ p_appt, p_amount_cents, p_redeem }){ const a = SES.appts.find(x=>x.id===p_appt); a.status='done'; return demo.checkout(a.id, p_amount_cents ?? a.est_total_cents, a.discount_cents, p_redeem); }
+};
+const call = async (fn, args) => SES.demo ? demo[fn](args) : api.rpc(fn, args);
+
+/* ───────── data ───────── */
+async function load(){
+  if (SES.demo) return;
+  const since = new Date(Date.now() - 16 * 3600e3).toISOString();
+  const d = new Date(new Date().toLocaleString('en-US', { timeZone: CFG.tz }));
+  // shop's current UTC offset, e.g. -07:00 (MST) or -06:00 (MDT)
+  const gmt = (new Intl.DateTimeFormat('en-US',{timeZone:CFG.tz,timeZoneName:'shortOffset'}).formatToParts(new Date()).find(p=>p.type==='timeZoneName')||{}).value || 'GMT-7';
+  const mm = gmt.match(/GMT([+-])(\d+)(?::(\d+))?/) || ['', '-', '7'];
+  const off = `${mm[1]}${String(mm[2]).padStart(2,'0')}:${mm[3]||'00'}`;
+  const dayKey = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const [q, a] = await Promise.all([
+    api.req(`queue_entries?select=id,display_name,party_size,barber_pref,assigned_barber,service_ids,est_minutes,status,source,notify_sms,joined_at,called_at,started_at,customer_id&shop_id=eq.${SHOP_ID}&status=in.(waiting,called,in_chair)&joined_at=gte.${encodeURIComponent(since)}&order=joined_at`),
+    api.req(`appointments?select=id,starts_at,ends_at,status,barber_id,est_total_cents,discount_cents,customer_id,customer:customers(name,phone),appointment_services(service_id)&shop_id=eq.${SHOP_ID}&starts_at=gte.${encodeURIComponent(dayKey+'T00:00:00'+off)}&starts_at=lt.${encodeURIComponent(dayKey+'T23:59:59'+off)}&order=starts_at`)
+  ]);
+  SES.queue = q; SES.appts = a;
+  const ids = [...new Set([...q.map(x => x.customer_id), ...a.map(x => x.customer_id)].filter(Boolean))];
+  SES.stamps = {};
+  if (ids.length) {
+    const led = await api.req(`reward_ledger?select=customer_id,delta&customer_id=in.(${ids.join(',')})`);
+    led.forEach(l => SES.stamps[l.customer_id] = (SES.stamps[l.customer_id] || 0) + l.delta);
+    const cs = await api.req(`customers?select=id,phone&id=in.(${ids.join(',')})`);
+    cs.forEach(c => SES.phones[c.id] = c.phone);
+  }
+}
+
+/* ───────── views ───────── */
+function drawLogin(err){
+  app.innerHTML = `<div class="panel login"><img src="img/logo.png" alt="">
+    <h1 style="text-align:center;font-size:30px">${L('Barber login','Acceso barberos')}</h1>
+    <form id="lf" novalidate>
+      <div class="field"><label for="le">${L('Email','Correo')}</label><input id="le" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="lp">${L('Password','Contraseña')}</label><input id="lp" type="password" autocomplete="current-password" required></div>
+      ${err ? `<p class="err">${esc(err)}</p>` : ''}
+      <button class="btn primary" style="width:100%">${L('Sign in','Entrar')}</button>
+    </form>
+    ${api.live ? '' : `<p class="note" style="margin-top:16px">${L('Preview mode: the database is not reachable here.','Vista previa: aquí no hay conexión a la base de datos.')}</p><button class="btn ghost" id="demoBtn" style="width:100%">${L('Try with sample data','Probar con datos de ejemplo')}</button>`}
+    <div class="lang" role="group" style="margin:18px auto 0;width:max-content"><button type="button" data-l="en" aria-pressed="${lang()==='en'}">EN</button><button type="button" data-l="es" aria-pressed="${lang()==='es'}">ES</button></div>
+  </div>`;
+  document.getElementById('lf').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!api.live) return drawLogin(T('Use “Try with sample data” in preview.','Usa “Probar con datos de ejemplo” en la vista previa.'));
+    try {
+      const s = await api.auth('password', { email: document.getElementById('le').value.trim(), password: document.getElementById('lp').value });
+      saveSession(s); await useSession(s); await start();
+    } catch(err) { api.token = null; drawLogin(api.msg(err)); }
+  });
+  const db = document.getElementById('demoBtn');
+  if (db) db.addEventListener('click', () => { SES.demo = true; SES.staff = { role:'owner' }; demoInit(); start(); });
+}
+
+const myId = () => SES.me || '';
+function itemQueue(e){
+  const mine = e.assigned_barber && e.assigned_barber === myId();
+  const pref = e.barber_pref ? barberName(e.barber_pref) : T('First available','El primero');
+  const st = SES.stamps[e.customer_id] || 0;
+  const badges = [
+    e.status === 'called' ? `<span class="badge red">${T('Called','Llamado')} · ${barberName(e.assigned_barber)}</span>` : '',
+    e.status === 'in_chair' ? `<span class="badge white">${T('In chair','En silla')} · ${barberName(e.assigned_barber)}</span>` : '',
+    e.party_size > 1 ? `<span class="badge">×${e.party_size}</span>` : '',
+    e.customer_id ? `<span class="badge">✂ ${st}/${NEEDED}</span>` : '',
+    st >= NEEDED ? `<span class="badge red">${T('Free cut ready','Corte gratis')}</span>` : '',
+    e.notify_sms ? `<span class="badge">SMS</span>` : '',
+    e.source === 'web' ? `<span class="badge">${T('Online','En línea')}</span>` : ''
+  ].join('');
+  const acts = e.status === 'waiting'
+    ? `<button class="btn primary" data-a="call" data-id="${e.id}">${T('Call','Llamar')}</button><button class="btn ghost" data-a="left" data-id="${e.id}">${T('Left','Se fue')}</button>`
+    : e.status === 'called'
+    ? `<button class="btn primary" data-a="chair" data-id="${e.id}">${T('In chair','En silla')}</button><button class="btn ghost" data-a="back" data-id="${e.id}">${T('Not here','No está')}</button><button class="btn ghost" data-a="left" data-id="${e.id}">${T('Left','Se fue')}</button>`
+    : `<button class="btn primary" data-a="done" data-id="${e.id}">${T('Done · checkout','Listo · cobrar')}</button>`;
+  return `<div class="item ${e.status}${mine?' mine':''}"><div class="hd"><b>${esc(e.display_name)}</b><span class="note">${ago(e.status==='in_chair'?e.started_at:e.joined_at)}</span></div>
+    <div class="meta"><span>${esc(e.service_ids.map(svcName).filter(Boolean).join(' + ') || T('Not specified','Sin especificar'))}</span><span>· ${esc(pref)}</span></div>
+    <div class="acts" style="margin-bottom:8px">${badges}</div><div class="acts">${acts}</div></div>`;
+}
+function itemAppt(a){
+  const st = SES.stamps[a.customer_id] || 0;
+  const done = ['done','cancelled','no_show'].includes(a.status);
+  const label = { booked:T('Booked','Reservada'), checked_in:T('Here','Llegó'), in_chair:T('In chair','En silla'), done:T('Done','Lista'), no_show:T('No-show','No vino'), cancelled:T('Cancelled','Cancelada') }[a.status];
+  const acts = done ? '' : a.status === 'booked'
+    ? `<button class="btn primary" data-p="checked_in" data-id="${a.id}">${T('Arrived','Llegó')}</button><button class="btn ghost" data-p="no_show" data-id="${a.id}">${T('No-show','No vino')}</button>`
+    : a.status === 'checked_in'
+    ? `<button class="btn primary" data-p="in_chair" data-id="${a.id}">${T('In chair','En silla')}</button>`
+    : `<button class="btn primary" data-p="done" data-id="${a.id}">${T('Done · checkout','Listo · cobrar')}</button>`;
+  return `<div class="item ${a.status==='in_chair'?'in_chair':''}${a.barber_id===myId()?' mine':''}" style="${done?'opacity:.5':''}"><div class="hd"><b>${tm(a.starts_at)} · ${esc((a.customer||{}).name || '')}</b><span class="badge ${a.status==='checked_in'?'red':''}">${label}</span></div>
+    <div class="meta"><span>${esc((a.appointment_services||[]).map(x => svcName(x.service_id)).join(' + '))}</span><span>· ${esc(barberName(a.barber_id))}</span><span>· ${money(a.est_total_cents - a.discount_cents)}${a.discount_cents?` (${T('$5 off','$5 menos')})`:''}</span>${a.customer_id?`<span>· ✂ ${st}/${NEEDED}</span>`:''}</div>
+    <div class="acts">${acts}</div></div>`;
+}
+const isOwner = () => SES.staff && SES.staff.role === 'owner';
+function topBar(){
+  return `${SES.demo ? `<div class="demo-bar">${L('PREVIEW — sample data, nothing is saved','VISTA PREVIA — datos de ejemplo, no se guarda nada')}</div>` : ''}
+  <div class="sb-top"><img src="img/logo.png" alt=""><b>${L('Dashboard','Panel')}</b>
+    ${(SES.shops || []).length > 1 ? `<select id="shopSel" aria-label="${T('Shop','Tienda')}">${SES.shops.map(x => `<option value="${esc(x.slug)}" ${x.slug === CFG.shop ? 'selected' : ''}>${esc(x.demo ? T('Demo shop (sample data)','Tienda demo (datos de ejemplo)') : T('Live shop','Tienda real'))}</option>`).join('')}</select>` : ''}
+    <div class="tabs" role="group">${isOwner() ? `<button type="button" data-v="overview" aria-pressed="${SES.view==='overview'}">${L('Overview','Resumen')}</button>` : ''}<button type="button" data-v="today" aria-pressed="${SES.view==='today'}">${L('Line & chairs','Fila y sillas')}</button><button type="button" data-v="schedule" aria-pressed="${SES.view==='schedule'}">${isOwner() ? L('Schedules','Horarios') : L('My schedule','Mi horario')}</button>${isOwner() ? `<button type="button" data-v="customers" aria-pressed="${SES.view==='customers'}">${L('Customers','Clientes')}</button>` : ''}</div>
+    ${SES.view === 'today' ? `<label for="me" class="note" style="margin:0">${L('I am','Soy')}</label>
+    <select id="me"><option value="">—</option>${BARBERS.map(b => `<option value="${esc(b.uuid||b.id)}" ${myId()===(b.uuid||b.id)?'selected':''}>${esc(b.name)}</option>`).join('')}</select>` : ''}
+    <div class="lang" role="group"><button type="button" data-l="en" aria-pressed="${lang()==='en'}">EN</button><button type="button" data-l="es" aria-pressed="${lang()==='es'}">ES</button></div>
+    <button class="btn ghost sm" id="out">${L('Sign out','Salir')}</button></div>`;
+}
+function draw(){
+  if (SES.view === 'customers' && isOwner()) return drawCustomers();
+  if (SES.view === 'overview' && isOwner()) return drawOverview();
+  if (SES.view === 'schedule') return drawSchedule();
+  const q = SES.queue;
+  const chair = q.filter(e => e.status !== 'waiting'), wait = q.filter(e => e.status === 'waiting');
+  const myChair = chair.filter(e => e.assigned_barber === myId());
+  const appts = SES.appts;
+  const left = appts.filter(a => !['done','cancelled','no_show'].includes(a.status)).length;
+  app.innerHTML = `${topBar()}
+  <div class="sb-main">
+    <section class="panel">
+      <div class="sum"><div><b>${wait.length}</b><span>${L('Waiting','Esperando')}</span></div><div><b>${chair.length}</b><span>${L('Called / chair','Llamados / silla')}</span></div><div><b>${left}</b><span>${L('Appts left','Citas')}</span></div></div>
+      <button class="btn primary callnext" id="callNext" ${myId()?'':'disabled style="opacity:.4"'}>${myId() ? L('Call next','Llamar al siguiente') : L('Pick your name above','Escoge tu nombre arriba')}</button>
+      <h2>${L('My chair','Mi silla')}</h2>
+      ${myChair.length ? myChair.map(itemQueue).join('') : `<p class="empty">${L('Nobody yet — tap Call next.','Nadie aún — toca Llamar al siguiente.')}</p>`}
+    </section>
+    <section class="panel">
+      <h2>${L('Walk-in line','Fila sin cita')} <small>${L('auto-refreshes','se actualiza solo')}</small></h2>
+      ${wait.length ? wait.map(itemQueue).join('') : `<p class="empty">${L('Line is empty.','La fila está vacía.')}</p>`}
+      ${chair.filter(e => e.assigned_barber !== myId()).length ? `<h2 style="margin-top:16px">${L('Other chairs','Otras sillas')}</h2>${chair.filter(e => e.assigned_barber !== myId()).map(itemQueue).join('')}` : ''}
+    </section>
+    <section class="panel appts">
+      <h2>${L("Today's appointments",'Citas de hoy')}</h2>
+      ${appts.length ? appts.map(itemAppt).join('') : `<p class="empty">${L('No appointments today.','No hay citas hoy.')}</p>`}
+    </section>
+  </div>`;
+}
+
+/* ───────── schedules (barber: own · owner: anyone) ───────── */
+const WD = { en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], es:['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'] };
+const WDL = { en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], es:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'] };
+const SC = { barber:null, day:null, data:null };
+const shopDay = (add = 0) => { const d = new Date(Date.now() + add * 864e5); return new Intl.DateTimeFormat('en-CA', { timeZone: CFG.tz, year:'numeric', month:'2-digit', day:'2-digit' }).format(d); };
+const dayObj = k => new Date(k + 'T12:00:00Z');
+const dayLbl = (k, o) => dayObj(k).toLocaleDateString(lang()==='es'?'es-US':'en-US', Object.assign({ timeZone:'UTC' }, o));
+const tzOff = k => { const v = (new Intl.DateTimeFormat('en-US',{ timeZone: CFG.tz, timeZoneName:'shortOffset' }).formatToParts(new Date(k + 'T18:00:00Z')).find(p => p.type === 'timeZoneName') || {}).value || 'GMT-7';
+  const m = v.match(/GMT([+-])(\d+)(?::(\d+))?/) || ['', '-', '7']; return `${m[1]}${String(m[2]).padStart(2,'0')}:${m[3] || '00'}`; };
+const at = (k, hm) => `${k}T${hm}:00${tzOff(k)}`;
+const hm12 = hm => { const [h, m] = hm.split(':').map(Number); return lang()==='es' ? `${h}:${String(m).padStart(2,'0')}` : `${h % 12 || 12}:${String(m).padStart(2,'0')} ${h < 12 ? 'AM' : 'PM'}`; };
+const localHM = iso => new Intl.DateTimeFormat('en-GB', { timeZone: CFG.tz, hour:'2-digit', minute:'2-digit', hour12:false }).format(new Date(iso));
+const localKey = iso => new Intl.DateTimeFormat('en-CA', { timeZone: CFG.tz, year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date(iso));
+const TIMES = []; for (let m = 6 * 60; m <= 22 * 60; m += 30) TIMES.push(`${String(Math.floor(m / 60)).padStart(2,'0')}:${String(m % 60).padStart(2,'0')}`);
+const myBarber = () => isOwner() ? (SC.barber || SES.me || (BARBERS[0] && (BARBERS[0].uuid || BARBERS[0].id))) : SES.staff.barber_id;
+
+function drawSchedule(){
+  if (!isOwner() && !SES.staff.barber_id) { app.innerHTML = `${topBar()}<div class="sch"><p class="empty">${L('Your login isn’t linked to a barber yet. Ask the owner.','Tu cuenta aún no está ligada a un barbero. Pídele al dueño.')}</p></div>`; return; }
+  SC.barber = myBarber(); SC.day = SC.day || shopDay(0);
+  app.innerHTML = `${topBar()}<div class="sch" id="sch"><p class="empty">${L('Loading…','Cargando…')}</p></div>`;
+  loadSchedule();
+}
+async function loadSchedule(){
+  try { SC.data = await call('staff_get_schedule', { p_barber: SC.barber, p_from: shopDay(0), p_days: 14 }); }
+  catch(err) { toast(api.msg(err)); return; }
+  if (SES.view === 'schedule') renderSchedule();
+}
+function workFor(k){
+  const d = SC.data, wd = dayObj(k).getUTCDay();
+  const off = d.days_off.find(x => x.day === k);
+  if (off) return { off: true, reason: off.reason, shop: off.shop };
+  const w = d.week.length ? d.week.find(x => x.weekday === wd) : (d.shop_hours.find(x => x.weekday === wd) && { starts: d.shop_hours.find(x => x.weekday === wd).opens, ends: d.shop_hours.find(x => x.weekday === wd).closes });
+  return w ? { starts: w.starts, ends: w.ends } : { notWorking: true };
+}
+function renderSchedule(){
+  const el = document.getElementById('sch'); if (!el) return;
+  const d = SC.data, es = lang() === 'es', k = SC.day;
+  const days = Array.from({ length: 14 }, (_, i) => shopDay(i));
+  const appts = d.appts.filter(a => localKey(a.starts_at) === k && a.status !== 'cancelled');
+  const w = workFor(k);
+  // free gaps inside working hours
+  let gaps = [];
+  if (w.starts) {
+    let cur = w.starts;
+    appts.forEach(a => { const s = localHM(a.starts_at), e = localHM(a.ends_at); if (s > cur) gaps.push([cur, s < w.ends ? s : w.ends]); if (e > cur) cur = e; });
+    if (cur < w.ends) gaps.push([cur, w.ends]);
+    gaps = gaps.filter(g => g[0] < g[1]);
+    if (k === shopDay(0)) { const now = localHM(new Date().toISOString()); gaps = gaps.map(g => [g[0] < now ? now : g[0], g[1]]).filter(g => g[0] < g[1]); }
+  }
+  const rows = [...appts.map(a => ({ t: localHM(a.starts_at), a })), ...gaps.map(g => ({ t: g[0], g }))].sort((x, y) => x.t < y.t ? -1 : 1);
+  const src = { phone: T('Phone','Teléfono'), web: T('Online','En línea'), kiosk: 'iPad', staff: T('Staff','Barbero') };
+  const weekRows = [1,2,3,4,5,6,0].map(n => { const r = d.week.find(x => x.weekday === n); const on = d.week.length ? !!r : false;
+    return `<div class="row ${on ? '' : 'off'}" data-wd="${n}"><label class="check" style="margin:0"><input type="checkbox" data-wk-on ${on ? 'checked' : ''}><span><b>${(es ? WDL.es : WDL.en)[n]}</b></span></label>
+      <select data-wk-s aria-label="${T('Start','Entrada')}">${TIMES.map(t => `<option value="${t}" ${(r ? r.starts : '09:00') === t ? 'selected' : ''}>${hm12(t)}</option>`).join('')}</select>
+      <select data-wk-e aria-label="${T('End','Salida')}">${TIMES.map(t => `<option value="${t}" ${(r ? r.ends : '17:00') === t ? 'selected' : ''}>${hm12(t)}</option>`).join('')}</select></div>`; }).join('');
+  el.innerHTML = `
+    <div class="sch-head"><h1>${isOwner() ? L(`${esc(d.barber.name)}’s schedule`,`Horario de ${esc(d.barber.name)}`) : L('My schedule','Mi horario')}</h1>
+      ${isOwner() ? `<select id="schB" aria-label="${T('Barber','Barbero')}">${BARBERS.map(b => `<option value="${esc(b.uuid || b.id)}" ${(b.uuid || b.id) === SC.barber ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}</select>` : ''}</div>
+    <div class="daystrip" role="group">${days.map((x, i) => { const ww = workFor(x); const n = d.appts.filter(a => localKey(a.starts_at) === x).length;
+      return `<button type="button" data-day="${x}" aria-pressed="${x === k}" class="${ww.off || ww.notWorking ? 'off' : ''}">${i === 0 ? T('Today','Hoy') : dayLbl(x, { weekday:'short' })}<b>${dayObj(x).getUTCDate()}</b><small>${ww.off ? T('Day off','Libre') : ww.notWorking ? T('Not working','No trabaja') : n ? `${n} ${n === 1 ? T('booking','cita') : T('bookings','citas')}` : T('Open','Libre')}</small></button>`; }).join('')}</div>
+    <section class="box" style="margin-bottom:16px">
+      <div class="dayhead"><div><h2>${dayLbl(k, { weekday:'long', month:'long', day:'numeric' })}</h2>
+        <p>${w.off ? `${L('Day off','Día libre')}${w.reason ? ' · ' + esc(w.reason) : ''}${w.shop ? ' · ' + L('shop closed','barbería cerrada') : ''}` : w.notWorking ? L('Not a work day — online booking is closed. You can still add a booking.','No es día de trabajo — no se reserva en línea. Igual puedes agregar una cita.') : L(`Working ${hm12(w.starts)} – ${hm12(w.ends)} · customers can book these hours online`,`Trabaja ${hm12(w.starts)} – ${hm12(w.ends)} · los clientes pueden reservar en línea`)}</p></div>
+        <div class="acts"><button class="btn primary" type="button" id="addBk">+ ${L('Add booking','Agregar cita')}</button>${w.shop ? '' : `<button class="btn ghost" type="button" id="dayOff">${w.off ? L('Undo day off','Quitar día libre') : L('Take day off','Tomar el día')}</button>`}</div></div>
+      ${rows.length ? rows.map(r => r.a ? `<div class="slotline"><div class="t">${esc(tm(r.a.starts_at))}</div><div class="bk ${r.a.source === 'phone' ? 'phone' : r.a.source === 'web' ? 'web' : ''}"><span><b>${esc(r.a.name)}</b> · ${esc(((es ? r.a.services_es : r.a.services) || []).join(' + '))}<br><small class="note">${esc(tm(r.a.starts_at))}–${esc(tm(r.a.ends_at))} · ${esc(src[r.a.source] || r.a.source)}${r.a.status === 'no_show' ? ' · ' + T('No-show','No vino') : r.a.status === 'done' ? ' · ' + T('Done','Listo') : ''}</small></span>
+          <span class="acts">${r.a.phone ? `<a class="btn ghost sm" href="tel:${esc(r.a.phone)}">${esc(fmtPhone(r.a.phone))}</a>` : ''}${['booked','checked_in'].includes(r.a.status) ? `<button class="btn ghost sm" type="button" data-cancel="${esc(r.a.id)}">${L('Cancel','Cancelar')}</button>` : ''}</span></div></div>`
+        : `<div class="slotline"><div class="t">${hm12(r.g[0])}</div><div class="free">${L(`Open until ${hm12(r.g[1])}`,`Libre hasta ${hm12(r.g[1])}`)}</div></div>`).join('')
+        : `<p class="empty">${w.off || w.notWorking ? L('Nothing booked.','Nada reservado.') : L('Wide open.','Todo libre.')}</p>`}
+    </section>
+    <section class="box"><h2>${isOwner() ? L(`${esc(d.barber.name)}’s regular week`,`Semana normal de ${esc(d.barber.name)}`) : L('My regular week','Mi semana normal')}</h2>
+      <p class="sub">${L('Online booking only offers these hours. Times already booked are hidden automatically.','En línea solo se ofrecen estas horas. Las horas ya reservadas se ocultan solas.')}${d.week.length ? '' : ' ' + L('Not set yet — using the shop’s hours.','Aún no está — se usan las horas de la barbería.')}</p>
+      <div class="wk" id="wk">${weekRows}</div>
+      <p class="err" id="wkErr" hidden></p>
+      <div class="acts" style="margin-top:12px"><button class="btn ghost" type="button" id="wkCopy">${L('Copy Monday to Tue–Fri','Copiar lunes a mar–vie')}</button><button class="btn primary" type="button" id="wkSave">${L('Save my week','Guardar semana')}</button></div>
+    </section>`;
+}
+function openBooking(){
+  const B = { svcs: [], day: SC.day, time: null, slots: null };
+  const draw = async (reload) => {
+    const mins = B.svcs.reduce((a, id) => a + ((SERVICES.find(s => s.id === id) || {}).mins || 0), 0);
+    if (reload && mins) { B.slots = null; B.time = null; paint(); try { B.slots = (await call('get_availability', { p_slug: CFG.shop, p_day: B.day, p_minutes: mins, p_barber: SC.barber })).map(r => r.slot_start); } catch(e) { B.slots = []; } }
+    paint();
+  };
+  const paint = () => {
+    const days = Array.from({ length: 14 }, (_, i) => shopDay(i));
+    const keep = { n: (document.getElementById('bkN') || {}).value || '', p: (document.getElementById('bkP') || {}).value || '', o: (document.getElementById('bkO') || {}).value || '', ot: (document.getElementById('bkOT') || {}).value || '' };
+    coBody.innerHTML = `<h2 style="font-size:28px">${L('Add a booking','Agregar una cita')} · ${esc(SC.data.barber.name)}</h2>
+      <p class="muted" style="margin-top:0">${L('For customers who call or ask in person. It blocks the time online too.','Para clientes que llaman o piden en persona. También bloquea la hora en línea.')}</p>
+      <label class="note">${L('Service','Servicio')}</label><div class="svcpick">${SERVICES.map(s => `<button type="button" data-bs="${esc(s.id)}" aria-pressed="${B.svcs.includes(s.id)}">${L(esc(s.en), esc(s.es))}<br><small class="note">~${s.mins} min</small></button>`).join('')}</div>
+      <div class="field"><label for="bkD">${L('Day','Día')}</label><select id="bkD">${days.map((x, i) => `<option value="${x}" ${x === B.day ? 'selected' : ''}>${i === 0 ? T('Today','Hoy') + ' · ' : ''}${dayLbl(x, { weekday:'short', month:'short', day:'numeric' })}</option>`).join('')}</select></div>
+      <label class="note">${L('Open times','Horas libres')}</label>
+      <div class="times">${!B.svcs.length ? `<span class="note">${L('Pick a service first.','Escoge un servicio primero.')}</span>` : B.slots === null ? `<span class="note">${L('Checking…','Buscando…')}</span>` : B.slots.length ? B.slots.map(t => `<button type="button" data-bt="${esc(t)}" aria-pressed="${B.time === t}">${esc(tm(t))}</button>`).join('') : `<span class="note">${L('No open times that day — use “Other time”.','No hay horas libres ese día — usa “Otra hora”.')}</span>`}</div>
+      <div class="field"><label for="bkOT">${L('Other time (optional)','Otra hora (opcional)')}</label><input id="bkOT" type="time" step="900" value="${esc(keep.ot)}"></div>
+      <div class="field"><label for="bkN">${L('Customer name','Nombre del cliente')}</label><input id="bkN" maxlength="80" value="${esc(keep.n)}"></div>
+      <div class="field"><label for="bkP">${L('Mobile (links their rewards)','Celular (liga sus recompensas)')}</label><input id="bkP" type="tel" inputmode="tel" placeholder="(303) 555-0123" value="${esc(keep.p)}"></div>
+      <div class="field"><label for="bkO">${L('Note (optional)','Nota (opcional)')}</label><input id="bkO" maxlength="200" value="${esc(keep.o)}"></div>
+      <p class="err" id="bkErr" hidden></p>
+      <div class="nav2"><button class="btn ghost" type="button" id="bkX">${L('Cancel','Cancelar')}</button><button class="btn primary" type="button" id="bkGo">${L('Book it','Reservar')}</button></div>`;
+    coBody.querySelectorAll('[data-bs]').forEach(b => b.onclick = () => { B.svcs = toggleService(B.svcs, b.dataset.bs); draw(true); });
+    coBody.querySelectorAll('[data-bt]').forEach(b => b.onclick = () => { B.time = b.dataset.bt; document.getElementById('bkOT').value = ''; paint(); });
+    document.getElementById('bkD').onchange = e => { B.day = e.target.value; draw(true); };
+    document.getElementById('bkX').onclick = () => co.close();
+    document.getElementById('bkGo').onclick = async () => {
+      const er = document.getElementById('bkErr'), ot = document.getElementById('bkOT').value;
+      const start = ot ? at(B.day, ot) : B.time;
+      const fail = m => { er.hidden = false; er.textContent = m; };
+      if (!B.svcs.length) return fail(api.msg({ code:'service_required' }));
+      if (!start) return fail(T('Pick a time.','Escoge una hora.'));
+      try {
+        await call('staff_book', { p_barber: SC.barber, p_start: start, p_service_ids: B.svcs.map(id => (SERVICES.find(s => s.id === id) || {}).uuid || id),
+          p_name: document.getElementById('bkN').value.trim(), p_phone: document.getElementById('bkP').value.trim() || null, p_note: document.getElementById('bkO').value.trim() || null });
+        co.close(); SC.day = B.day; toast(T('Booked — that time is now taken online.','Reservado — esa hora ya no aparece en línea.')); changed(); loadSchedule();
+      } catch(err) { fail(api.msg(err)); }
+    };
+  };
+  paint(); if (!co.open) co.showModal();
+}
+document.addEventListener('click', async e => {
+  if (SES.view !== 'schedule') return;
+  const t = e.target.closest('button'); if (!t) return;
+  try {
+    if (t.dataset.day) { SC.day = t.dataset.day; return renderSchedule(); }
+    if (t.id === 'addBk') return openBooking();
+    if (t.id === 'dayOff') { const w = workFor(SC.day); let reason = null;
+      await call('staff_set_day_off', { p_barber: SC.barber, p_day: SC.day, p_off: !w.off, p_reason: reason });
+      toast(w.off ? T('Back on the schedule','De vuelta en el horario') : T('Day off saved — no online bookings that day','Día libre guardado — no hay reservas en línea ese día')); return loadSchedule(); }
+    if (t.dataset.cancel) { await call('staff_appt_set', { p_appt: t.dataset.cancel, p_status: 'cancelled' }); toast(T('Booking cancelled — the time is open again','Cita cancelada — la hora está libre otra vez')); changed(); return loadSchedule(); }
+    if (t.id === 'wkCopy') { const rows = [...document.querySelectorAll('#wk .row')]; const mon = rows.find(r => r.dataset.wd === '1');
+      rows.filter(r => ['2','3','4','5'].includes(r.dataset.wd)).forEach(r => { r.querySelector('[data-wk-on]').checked = mon.querySelector('[data-wk-on]').checked; r.querySelector('[data-wk-s]').value = mon.querySelector('[data-wk-s]').value; r.querySelector('[data-wk-e]').value = mon.querySelector('[data-wk-e]').value; r.classList.toggle('off', !mon.querySelector('[data-wk-on]').checked); }); return; }
+    if (t.id === 'wkSave') {
+      const er = document.getElementById('wkErr'); er.hidden = true;
+      const week = [...document.querySelectorAll('#wk .row')].filter(r => r.querySelector('[data-wk-on]').checked).map(r => ({ weekday: +r.dataset.wd, starts: r.querySelector('[data-wk-s]').value, ends: r.querySelector('[data-wk-e]').value }));
+      if (!week.length) { er.hidden = false; er.textContent = T('Pick at least one work day. For time off, use “Take day off”.','Escoge al menos un día. Para descansar usa “Tomar el día”.'); return; }
+      if (week.some(x => x.starts >= x.ends)) { er.hidden = false; er.textContent = T('Each day must end after it starts.','Cada día debe terminar después de empezar.'); return; }
+      await call('staff_save_week', { p_barber: SC.barber, p_week: week }); toast(T('Week saved — online booking updated','Semana guardada — reservas en línea actualizadas')); return loadSchedule();
+    }
+  } catch(err) { toast(api.msg(err)); }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'schB') { SC.barber = e.target.value; loadSchedule(); }
+  if (e.target.matches && e.target.matches('[data-wk-on]')) e.target.closest('.row').classList.toggle('off', !e.target.checked);
+});
+
+/* ───────── overview (owner) ───────── */
+const DAYS = { en:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], es:['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'] };
+const hourLbl = h => lang()==='es' ? `${h}h` : `${h % 12 || 12}${h < 12 ? 'a' : 'p'}`;
+function drawOverview(){
+  app.innerHTML = `${topBar()}<div class="ov" id="ov"><p class="empty">${L('Loading…','Cargando…')}</p></div>`;
+  if (SES.ov.d) renderOverview();
+  loadOverview();
+}
+async function loadOverview(){
+  try { SES.ov.d = await call('staff_overview', { p_shop: window.SHOP_ID, p_period: SES.ov.p }); }
+  catch(err) { if (err.code !== 'network') toast(api.msg(err)); return; }
+  if (SES.view === 'overview' && !co.open) renderOverview();
+}
+function renderOverview(){
+  const el = document.getElementById('ov'); if (!el) return;
+  const d = SES.ov.d, p = SES.ov.p, es = lang() === 'es';
+  const n = d.now || {}, na = n.next_appt;
+  const pct = d.prev_cuts ? Math.round((d.cuts - d.prev_cuts) / d.prev_cuts * 100) : null;
+  const vs = p === 'today' ? T('vs. this time last week','vs. a esta hora la semana pasada') : p === 'week' ? T('vs. the 7 days before','vs. los 7 días anteriores') : T('vs. the 30 days before','vs. los 30 días anteriores');
+  const trend = pct === null ? '' : `<span class="${pct >= 0 ? 'up' : 'down'}">${pct >= 0 ? '▲' : '▼'} ${Math.abs(pct)}%</span> ${vs}`;
+  const when = p === 'today' ? T('so far today','hoy hasta ahora') : p === 'week' ? T('in the last 7 days','en los últimos 7 días') : T('in the last 30 days','en los últimos 30 días');
+  const maxB = Math.max(1, ...d.barbers.map(b => b.cuts)), maxS = Math.max(1, ...d.services.map(x => x.n));
+  const hrs = []; const hmap = Object.fromEntries(d.hours.map(x => [x.h, x.n]));
+  const hs = d.hours.map(x => x.h), h0 = Math.min(9, ...hs), h1 = Math.max(19, ...hs);
+  for (let h = h0; h <= h1; h++) hrs.push({ h, n: hmap[h] || 0 });
+  const maxH = Math.max(1, ...hrs.map(x => x.n)), topH = hrs.find(x => x.n === maxH);
+  const dmap = Object.fromEntries(d.days.map(x => [x.d, x.n])); const dys = [1,2,3,4,5,6,7].map(k => ({ k, n: dmap[k] || 0 }));
+  const maxD = Math.max(1, ...dys.map(x => x.n)), topD = dys.find(x => x.n === maxD);
+  const vbars = (arr, max, lbl, top) => `<div class="vbars">${arr.map(x => `<div><em>${x.n || ''}</em><i class="${x === top && x.n ? 'top' : ''}" style="height:${Math.round(x.n / max * 100)}%"></i><span>${lbl(x)}</span></div>`).join('')}</div>`;
+  const phoneLink = ph => ph ? `<a class="call" href="tel:${esc(ph)}">${esc(fmtPhone(ph))}</a>` : '';
+  const card = (v, label, sub) => `<div class="card"><b>${v}</b><span>${label}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
+  el.innerHTML = `
+    <div class="ov-now"><i class="dot"></i><span>${L('Right now','Ahora')}:</span>
+      <span><span class="n">${n.waiting || 0}</span>${L('waiting','esperando')}</span>
+      <span><span class="n">${n.in_chair || 0}</span>${L('in a chair','en silla')}</span>
+      <span>${na ? `${L('Next appointment','Próxima cita')}: ${esc(tm(na.at))} · ${esc(na.name)}${na.barber ? ` ${T('with','con')} ${esc(na.barber)}` : ''}` : L('No more appointments today','No hay más citas hoy')}</span></div>
+    <div class="ov-head"><div><h1><em>${d.cuts}</em> ${d.cuts === 1 ? T('cut','corte') : T('cuts','cortes')} ${when}</h1><p>${trend}</p></div>
+      <div class="seg" role="group">${[['today',L('Today','Hoy')],['week',L('Last 7 days','Últimos 7 días')],['month',L('Last 30 days','Últimos 30 días')]].map(([k,l]) => `<button type="button" data-per="${k}" aria-pressed="${p===k}">${l}</button>`).join('')}</div></div>
+    <div class="cards">
+      ${card(d.walkins, L('Walk-ins','Sin cita'), `${d.booked} ${T('booked online','con cita en línea')}`)}
+      ${card(d.new_customers, L('New customers','Clientes nuevos'), T('first visit ever','primera visita'))}
+      ${card(d.returning, L('Came back','Regresaron'), T('regulars with rewards','clientes con recompensas'))}
+      ${card(d.avg_wait_min != null ? d.avg_wait_min + ' min' : '—', L('Average wait','Espera promedio'), T('check-in to chair','del registro a la silla'))}
+      ${card(d.free_cuts, L('Free cuts given','Cortes gratis dados'), T('10-stamp rewards','premio de 10 sellos'))}
+      ${card(d.no_shows, L('No-shows','No vinieron'), T('booked but didn’t come','reservaron y no vinieron'))}
+      ${card(d.left_line, L('Left the line','Se fueron de la fila'), T('got tired of waiting','se cansaron de esperar'))}
+      ${card(d.no_phone, L('No phone given','Sin teléfono'), T('walk-ins not in rewards','sin cita, sin recompensas'))}
+    </div>
+    ${d.cuts && d.no_phone / d.cuts > 0.3 ? `<div class="tip">${L(`${Math.round(d.no_phone / d.cuts * 100)}% of cuts ${when} were walk-ins who didn’t give a phone. Ask at checkout — each phone you add is a customer you can bring back.`,`El ${Math.round(d.no_phone / d.cuts * 100)}% de los cortes ${when} fueron clientes sin teléfono. Pídelo al cobrar — cada teléfono es un cliente que puedes traer de vuelta.`)}</div>` : ''}
+    <div class="grid2">
+      <section class="box"><h2>${L('Cuts by barber','Cortes por barbero')}</h2><p class="sub">${L('who did what','quién hizo qué')}</p>
+        ${d.barbers.map(b => `<div class="hbar"><div>${esc(b.name)}${b.new_customers ? `<small>+${b.new_customers} ${T('new','nuevos')}</small>` : ''}</div><div class="tr"><div class="fl" style="width:${Math.round(b.cuts / maxB * 100)}%"></div></div><div class="v">${b.cuts}</div></div>`).join('')}</section>
+      <section class="box"><h2>${L('What people get','Qué piden')}</h2><p class="sub">${L('services on those visits','servicios en esas visitas')}</p>
+        ${d.services.length ? d.services.map(x => `<div class="hbar"><div>${esc(es ? x.name_es : x.name_en)}</div><div class="tr"><div class="fl" style="width:${Math.round(x.n / maxS * 100)}%;background:#fff"></div></div><div class="v">${x.n}</div></div>`).join('') : `<p class="empty">${L('Nothing yet.','Nada aún.')}</p>`}</section>
+    </div>
+    <div class="grid2">
+      <section class="box"><h2>${L('Busiest hours','Horas más llenas')}</h2><p class="sub">${topH && topH.n ? L(`Busiest around ${hourLbl(topH.h)}`,`Más lleno a las ${hourLbl(topH.h)}`) : L('No cuts yet','Sin cortes aún')}</p>
+        ${vbars(hrs, maxH, x => hourLbl(x.h), topH)}</section>
+      ${p === 'today' ? `<section class="box"><h2>${L('No-shows today','No vinieron hoy')}</h2><p class="sub">${L('worth a call','vale la pena llamar')}</p>
+        ${d.no_shows_today.length ? `<ul class="todo">${d.no_shows_today.map(x => `<li><span>${esc(x.name)}<small>${esc(tm(x.starts_at))}</small></span>${phoneLink(x.phone)}</li>`).join('')}</ul>` : `<p class="empty">${L('None today 👍','Ninguno hoy 👍')}</p>`}</section>`
+      : `<section class="box"><h2>${L('Busiest days','Días más llenos')}</h2><p class="sub">${L(`${(es?DAYS.es:DAYS.en)[topD.k-1]} is the busiest day`,`El ${(es?DAYS.es:DAYS.en)[topD.k-1]} es el día más lleno`)}</p>
+        ${vbars(dys, maxD, x => (es ? DAYS.es : DAYS.en)[x.k - 1], topD)}</section>`}
+    </div>
+    <div class="grid2">
+      <section class="box"><h2>${L('Free cut ready','Corte gratis listo')}</h2><p class="sub">${L('tell them next time they come in','díselo la próxima vez que vengan')}</p>
+        ${d.ready.length ? `<ul class="todo">${d.ready.map(x => `<li><span><button class="lnk" type="button" data-cust="${esc(x.id)}">${esc(x.name)}</button><small>${x.st} ${T('stamps','sellos')}</small></span>${phoneLink(x.phone)}</li>`).join('')}</ul>` : `<p class="empty">${L('Nobody yet.','Nadie aún.')}</p>`}</section>
+      <section class="box"><h2>${L('Regulars who stopped coming','Clientes que dejaron de venir')}</h2><p class="sub">${L('3+ visits, nothing in 30+ days — send a text','3+ visitas, nada en 30+ días — mándales un texto')}</p>
+        ${d.lapsed.length ? `<ul class="todo">${d.lapsed.map(x => `<li><span><button class="lnk" type="button" data-cust="${esc(x.id)}">${esc(x.name)}</button><small>${x.visits} ${T('visits','visitas')} · ${T('last','última')} ${esc(daysAgo(x.last_visit).toLowerCase())}</small></span>${phoneLink(x.phone)}</li>`).join('')}</ul>` : `<p class="empty">${L('Everyone’s coming back 👍','Todos están regresando 👍')}</p>`}</section>
+    </div>`;
+}
+
+/* ───────── customers & rewards (owner) ───────── */
+const fmtPhone = p => { const d = String(p||'').replace(/\D/g,'').replace(/^1(?=\d{10}$)/,''); return d.length === 10 ? `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}` : (p || ''); };
+const fmtDay = iso => iso ? new Date(iso).toLocaleDateString(lang()==='es'?'es-US':'en-US', { month:'short', day:'numeric', year:'numeric', timeZone: CFG.tz }) : '—';
+const daysAgo = iso => { if (!iso) return T('No visits yet','Sin visitas'); const d = Math.floor((Date.now() - new Date(iso)) / 864e5); return d < 1 ? T('Today','Hoy') : d === 1 ? T('Yesterday','Ayer') : T(`${d} days ago`,`Hace ${d} días`); };
+const mini = st => `<span class="mini" aria-label="${st}/${NEEDED}">${Array.from({length:NEEDED},(_,i)=>`<i class="${i<Math.min(st,NEEDED)?'on':''}"></i>`).join('')}</span>`;
+function drawCustomers(){
+  const F = [['all',L('Members','Miembros'),'members'],['ready',L('Free cut ready','Corte gratis listo'),'reward_ready'],['lapsed',L('Not back in 30+ days','Sin volver 30+ días'),'lapsed'],['new',L('New this month','Nuevos este mes'),'new_this_month']];
+  const sm = SES.csum || {};
+  app.innerHTML = `${topBar()}<div class="cm">
+    <div class="tiles4" id="ctiles">${F.map(([k,l,f]) => `<button type="button" data-f="${k}" aria-pressed="${SES.cf===k}"><b>${sm[f] ?? '–'}</b><span>${l}</span></button>`).join('')}
+      <button type="button" disabled style="cursor:default"><b>${sm.visits_this_month ?? '–'}</b><span>${L('Visits this month','Visitas este mes')}</span></button></div>
+    <div class="ctools"><input id="cq" type="search" inputmode="search" autocomplete="off" placeholder="${T('Search by phone or name','Buscar por teléfono o nombre')}" value="${esc(SES.cq)}">
+      <button class="btn ghost" id="csv" type="button">${L('Export CSV','Exportar CSV')}</button></div>
+    <div id="clist"><p class="empty">${L('Loading…','Cargando…')}</p></div>
+    <p class="note" style="margin-top:12px">${L(`Rewards go by phone number. Every finished visit adds a stamp; ${NEEDED} stamps = a free cut.`,`Las recompensas van por número de teléfono. Cada visita suma un sello; ${NEEDED} sellos = un corte gratis.`)}</p>
+  </div>`;
+  renderList();
+}
+function renderList(){
+  const el = document.getElementById('clist'); if (!el) return;
+  const list = SES.clist;
+  el.innerHTML = list.length ? `<table class="ctable"><thead><tr><th>${L('Customer','Cliente')}</th><th>${L('Stamps','Sellos')}</th><th class="hide-sm">${L('Visits','Visitas')}</th><th>${L('Last visit','Última visita')}</th><th class="hide-sm">${L('Texts','Textos')}</th></tr></thead><tbody>
+    ${list.map(c => `<tr class="row" data-c="${esc(c.id)}" tabindex="0"><td><b>${esc(c.name)}</b><br><span class="note">${esc(fmtPhone(c.phone))}</span></td>
+      <td>${mini(c.stamps)} <b style="margin-left:6px">${c.stamps}</b>${c.stamps >= NEEDED ? ` <span class="badge red">${T('Free cut','Gratis')}</span>` : ''}</td>
+      <td class="hide-sm">${c.visits}</td><td>${esc(daysAgo(c.last_visit))}</td><td class="hide-sm">${c.sms_ok ? '✓' : '—'}</td></tr>`).join('')}</tbody></table>`
+    : `<p class="empty">${SES.cq ? T('No one matches that search.','Nadie coincide con esa búsqueda.') : T('No members in this list yet.','Aún no hay miembros en esta lista.')}</p>`;
+}
+async function loadCustomers(){
+  try {
+    const [sum, list] = await Promise.all([ call('staff_rewards_summary', { p_shop: window.SHOP_ID }), call('staff_customers', { p_shop: window.SHOP_ID, p_q: SES.cq || null, p_filter: SES.cf }) ]);
+    SES.csum = sum; SES.clist = list || [];
+  } catch(err) { toast(api.msg(err)); }
+  if (SES.view !== 'customers') return;
+  const t = document.getElementById('ctiles');
+  if (t) { const map = { all:'members', ready:'reward_ready', lapsed:'lapsed', new:'new_this_month' };
+    t.querySelectorAll('[data-f]').forEach(b => { b.querySelector('b').textContent = SES.csum ? SES.csum[map[b.dataset.f]] : '–'; b.setAttribute('aria-pressed', SES.cf === b.dataset.f); });
+    t.lastElementChild.querySelector('b').textContent = SES.csum ? SES.csum.visits_this_month : '–'; }
+  renderList();
+}
+function exportCsv(){
+  const q = v => `"${String(v ?? '').replace(/"/g,'""')}"`;
+  const rows = [['Name','Phone','Email','Stamps','Visits','Last visit','First visit','Texts OK','Promos OK','Joined']]
+    .concat(SES.clist.map(c => [c.name, fmtPhone(c.phone), c.email, c.stamps, c.visits, c.last_visit ? fmtDay(c.last_visit) : '', c.first_visit ? fmtDay(c.first_visit) : '', c.sms_ok ? 'yes' : 'no', c.promo_ok ? 'yes' : 'no', fmtDay(c.joined)]));
+  const blob = new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type:'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `milehighblades-rewards-${SES.cf}-${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+async function openCustomer(id){
+  let d; try { d = await call('staff_customer_detail', { p_customer: id }); } catch(err) { return toast(api.msg(err)); }
+  const c = d.customer, st = d.stamps;
+  const reason = l => l.reason === 'visit' ? T('Visit','Visita') : l.reason === 'redeem' ? T('Free cut redeemed','Corte gratis canjeado') : T('Adjusted','Ajuste');
+  coBody.innerHTML = `<h2 style="font-size:30px;margin-bottom:2px">${esc(c.name)}</h2>
+    <p class="muted" style="margin:0">${esc(fmtPhone(c.phone))}${c.email ? ' · ' + esc(c.email) : ''} · ${L('Member since','Miembro desde')} ${esc(fmtDay(c.joined))}</p>
+    <div class="stamps">${Array.from({length:NEEDED},(_,i)=>`<i class="${i<Math.min(st,NEEDED)?'on':''}"></i>`).join('')}</div>
+    <p style="text-align:center;margin:0 0 10px;font-weight:700">${st >= NEEDED ? L(`${st} stamps — free cut ready`,`${st} sellos — corte gratis listo`) : L(`${st}/${NEEDED} stamps · ${NEEDED - st} to a free cut`,`${st}/${NEEDED} sellos · faltan ${NEEDED - st}`)}</p>
+    <h3 style="font-size:16px;margin:10px 0 0">${L('Visits','Visitas')} (${d.visits.length})</h3>
+    <div class="hist">${d.visits.length ? d.visits.map(v => `<div><span>${esc(fmtDay(v.at))} <small>· ${esc(v.barber || '—')}</small></span><span>${money(v.amount_cents - (v.discount_cents||0))}${v.discount_cents ? ` <small>(${money(v.discount_cents)} ${T('off','menos')})</small>` : ''}</span></div>`).join('') : `<div><small>${T('No visits yet','Sin visitas')}</small></div>`}</div>
+    <h3 style="font-size:16px;margin:10px 0 0">${L('Stamp history','Historial de sellos')}</h3>
+    <div class="hist">${d.ledger.length ? d.ledger.map(l => `<div><span>${esc(fmtDay(l.at))} <small>· ${esc(reason(l))}${l.note ? ' — ' + esc(l.note) : ''}${l.by ? ' · ' + esc(l.by) : ''}</small></span><b style="color:${l.delta < 0 ? '#ff8a8a' : '#fff'}">${l.delta > 0 ? '+' : ''}${l.delta}</b></div>`).join('') : `<div><small>${T('No stamps yet','Sin sellos')}</small></div>`}</div>
+    <h3 style="font-size:16px;margin:10px 0 6px">${L('Fix stamps','Corregir sellos')}</h3>
+    <div class="adj"><select id="adjD" aria-label="${T('Change','Cambio')}">${[3,2,1,-1,-2,-3].map(n => `<option value="${n}" ${n===1?'selected':''}>${n>0?'+':''}${n}</option>`).join('')}</select>
+      <input id="adjN" type="text" maxlength="200" placeholder="${T('Reason (required) — e.g. forgot to check in','Motivo (obligatorio) — ej. no se registró')}">
+      <button class="btn primary" id="adjGo" type="button">${L('Save','Guardar')}</button></div>
+    <p class="err" id="adjErr" hidden></p>
+    <button class="btn ghost" style="width:100%;margin-top:14px" id="cdClose" type="button">${L('Close','Cerrar')}</button>`;
+  if (!co.open) co.showModal();
+  document.getElementById('cdClose').onclick = () => co.close();
+  document.getElementById('adjGo').onclick = async () => {
+    const er = document.getElementById('adjErr');
+    try {
+      await call('staff_adjust_stamps', { p_customer: c.id, p_delta: parseInt(document.getElementById('adjD').value, 10), p_note: document.getElementById('adjN').value.trim() });
+      toast(T('Stamps updated','Sellos actualizados')); await openCustomer(c.id); loadCustomers(); changed();
+    } catch(err) { er.hidden = false; er.textContent = api.msg(err); }
+  };
+}
+
+/* ───────── checkout dialog ───────── */
+const co = document.getElementById('co'), coBody = document.getElementById('coBody');
+function openCheckout(kind, rec){
+  let cust = rec.customer_id || (kind === 'appt' && SES.demo ? rec.id : null);
+  const st = SES.stamps[cust] || 0;
+  const amount = kind === 'appt' ? rec.est_total_cents : est(rec);
+  const name = kind === 'appt' ? (rec.customer || {}).name : rec.display_name;
+  coBody.innerHTML = `<h2 style="font-size:30px">${L('Checkout','Cobrar')} · ${esc(name)}</h2>
+    <div class="field"><label for="amt">${L('Price (before discounts)','Precio (antes de descuentos)')}</label><input id="amt" type="number" inputmode="decimal" min="0" step="1" value="${amount/100}"></div>
+    ${kind === 'appt' && rec.discount_cents ? `<p class="muted">${L('Booked with the $5 first-visit discount.','Reservó con $5 de descuento de primera visita.')}</p>` : ''}
+    ${cust ? `<div class="stamps">${Array.from({length:NEEDED},(_,i)=>`<i class="${i<Math.min(st,NEEDED)?'on':''}"></i>`).join('')}</div>
+      ${st >= NEEDED ? `<label class="check"><input type="checkbox" id="rd"><span>${L(`Redeem free cut (uses ${NEEDED} stamps)`,`Usar corte gratis (usa ${NEEDED} sellos)`)}</span></label>` : `<p class="note" style="text-align:center">${L(`${st}/${NEEDED} stamps — this visit adds 1`,`${st}/${NEEDED} sellos — esta visita suma 1`)}</p>`}`
+      : kind === 'queue' ? `<div class="field"><label for="aph">${L('Add their phone to earn a stamp (optional)','Agrega su teléfono para ganar un sello (opcional)')}</label><input id="aph" type="tel" inputmode="numeric" autocomplete="off" placeholder="(303) 555-0123"></div>`
+      : `<p class="note">${L('No phone on file — no stamp for this visit.','Sin teléfono — esta visita no suma sello.')}</p>`}
+    <p class="err" id="coErr" hidden></p>
+    <div class="nav2"><button class="btn ghost" id="coCancel" type="button">${L('Cancel','Cancelar')}</button><button class="btn primary" id="coGo" type="button">${L('Complete','Completar')}</button></div>`;
+  co.showModal();
+  document.getElementById('coCancel').onclick = () => co.close();
+  document.getElementById('coGo').onclick = async () => {
+    const v = Math.round(parseFloat(document.getElementById('amt').value || '0') * 100);
+    const er = document.getElementById('coErr');
+    if (!(v >= 0)) { er.hidden = false; er.textContent = T('Enter a price.','Escribe un precio.'); return; }
+    const redeem = !!(document.getElementById('rd') || {}).checked;
+    const aph = document.getElementById('aph'), phd = aph ? aph.value.replace(/\D/g,'') : '';
+    try {
+      if (phd) { const a = await call('staff_attach_phone', { p_entry: rec.id, p_phone: phd }); cust = a.customer_id; rec.customer_id = a.customer_id; SES.stamps[cust] = a.stamps; aph.disabled = true; }
+      const r = kind === 'appt'
+        ? await call('staff_finish_appt', { p_appt: rec.id, p_amount_cents: v, p_redeem: redeem })
+        : await call('staff_finish_entry', { p_entry: rec.id, p_amount_cents: v, p_redeem: redeem });
+      coBody.innerHTML = `<p class="muted" style="text-align:center;margin:0">${L('Collect','Cobrar')}</p>
+        <div class="collect">${money(r.due_cents)}</div>
+        ${r.discount_cents ? `<p style="text-align:center;margin:0">${r.redeemed ? L('Free cut redeemed 🎉','Corte gratis canjeado 🎉') : L(`${money(r.discount_cents)} off`,`${money(r.discount_cents)} de descuento`)}</p>` : ''}
+        ${(r.member ?? !!cust) ? `<div class="stamps">${Array.from({length:NEEDED},(_,i)=>`<i class="${i<Math.min(r.stamps,NEEDED)?'on':''}"></i>`).join('')}</div><p class="note" style="text-align:center">${r.reward_ready ? L('Free cut earned — next visit is on us!','¡Ganó un corte gratis para la próxima!') : L(`${r.stamps}/${NEEDED} stamps`,`${r.stamps}/${NEEDED} sellos`)}</p>` : `<p class="note" style="text-align:center">${L('No phone — no stamp this visit.','Sin teléfono — esta visita no suma sello.')}</p>`}
+        <button class="btn primary" style="width:100%;margin-top:12px" id="coOk" type="button">${L('Done','Listo')}</button>`;
+      document.getElementById('coOk').onclick = () => co.close();
+      if (cust && (r.member ?? true)) SES.stamps[cust] = r.stamps;
+      changed(); await refresh();
+    } catch(err) { er.hidden = false; er.textContent = api.msg(err); }
+  };
+}
+
+/* ───────── actions ───────── */
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t || !SES.staff) return;
+  try {
+    if (t.id === 'out') return signOut();
+    if (t.dataset.v) { SES.view = t.dataset.v; draw(); if (SES.view === 'customers') loadCustomers(); else if (SES.view === 'today') refresh(); return; }
+    if (SES.view === 'schedule') return;
+    if (t.dataset.f) { SES.cf = t.dataset.f; return loadCustomers(); }
+    if (t.dataset.per) { SES.ov.p = t.dataset.per; document.querySelectorAll('[data-per]').forEach(b => b.setAttribute('aria-pressed', b.dataset.per === SES.ov.p)); return loadOverview(); }
+    if (t.dataset.cust) return openCustomer(t.dataset.cust);
+    if (t.id === 'csv') return exportCsv();
+    if (t.id === 'callNext') {
+      const r = await call('staff_call_next', { p_shop: window.SHOP_ID, p_barber: myId() });
+      toast(r ? T(`Called ${r.display_name}`,`Llamaste a ${r.display_name}`) : T('Nobody waiting for you right now.','Nadie esperando por ti ahora.'));
+      changed(); return refresh();
+    }
+    const id = t.dataset.id; if (!id) return;
+    if (t.dataset.a) {
+      const rec = SES.queue.find(x => x.id === id);
+      if (t.dataset.a === 'call') await call('staff_call', { p_entry: id, p_barber: myId() || null });
+      if (t.dataset.a === 'chair') await call('staff_queue_set', { p_entry: id, p_status: 'in_chair', p_barber: myId() || null });
+      if (t.dataset.a === 'back') await call('staff_queue_set', { p_entry: id, p_status: 'waiting' });
+      if (t.dataset.a === 'left') await call('staff_queue_set', { p_entry: id, p_status: 'left' });
+      if (t.dataset.a === 'done') return openCheckout('queue', rec);
+      changed(); return refresh();
+    }
+    if (t.dataset.p) {
+      const rec = SES.appts.find(x => x.id === id);
+      if (t.dataset.p === 'done') return openCheckout('appt', rec);
+      await call('staff_appt_set', { p_appt: id, p_status: t.dataset.p });
+      changed(); return refresh();
+    }
+  } catch(err) { toast(api.msg(err)); refresh(); }
+});
+document.addEventListener('click', e => { const r = e.target.closest('tr[data-c]'); if (r) openCustomer(r.dataset.c); });
+document.addEventListener('keydown', e => { const r = e.target.closest && e.target.closest('tr[data-c]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openCustomer(r.dataset.c); } });
+document.addEventListener('input', e => { if (e.target.id === 'cq') { SES.cq = e.target.value; clearTimeout(loadCustomers.t); loadCustomers.t = setTimeout(loadCustomers, 250); } });
+document.addEventListener('change', e => { if (e.target.id === 'shopSel') { try { sessionStorage.setItem('mhb-shop', e.target.value); } catch(x) {} const u = new URL(location.href); u.searchParams.set('shop', e.target.value); u.searchParams.delete('autologin'); location.href = u.toString(); } });
+document.addEventListener('change', e => { if (e.target.id === 'me') { SES.me = e.target.value; store.set('mhb-me', SES.me); draw(); } });
+document.addEventListener('langchange', () => { if (SES.staff) { draw(); if (SES.view === 'customers') renderList(); } else drawLogin(); });
+
+async function refresh(){ try { await load(); } catch(err) { if (err.code !== 'network') toast(api.msg(err)); } if (!co.open && SES.view === 'today') draw(); }
+async function start(){
+  if (isOwner() && !start.once) { start.once = true; SES.view = 'overview'; }
+  if (SES.view === 'overview') drawOverview(); else await refresh();
+  clearInterval(start.t); let tick = 0;
+  start.t = setInterval(() => { if (co.open) return; tick++; if (SES.view === 'today') refresh(); else if (SES.view === 'overview' && tick % 6 === 0) loadOverview(); }, CFG.demoShop ? 5000 : 10000);
+}
+bus.on(m => { if (m && m.type === 'changed' && SES.staff && !co.open) SES.view === 'today' ? refresh() : SES.view === 'overview' ? loadOverview() : loadCustomers(); });
+const changed = () => bus.post({ type:'changed' });
+
+(async () => {
+  const s = loadSession();
+  if (s && api.live) {
+    try { await useSession(s); await start(); return; }
+    catch(e) { try { const n = await refreshSession(); await useSession(n); await start(); return; } catch(e2) { store.del('mhb-session'); } }
+  }
+  if (CFG.demoShop && api.live && /[?&]autologin=demo/.test(location.search)) {
+    try { const n = await api.auth('password', { email: 'demo@milehighblades.example', password: 'MileHighDemo' }); saveSession(n); await useSession(n); await start(); return; }
+    catch(e) { api.token = null; }
+  }
+  drawLogin();
+})();
+});
+</script>
+
+</body>
+</html>

@@ -193,7 +193,7 @@ api.onUnauthorized = () => { if (!SES.demo) refreshSession().catch(signOut); };
 async function useSession(s){
   api.token = s.access_token; SES.user = jwtSub(s.access_token);
   const rows = await api.req(`staff?select=shop_id,role,barber_id,shop:shops(slug,name,is_demo)&user_id=eq.${SES.user}`);
-  SES.shops = (rows || []).map(r => ({ slug: r.shop && r.shop.slug, demo: r.shop && r.shop.is_demo, name: r.shop && r.shop.name })).filter(x => x.slug);
+  SES.shops = (rows || []).map(r => ({ slug: r.shop && r.shop.slug, demo: r.shop && r.shop.is_demo, name: r.shop && r.shop.name })).filter(x => x.slug && (x.slug === 'catrachos' || x.slug.startsWith('catrachos-')));
   const st = (rows || []).find(r => r.shop_id === window.SHOP_ID);
   if (!st) throw new ApiError('not_allowed');
   SES.staff = st;

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Line · Mile High Blades</title>
+<meta name="description" content="Mile High Blades live walk-in board.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2cad0fee">
+<meta name="theme-color" content="#0a0c11">
+<link rel="manifest" href="manifest.webmanifest" id="mf">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Mile High Blades">
+<script>(function(){try{var m=location.search.match(/[?&]shop=([a-z0-9-]+)/),s=m?m[1]:sessionStorage.getItem('mhb-shop');if(s==='milehighblades-demo')document.getElementById('mf').href='manifest-demo.webmanifest'}catch(e){}})()</script>
+</head>
+<body data-page="board" data-chrome="none">
+<script src="data.js?v=2d5567ee"></script>
+<style>
+body{padding:0!important;overflow:hidden;height:100vh;cursor:none}
+.tv{height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,.9fr);grid-template-rows:auto minmax(0,1fr) auto;
+  background:radial-gradient(60% 70% at 15% 0%,rgba(31,79,168,.4),transparent 70%),radial-gradient(40% 50% at 100% 100%,rgba(232,93,16,.25),transparent 70%),var(--bg)}
+.tv-head{grid-column:1/-1;display:flex;align-items:center;gap:2vw;padding:1.6vh 2.5vw;border-bottom:.5vh solid var(--red)}
+.tv-head img{height:9vh;transform:rotate(-6deg)}
+.tv-head b{font:400 4.4vh "Archivo Black",sans-serif;margin-right:auto}
+.clock{font:400 4.4vh "Archivo Black",sans-serif}
+.pill{font-weight:700;font-size:2.4vh;background:#000;border:.3vh solid #fff;padding:1vh 1.4vw;display:flex;gap:1vw;align-items:center}
+.col{padding:3vh 2.5vw;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.col h2{font-size:4.2vh;margin-bottom:2.2vh;display:flex;align-items:center;gap:1vw}
+.col h2 .tag{font:700 1.8vh "Space Grotesk",sans-serif;background:var(--red);padding:.6vh 1vw;transform:rotate(-2deg);text-transform:none}
+.chair{background:var(--panel);border:.3vh solid var(--line);border-left:1vh solid var(--red);padding:1.8vh 1.4vw;margin-bottom:1.4vh}
+.chair b{display:block;font:400 3.6vh "Archivo Black",sans-serif;text-transform:uppercase}
+.chair span{color:var(--muted);font-size:2.2vh;font-weight:700}
+.row{display:grid;grid-template-columns:7vh minmax(0,1fr) auto;gap:1.4vw;align-items:center;padding:1.5vh 0;border-bottom:.25vh solid var(--line)}
+.row .n{width:7vh;height:7vh;display:grid;place-items:center;background:var(--panel2);font:400 3.4vh "Archivo Black",sans-serif}
+.row.called .n{background:var(--red);animation:pulse 1.4s infinite}
+.row b{font:400 3.6vh "Archivo Black",sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.row small{display:block;color:var(--muted);font-size:2vh;font-weight:700}
+.row .w{font:400 3vh "Archivo Black",sans-serif;white-space:nowrap}
+.row.called .w{color:var(--red)}
+@keyframes pulse{50%{box-shadow:0 0 0 1vh rgba(232,93,16,.35)}}
+.side{border-left:.3vh solid var(--line);align-items:center;text-align:center;justify-content:space-evenly;gap:2vh}
+.side .side-logo{width:auto;height:22vh;max-width:90%;object-fit:contain;transform:rotate(6deg);filter:drop-shadow(0 1.4vh 2vh rgba(0,0,0,.6))}
+.qr{background:#fff;padding:1.2vh;width:20vh;height:20vh;flex:none;display:grid;place-items:center}
+.qr img,.qr canvas{width:100%!important;height:100%!important}
+.side p{font-size:2.3vh;font-weight:700;margin:0;max-width:none}
+.empty{color:var(--muted);font-size:2.8vh;font-weight:700}
+.tv-foot{grid-column:1/-1;background:var(--red);border-top:.4vh solid #000;overflow:hidden;white-space:nowrap}
+.tv-foot div{display:inline-flex;gap:3vw;padding:1.4vh 0;font:400 2.6vh "Archivo Black",sans-serif;text-transform:uppercase;animation:tick 40s linear infinite}
+.tv-foot span::after{content:"✂";margin-left:3vw;opacity:.8}
+.demo{position:fixed;bottom:8vh;right:1vw;font-size:1.6vh;color:var(--muted)}
+@media (max-aspect-ratio:4/3){.tv{grid-template-columns:1fr 1fr}.side{display:none}}
+</style>
+
+<div class="tv">
+  <div class="tv-head">
+    <img src="img/logo.png" alt="">
+    <b>MILE HIGH BARBERS</b>
+    <div class="pill"><span class="dot"></span><span data-open><span lang="en">Wait ~<span data-wait>–</span> min</span><span lang="es">Espera ~<span data-wait>–</span> min</span></span><span data-closed hidden><span lang="en">Closed</span><span lang="es">Cerrado</span></span></div>
+    <div class="clock" id="clock"></div>
+  </div>
+  <section class="col">
+    <h2><span lang="en">In the chair</span><span lang="es">En la silla</span></h2>
+    <div id="chairs"></div>
+  </section>
+  <section class="col" style="border-left:.3vh solid var(--line)">
+    <h2><span lang="en">Up next</span><span lang="es">Siguen</span> <span class="tag" id="count"></span></h2>
+    <div id="next"></div>
+  </section>
+  <aside class="col side">
+    <img class="side-logo" src="img/logo.png" alt="Mile High Blades">
+    <div class="qr" id="qr" aria-label="QR code to join the line"></div>
+    <p><span lang="en">Scan to join the line<br>&amp; get $5 off your first visit</span><span lang="es">Escanea para unirte a la fila<br>y ahorra $5 en tu primera visita</span></p>
+  </aside>
+  <div class="tv-foot" aria-hidden="true"><div id="tick"></div></div>
+</div>
+<p class="demo" id="demo" hidden>Preview · sample line</p>
+
+<script src="app.js?v=e7772ef7"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+ready.then(() => {
+const JOIN_URL = CFG.demoShop ? new URL('index.html?join=1&shop=milehighblades-demo', location.href).href : 'https://samuelsaenz1996.github.io/saenztech-previews/previews/mile-high-blades-denver/?join=1';
+try { new QRCode(document.getElementById('qr'), { text: JOIN_URL, width: 256, height: 256, colorDark:'#000', colorLight:'#fff', correctLevel: QRCode.CorrectLevel.M }); } catch(e) {}
+
+const SAMPLE = [
+  { pos:0, display_name:'Andrés M.', barber_name:'Jenn', status:'in_chair', est_wait_min:0 },
+  { pos:0, display_name:'Jaden P.', barber_name:'Cesar', status:'in_chair', est_wait_min:0 },
+  { pos:1, display_name:'Kevin R.', barber_name:'Julian', status:'called', est_wait_min:0 },
+  { pos:2, display_name:'Daniel F.', barber_name:null, status:'waiting', est_wait_min:8 },
+  { pos:3, display_name:'Brayan T.', barber_name:'Cesar', status:'waiting', est_wait_min:19 },
+  { pos:4, display_name:'Chris L.', barber_name:null, status:'waiting', est_wait_min:27 }
+];
+const any = () => L('First available','El primero');
+function paint(rows){
+  const chairs = rows.filter(r => r.status === 'in_chair'), line = rows.filter(r => r.status !== 'in_chair');
+  document.getElementById('chairs').innerHTML = chairs.length
+    ? chairs.map(r => `<div class="chair"><b>${esc(r.display_name)}</b><span>${L('with','con')} ${esc(r.barber_name || '—')}</span></div>`).join('')
+    : `<p class="empty">${L('Chairs open — walk right in!','Sillas libres — ¡pásale!')}</p>`;
+  document.getElementById('count').innerHTML = line.length ? L(`${line.length} waiting`,`${line.length} esperando`) : '';
+  document.getElementById('next').innerHTML = line.length
+    ? line.slice(0, 7).map(r => `<div class="row ${r.status}"><span class="n">${r.pos}</span>
+        <div><b>${esc(r.display_name)}</b><small>${r.barber_name ? esc(r.barber_name) : any()}</small></div>
+        <span class="w">${r.status === 'called' ? L('Your turn!','¡Te toca!') : r.est_wait_min > 0 ? `~${r.est_wait_min} min` : L('Soon','Pronto')}</span></div>`).join('')
+      + (line.length > 7 ? `<p class="empty" style="margin-top:1.4vh">+${line.length - 7} ${L('more','más')}</p>` : '')
+    : `<p class="empty">${L('No wait right now.','Sin espera ahora.')}</p>`;
+}
+async function tick(){
+  let rows = SAMPLE;
+  if (api.live) { try { rows = await api.rpc('public_queue_board', { p_slug: CFG.shop }); } catch(e) { return; } }
+  document.getElementById('demo').hidden = api.live;
+  paint(rows); refreshQueue();
+}
+const words = ['Fades','Designs','Beards','Kids cuts','Braids','Se habla español','Rewards: 10th cut free','Walk-ins welcome'];
+document.getElementById('tick').innerHTML = [...words,...words].map(w=>`<span>${w}</span>`).join('');
+const clock = () => document.getElementById('clock').textContent = new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:CFG.tz});
+clock(); setInterval(clock, 15000);
+tick(); setInterval(tick, CFG.demoShop ? 5000 : 10000);
+bus.on(m => { if (m && m.type === 'changed') tick(); });
+// alternate English / Spanish every 15 seconds
+if (window.top === window) setInterval(() => setLang(lang() === 'en' ? 'es' : 'en'), 15000);
+document.addEventListener('langchange', () => tick());
+});
+</script>
+
+</body>
+</html>

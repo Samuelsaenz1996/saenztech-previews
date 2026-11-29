@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book an Appointment · Mile High Blades</title>
+<meta name="description" content="Book your haircut, beard or kids cut at Mile High Blades, Denver. Pick your barber and time in under a minute.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2cad0fee">
+<meta name="theme-color" content="#0a0c11">
+<link rel="manifest" href="manifest.webmanifest" id="mf">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Mile High Blades">
+<script>(function(){try{var m=location.search.match(/[?&]shop=([a-z0-9-]+)/),s=m?m[1]:sessionStorage.getItem('mhb-shop');if(s==='milehighblades-demo')document.getElementById('mf').href='manifest-demo.webmanifest'}catch(e){}})()</script>
+</head>
+<body data-page="book">
+<script src="data.js?v=2d5567ee"></script>
+<section class="phead"><div class="wrap">
+  <p class="eyebrow"><span lang="en">Book online</span><span lang="es">Reserva en línea</span></p>
+  <h1><span lang="en">Your chair, your time.</span><span lang="es">Tu silla, a tu hora.</span></h1>
+  <p class="lead"><span lang="en">Four quick steps. Pay at the shop.</span><span lang="es">Cuatro pasos rápidos. Pagas en la barbería.</span></p>
+</div></section>
+<section class="band"><div class="wrap booker">
+  <div>
+    <div class="appbar hide-in-app" id="appbar"><div><b><span lang="en">📲 Get the Mile High Blades app</span><span lang="es">📲 Descarga la app de Mile High Blades</span></b><p><span lang="en">Book in two taps and see your stamps. No app store needed.</span><span lang="es">Reserva en dos toques y ve tus sellos. Sin tienda de apps.</span></p></div><button class="btn primary" type="button" data-install><span lang="en">Add to Home Screen</span><span lang="es">Agregar a inicio</span></button></div>
+    <div class="myr" id="myr" hidden></div>
+    <div class="stepbar" id="bar"></div>
+    <div id="stage" aria-live="polite"></div>
+    <div class="nav2" id="nav"><button class="btn ghost" id="back" type="button"><span lang="en">← Back</span><span lang="es">← Atrás</span></button><button class="btn primary" id="next" type="button"><span lang="en">Continue</span><span lang="es">Continuar</span></button></div>
+  </div>
+  <aside class="card summary" aria-label="Summary">
+    <h3><span lang="en">Your booking</span><span lang="es">Tu reserva</span></h3>
+    <dl id="sum"></dl>
+    <div class="total"><span><span lang="en">Estimated total</span><span lang="es">Total estimado</span></span><span id="tot">$0</span></div>
+    <p class="note" style="margin:10px 0 0" id="disc"></p>
+  </aside>
+</div></section>
+
+<script src="app.js?v=e7772ef7"></script>
+
+<script>
+ready.then(() => {
+const S = { step:0, svcs:[], barber:null, date:null, time:null, slots:null, loading:false, done:false, err:'' };
+const steps = [['Service','Servicio'],['Barber','Barbero'],['Date & time','Fecha y hora'],['Your info','Tus datos']];
+const stage = document.getElementById('stage');
+const es = () => lang()==='es';
+const loc = () => es() ? 'es-US' : 'en-US';
+const h = location.hash.slice(1);
+if (SERVICES.some(s=>s.id===h)) S.svcs=[h];
+if (BARBERS.some(b=>b.id===h)) S.barber=h;
+
+// shop-local calendar days (America/Denver)
+const shopNow = new Date(new Date().toLocaleString('en-US',{timeZone:CFG.tz}));
+const days = Array.from({length:14},(_,i)=>{const d=new Date(shopNow);d.setHours(12,0,0,0);d.setDate(d.getDate()+i);return d;}).filter(d => HOURS[d.getDay()]);
+const key = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const svc = id => SERVICES.find(s=>s.id===id);
+const bar = id => BARBERS.find(b=>b.id===id);
+const mins = () => S.svcs.reduce((a,id)=>a+svc(id).mins,0);
+const tlabel = iso => new Date(iso).toLocaleTimeString(loc(),{hour:'numeric',minute:'2-digit',timeZone:CFG.tz});
+
+// demo-mode slots (preview only)
+const seed = str => { let x=0; for (const c of str) x=(x*31+c.charCodeAt(0))>>>0; return x; };
+const demoSlots = () => {
+  const d = days.find(x=>key(x)===S.date); const [o,c] = HOURS[d.getDay()]; const out=[];
+  for (let m=o*60; m+Math.max(mins(),30)<=c*60; m+=30) {
+    const hh = String(Math.floor(m/60)).padStart(2,'0'), mm = String(m%60).padStart(2,'0');
+    out.push({ start:`${S.date}T${hh}:${mm}:00-07:00`, taken: seed(S.date+m+(S.barber||'any'))%4===0 });
+  }
+  return out.filter(x=>!x.taken && new Date(x.start) > new Date(Date.now()+15*60000));
+};
+async function loadSlots(){
+  S.slots = null; S.loading = true; S.err = ''; render();
+  try {
+    if (api.live) {
+      const r = await api.rpc('get_availability', { p_slug: CFG.shop, p_day: S.date, p_minutes: mins(), p_barber: S.barber && S.barber!=='any' ? bar(S.barber).uuid : null });
+      S.slots = r.map(x => ({ start: x.slot_start }));
+    } else S.slots = demoSlots();
+  } catch(e) { S.err = api.msg(e); S.slots = []; }
+  S.loading = false; render();
+}
+const valid = () => [S.svcs.some(id=>!svc(id).addon), !!S.barber, !!(S.date && S.time), true][S.step];
+
+function render(){
+  document.getElementById('bar').innerHTML = steps.map(([en,sp],i)=>`<span class="${i===S.step?'on':i<S.step?'done':''}">${i+1}. ${L(en,sp)}</span>`).join('');
+  document.getElementById('back').style.visibility = S.step && !S.done ? 'visible' : 'hidden';
+  document.getElementById('nav').hidden = S.done;
+  const nx = document.getElementById('next'); nx.disabled = !valid(); nx.style.opacity = valid()?1:.4;
+  nx.innerHTML = S.step===3 ? L('Confirm booking','Confirmar reserva') : L('Continue','Continuar');
+  if (S.done) return;
+  if (S.step===0) stage.innerHTML = `<h2 style="font-size:32px">${L('What are we doing today?','¿Qué te hacemos hoy?')}</h2><p class="muted">${L('Pick one or more for one person. Designs are add-ons. Booking for you and your kid? Book two appointments back to back.','Escoge uno o más para una persona. Los diseños son adicionales. ¿Para ti y tu niño? Reserva dos citas seguidas.')}</p><div class="opts">${SERVICES.map(s=>`<button type="button" class="opt" data-s="${esc(s.id)}" aria-pressed="${S.svcs.includes(s.id)}"><strong>${L(esc(s.en),esc(s.es))} · ${money(s)}</strong><small>~${s.mins} min${s.addon?' · '+L('add-on','adicional'):''}</small></button>`).join('')}</div>`;
+  if (S.step===1) stage.innerHTML = `<h2 style="font-size:32px">${L('Who do you want?','¿Con quién?')}</h2><div class="opts"><button type="button" class="opt" data-b="any" aria-pressed="${S.barber==='any'}"><strong>${L('First available','El primero disponible')}</strong><small>${L('Most open times','Más horarios libres')}</small></button>${BARBERS.map(b=>`<button type="button" class="opt" data-b="${esc(b.id)}" aria-pressed="${S.barber===b.id}"><strong>${esc(b.name)}</strong><small>${L(esc(b.en),esc(b.es))}</small></button>`).join('')}</div>`;
+  if (S.step===2) {
+    const times = S.loading ? `<p class="muted">${L('Finding open times…','Buscando horarios…')}</p>`
+      : !S.date ? `<p class="muted">${L('Choose a day to see times.','Escoge un día para ver horarios.')}</p>`
+      : S.err ? `<p class="err">${esc(S.err)}</p>`
+      : S.slots && S.slots.length ? `<div class="opts times">${S.slots.map(x=>`<button type="button" class="opt" data-t="${esc(x.start)}" aria-pressed="${S.time===x.start}">${tlabel(x.start)}</button>`).join('')}</div>`
+      : `<p class="muted">${L('Fully booked — try another day or join the walk-in line.','Lleno — prueba otro día o únete a la fila.')}</p>`;
+    stage.innerHTML = `<h2 style="font-size:32px">${L('Pick a day','Escoge el día')}</h2><div class="days">${days.map(d=>`<button type="button" class="opt" data-d="${key(d)}" aria-pressed="${S.date===key(d)}"><small>${d.toLocaleDateString(loc(),{weekday:'short'})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString(loc(),{month:'short'})}</small></button>`).join('')}</div>
+    <h3 style="margin-top:24px">${L('Open times','Horarios libres')}</h3>${times}`;
+  }
+  if (S.step===3 && !stage.querySelector('#info')) stage.innerHTML = `<h2 style="font-size:32px">${L('Almost done','Casi listo')}</h2><form id="info" novalidate>
+   <div class="field"><label for="fp">${L('Mobile number — we’ll find your rewards','Celular — buscamos tus recompensas')}</label><input id="fp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(303) 555-0123" value="${esc(store.get('mhb-phone') || '')}"></div>
+   <div class="fstat" id="fstat" hidden></div>
+   <div class="field"><label for="fn">${L('Name','Nombre')}</label><input id="fn" autocomplete="name" maxlength="80" value="${esc(store.get('mhb-name') || '')}"></div>
+   <div class="field"><label for="fe">${L('Email (optional)','Correo (opcional)')}</label><input id="fe" type="email" autocomplete="email"></div>
+   <label class="check"><input type="checkbox" id="c1" checked><span id="c1t">${L('Text me my confirmation and a reminder. Msg & data rates may apply. Reply STOP to opt out.','Envíenme la confirmación y un recordatorio por texto. Pueden aplicar tarifas. Responde STOP para cancelar.')}</span></label>
+   <label class="check"><input type="checkbox" id="c2"><span id="c2t">${L('Join Mile High Rewards and get deals by text/email — <b class="gold">$5 off my first visit</b>.','Unirme a Recompensas Mile High y recibir ofertas por texto/correo — <b class="gold">$5 de descuento en mi primera visita</b>.')}</span></label>
+   <p class="err" id="ferr" hidden></p></form>`;
+  if (S.step===3) checkPhone();
+  summary();
+}
+function summary(){
+  const sv = S.svcs.map(svc);
+  const b = S.barber==='any' ? L('First available','El primero disponible') : S.barber ? esc(bar(S.barber).name) : '';
+  const d = S.date && days.find(x=>key(x)===S.date);
+  document.getElementById('sum').innerHTML = `<dt>${L('Service','Servicio')}</dt><dd>${sv.length?sv.map(s=>L(esc(s.en),esc(s.es))).join(' + '):'—'}</dd><dt>${L('Barber','Barbero')}</dt><dd>${b||'—'}</dd><dt>${L('When','Cuándo')}</dt><dd>${d?d.toLocaleDateString(loc(),{weekday:'short',month:'short',day:'numeric'}):'—'}${S.time?' · '+tlabel(S.time):''}</dd><dt>${L('Time','Duración')}</dt><dd>${mins()?'~'+mins()+' min':'—'}</dd>`;
+  const tot = sv.reduce((a,s)=>a+s.price,0); const reward = document.querySelector('#c2')?.checked && (!S.rw || S.rw.new);
+  document.getElementById('tot').textContent = '$'+(reward?Math.max(tot-5,0):tot)+(sv.some(s=>s.from)?'+':'');
+  document.getElementById('disc').innerHTML = (S.rw && S.rw.member && !S.rw.new ? (S.rw.stamps >= S.rw.needed ? L('Free cut ready — tell your barber.','Corte gratis listo — díselo a tu barbero.') : L(`This visit adds a stamp (${S.rw.stamps + 1}/${S.rw.needed}).`,`Esta visita suma un sello (${S.rw.stamps + 1}/${S.rw.needed}).`)) : reward ? L('Includes $5 first-visit reward (new customers).','Incluye $5 de recompensa de primera visita (clientes nuevos).') : L('Join rewards on the last step for $5 off your first visit.','Únete a recompensas en el último paso: $5 menos en tu primera visita.')) + ' ' + L('Cash only.','Solo efectivo.');
+}
+function toSteps(){
+  // wait for the new step to be laid out, then bring the step bar just under the sticky header
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const hdr = document.querySelector('header'), bar = document.getElementById('bar');
+    const y = bar.getBoundingClientRect().top + window.scrollY - (hdr ? hdr.offsetHeight : 0) - 10;
+    try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch(e) { window.scrollTo(0, Math.max(0, y)); }
+  }));
+}
+stage.addEventListener('click', e => {
+  const o = e.target.closest('.opt'); if (!o || o.disabled) return;
+  if (o.dataset.b && S.step === 1) { S.barber = o.dataset.b; S.time = null; S.slots = null; S.step = 2; if (S.date) loadSlots(); else render(); toSteps(); return; }
+  if (o.dataset.s) { S.svcs = toggleService(S.svcs, o.dataset.s); S.time=null; S.slots=null; }
+  if (o.dataset.b) { S.barber = o.dataset.b; S.time=null; S.slots=null; }
+  if (o.dataset.d) { S.date = o.dataset.d; S.time = null; loadSlots(); return; }
+  if (o.dataset.t) S.time = o.dataset.t;
+  render();
+});
+stage.addEventListener('change', e => { if (e.target.id==='c2') summary(); });
+stage.addEventListener('input', e => { if (e.target.id==='fp') { clearTimeout(checkPhone.t); checkPhone.t = setTimeout(checkPhone, 350); } });
+async function checkPhone(){
+  const fp = stage.querySelector('#fp'), box = stage.querySelector('#fstat'); if (!fp || !box) return;
+  const d = fp.value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
+  if (d.length !== 10) { box.hidden = true; S.rw = null; summary(); return; }
+  try { S.rw = await lookupRewards(d); } catch(e) { box.hidden = true; return; }
+  box.hidden = false;
+  box.innerHTML = rewardsText(S.rw) + (S.rw.member && !S.rw.new ? `<div class="punch">${punchHTML(S.rw.stamps, S.rw.needed)}</div>` : '');
+  const c2t = stage.querySelector('#c2t');
+  if (c2t && S.rw.member && !S.rw.new) c2t.innerHTML = L('Keep me in Mile High Rewards and send me deals by text/email.','Mantenerme en Recompensas Mile High y enviarme ofertas por texto/correo.');
+  summary();
+}
+async function drawMine(){
+  const el = document.getElementById('myr'), ph = store.get('mhb-phone');
+  if (!ph) { el.hidden = true; return; }
+  let r; try { r = await lookupRewards(ph); } catch(e) { el.hidden = true; return; }
+  const f = ph.replace(/\D/g,''); const fmt = f.length === 10 ? `(${f.slice(0,3)}) ${f.slice(3,6)}-${f.slice(6)}` : ph;
+  el.hidden = false;
+  el.innerHTML = `<div class="top"><h3>${L('My rewards','Mis recompensas')}</h3><span class="note">${esc(fmt)} · <button class="lnk" type="button" id="forget">${L('Not you?','¿No eres tú?')}</button></span></div>
+    ${r.member && !r.new ? `<div class="punch">${punchHTML(r.stamps, r.needed)}</div>` : ''}<p>${rewardsText(r)}</p>`;
+  el.querySelector('#forget').onclick = () => { store.del('mhb-phone'); store.del('mhb-name'); drawMine(); const fp = stage.querySelector('#fp'); if (fp) { fp.value = ''; checkPhone(); } };
+}
+document.getElementById('back').addEventListener('click', () => { S.step--; render(); });
+document.getElementById('next').addEventListener('click', async () => {
+  if (!valid()) return;
+  if (S.step<3) {
+    S.step++;
+    if (S.step===2 && S.date && !S.slots) { loadSlots(); }
+    else render();
+    toSteps();
+    return;
+  }
+  const n = stage.querySelector('#fn').value.trim(), p = stage.querySelector('#fp').value.replace(/\D/g,''), em = stage.querySelector('#fe').value.trim(), er = stage.querySelector('#ferr');
+  const fail = m => { er.hidden=false; er.textContent = m; };
+  if (!n) return fail(api.msg({code:'name_required'}));
+  if (p.length<10) return fail(api.msg({code:'phone_invalid'}));
+  er.hidden = true;
+  const c1 = stage.querySelector('#c1').checked, c2 = stage.querySelector('#c2').checked;
+  const nx = document.getElementById('next'); nx.disabled = true;
+  let res;
+  try {
+    if (api.live) {
+      res = await api.rpc('book_appointment', {
+        p_slug: CFG.shop, p_service_ids: S.svcs.map(id=>svc(id).uuid), p_start: S.time, p_name: n, p_phone: p,
+        p_barber: S.barber!=='any' ? bar(S.barber).uuid : null, p_email: em || null, p_lang: lang(),
+        p_sms_consent: c1, p_sms_consent_text: c1 ? shownText(stage.querySelector('#c1t')) : null,
+        p_marketing_consent: c2, p_marketing_consent_text: c2 ? shownText(stage.querySelector('#c2t')) : null,
+        p_user_agent: navigator.userAgent });
+    } else {
+      res = { barber_name: S.barber!=='any' ? bar(S.barber).name : BARBERS[0].name, discount_cents: c2 ? 500 : 0, total_cents: S.svcs.reduce((a,id)=>a+svc(id).price*100,0) };
+    }
+  } catch(err) {
+    nx.disabled = false;
+    if (err.code === 'slot_taken') { S.step = 2; S.time = null; await loadSlots(); stage.insertAdjacentHTML('afterbegin', `<p class="err">${esc(api.msg(err))}</p>`); return; }
+    return fail(api.msg(err));
+  }
+  store.set('mhb-phone', p); store.set('mhb-name', n);
+  S.done = true; render(); drawMine();
+  const d = days.find(x=>key(x)===S.date);
+  const due = Math.max(res.total_cents - res.discount_cents, 0)/100;
+  stage.innerHTML = `<div class="card ok"><div class="big">✓</div><h2 style="font-size:34px">${es()?'¡Nos vemos, ':'See you soon, '}${esc(n.split(' ')[0])}!</h2>
+   <p class="lead" style="margin:0 auto 6px">${d.toLocaleDateString(loc(),{weekday:'long',month:'long',day:'numeric'})} · ${tlabel(S.time)}</p>
+   <p class="lead" style="margin:0 auto 18px">${L('with','con')} ${esc(res.barber_name)} · ${L('about','aprox.')} $${due}${S.svcs.some(id=>svc(id).from)?'+':''} ${L('at the shop','en la barbería')}${res.discount_cents?` (${L('$5 off applied','$5 de descuento aplicado')})`:''}</p>
+   <p class="muted" style="margin:0 auto 20px">${c1 ? L('A confirmation text is on its way.','Te mandamos la confirmación por texto.') : L('Save this screen as your confirmation.','Guarda esta pantalla como confirmación.')}${api.live?'':' '+L('(Preview — not saved.)','(Vista previa — no se guardó.)')}</p>
+   <div class="cta" style="justify-content:center"><a class="btn ghost" href="${SHOP.maps}">${L('Directions','Cómo llegar')}</a><a class="btn primary" href="index.html">${L('Back home','Volver al inicio')}</a></div></div>`;
+});
+document.addEventListener('langchange', () => { drawMine(); if (S.done) return; if (S.step===3) { summary(); checkPhone(); } else render(); });
+render(); drawMine();
+});
+</script>
+
+</body>
+</html>

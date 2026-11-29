@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mile High Blades · Denver</title>
+<meta name="description" content="Mile High Blades on W Jewell Ave, Denver. Fades, braids, designs, beards and kids cuts. Book online or join the walk-in line from your phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2cad0fee">
+<meta name="theme-color" content="#0a0c11">
+<link rel="manifest" href="manifest.webmanifest" id="mf">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Mile High Blades">
+<script>(function(){try{var m=location.search.match(/[?&]shop=([a-z0-9-]+)/),s=m?m[1]:sessionStorage.getItem('mhb-shop');if(s==='milehighblades-demo')document.getElementById('mf').href='manifest-demo.webmanifest'}catch(e){}})()</script>
+</head>
+<body data-page="home">
+<script src="data.js?v=2d5567ee"></script>
+<style>
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:2px;background:#000;border-bottom:2px solid var(--line)}
+.strip div{background:var(--bg);padding:22px max(3vw,16px);font-weight:700;color:var(--muted)}
+.strip b{display:block;font:400 32px/1.1 "Archivo Black",sans-serif;color:#fff}
+.kiosk{background:#f2efe6;padding:14px;box-shadow:10px 10px 0 var(--red);transform:rotate(-1.5deg)}
+.kiosk .scr{background:#0a0c11;padding:20px}
+.qrow{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:2px solid var(--line);font-weight:700}
+.qrow b{width:38px;height:38px;display:grid;place-items:center;background:var(--panel2);font:400 18px "Archivo Black",sans-serif}
+.qrow.now b{background:var(--red)}
+.qrow small{color:var(--muted);font-weight:400}
+.mtn-card{aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:url(img/mountains.svg) center/cover;border:3px solid #fff;box-shadow:10px 10px 0 var(--red);padding:20px}.mtn-card img{width:min(240px,60%)}
+.collage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.collage .photo{aspect-ratio:3/4}
+.collage .photo:nth-child(2){transform:rotate(-3deg);margin-top:40px}
+.collage .photo:nth-child(3){transform:rotate(4deg)}
+@media(max-width:600px){.collage{grid-template-columns:repeat(2,minmax(0,1fr))}.collage .photo:nth-child(3){display:none}}
+</style>
+
+<section class="hero">
+  <div class="hero-bg" role="img" aria-label="Mountain skyline at sunset"></div>
+  <div class="hero-in">
+    <div>
+      <span class="tape red"><span lang="en">2922 W Jewell · Denver</span><span lang="es">2922 W Jewell · Denver</span></span>
+      <h1 class="word"><span>Mile High</span><span class="b">Blades</span></h1>
+      <p class="lead">
+        <span lang="en">Clean fades, braids and kids cuts on Jewell. Open 7 days, walk-ins welcome, and now you can book or hold your spot from your phone.</span>
+        <span lang="es">Fades limpios, trenzas y cortes de niño sobre la Jewell. Abierto 7 días, bienvenidos sin cita, y ahora puedes reservar o apartar tu lugar desde el celular.</span>
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="book.html"><span lang="en">Book a cut</span><span lang="es">Reservar</span></a>
+        <button class="btn ghost" type="button" data-join><span lang="en">Join the line</span><span lang="es">Unirme a la fila</span></button>
+      </div>
+      <div class="live"><span class="dot"></span>
+        <span data-open><span lang="en">Walk-in wait now: ~<span data-wait>25</span> min</span><span lang="es">Espera sin cita: ~<span data-wait>25</span> min</span></span>
+        <span data-closed hidden><span lang="en">Closed now · see hours below</span><span lang="es">Cerrado ahora · mira el horario abajo</span></span>
+      </div>
+    </div>
+  </div>
+  <img class="sticker" src="img/logo.png" alt="Mile High Blades logo">
+</section>
+
+<div class="tickwrap"><div class="ticker" aria-hidden="true"><div id="tick"></div></div></div>
+
+<div class="strip">
+  <div><b>$35</b><span lang="en">Haircut</span><span lang="es">Corte</span></div>
+  <div><b>$25</b><span lang="en">Kids cut</span><span lang="es">Corte de niño</span></div>
+  <div><b>7 <span lang="en">days</span><span lang="es">días</span></b><span lang="en">Open all week · Walk-ins welcome</span><span lang="es">Abierto toda la semana · Sin cita</span></div>
+  <div><b>$5 off</b><span lang="en">First visit with rewards</span><span lang="es">Primera visita con recompensas</span></div>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px">
+      <div><span class="tape"><span lang="en">The menu</span><span lang="es">El menú</span></span>
+      <h2 style="margin:0"><span lang="en">Honest prices.<br>Clean work.</span><span lang="es">Precios justos.<br>Trabajo limpio.</span></h2></div>
+      <a class="btn ghost sm" href="services.html"><span lang="en">All services</span><span lang="es">Todos</span> →</a>
+    </div>
+    <div class="grid g3" id="svcGrid"></div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap split">
+    <div class="mtn-card" role="img" aria-label="Mile High Blades logo over a mountain skyline"><img src="img/logo.png" alt=""><p class="note" style="margin:0"><span lang="en">Shop photos from their Instagram go here.</span><span lang="es">Aquí van las fotos de su Instagram.</span></p></div>
+    <div>
+      <span class="tape red"><span lang="en">The shop</span><span lang="es">La barbería</span></span>
+      <h2><span lang="en">Your neighborhood shop, a mile high.</span><span lang="es">Tu barbería del barrio, a una milla de altura.</span></h2>
+      <p class="lead"><span lang="en">A modern shop with a friendly crew and good music. Fades, tapers, braids and designs, and barbers who are patient with kids and first cuts. Come for the cut, stay for the vibe.</span><span lang="es">Una barbería moderna con un equipo amable y buena música. Fades, tapers, trenzas y diseños, y barberos con paciencia para los niños y primeros cortes. Ven por el corte, quédate por el ambiente.</span></p>
+      <a class="btn primary" href="gallery.html"><span lang="en">See the work</span><span lang="es">Ver trabajos</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <span class="tape"><span lang="en">Walk-ins</span><span lang="es">Sin cita</span></span>
+      <h2><span lang="en">Skip the wait. Not the cut.</span><span lang="es">Sáltate la espera. No el corte.</span></h2>
+      <p class="lead"><span lang="en">Check in on the iPad at the door, or from your phone before you leave home. Pick your barber, see your spot, and we'll text you when you're up.</span><span lang="es">Regístrate en el iPad de la entrada o desde tu celular antes de salir. Escoge tu barbero, ve tu lugar y te mandamos un texto cuando te toque.</span></p>
+      <ol class="steps" style="padding:0;margin:24px 0">
+        <li><div><b><span lang="en">Drop your name</span><span lang="es">Pon tu nombre</span></b><br><span class="muted"><span lang="en">20 seconds, at the shop or online.</span><span lang="es">20 segundos, en la barbería o en línea.</span></span></div></li>
+        <li><div><b><span lang="en">Pick your barber</span><span lang="es">Escoge tu barbero</span></b><br><span class="muted"><span lang="en">Or take the first open chair.</span><span lang="es">O toma la primera silla libre.</span></span></div></li>
+        <li><div><b><span lang="en">Get the text</span><span lang="es">Recibe el texto</span></b><br><span class="muted"><span lang="en">We ping you when it's your turn.</span><span lang="es">Te avisamos cuando te toque.</span></span></div></li>
+      </ol>
+      <button class="btn primary" type="button" data-join><span lang="en">Join the line now</span><span lang="es">Unirme ahora</span></button>
+    </div>
+    <div class="kiosk" aria-label="Live line preview">
+      <div class="scr">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:10px">
+          <b style="font:400 22px 'Archivo Black',sans-serif;text-transform:uppercase"><span lang="en">Live line</span><span lang="es">Fila en vivo</span></b>
+          <span class="live" style="margin:0;padding:5px 10px;font-size:13px"><span class="dot"></span>~<span data-wait>25</span> min</span>
+        </div>
+        <div class="qrow now"><b>✂</b><div>Andrés M.<br><small><span lang="en">In the chair · Jenn</span><span lang="es">En la silla · Jenn</span></small></div><small>Now</small></div>
+        <div class="qrow"><b>1</b><div>Kevin R.<br><small><span lang="en">Haircut · First available</span><span lang="es">Corte · El primero</span></small></div><small>~5m</small></div>
+        <div class="qrow"><b>2</b><div>Daniel F.<br><small><span lang="en">Haircut · Cesar</span><span lang="es">Corte · Cesar</span></small></div><small>~15m</small></div>
+        <div class="qrow" style="border:0"><b>3</b><div>Brayan T.<br><small><span lang="en">Beard · Julian</span><span lang="es">Barba · Julian</span></small></div><small>~25m</small></div>
+        <p class="note" style="margin:10px 0 0"><span lang="en">Sample line shown.</span><span lang="es">Fila de ejemplo.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pole-rule"></div>
+<section class="band alt">
+  <div class="wrap split">
+    <div>
+      <span class="tape red">Mile High Rewards</span>
+      <h2><span lang="en">Loyalty pays.</span><span lang="es">La lealtad paga.</span></h2>
+      <p class="lead"><span lang="en">Join with your phone number: <b class="gold">$5 off your first visit</b>, a stamp every cut, and your 10th cut is on us.</span><span lang="es">Únete con tu número: <b class="gold">$5 de descuento en tu primera visita</b>, un sello por corte y el décimo va por nuestra cuenta.</span></p>
+      <a class="btn primary" href="rewards.html"><span lang="en">How it works</span><span lang="es">Cómo funciona</span></a>
+    </div>
+    <div class="card" style="padding:28px;border-color:#fff">
+      <div class="punch" id="punch"></div>
+      <p class="note" style="margin-top:14px"><span lang="en">6 of 10 — four more to a free cut.</span><span lang="es">6 de 10 — cuatro más para un corte gratis.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <span class="tape"><span lang="en">Pull up</span><span lang="es">Caile</span></span>
+      <h2>2922 W Jewell Ave</h2>
+      <p class="lead">Denver, CO 80219</p>
+      <div class="cta">
+        <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=2922+W+Jewell+Ave+Denver+CO+80219"><span lang="en">Directions</span><span lang="es">Cómo llegar</span></a>
+        <a class="btn ghost" href="tel:+17206282481">(720) 628-2481</a>
+      </div>
+    </div>
+    <table aria-label="Hours"><tbody id="hrs"></tbody></table>
+  </div>
+</section>
+
+<script src="app.js?v=e7772ef7"></script>
+
+<script>
+ready.then(() => {
+document.getElementById('svcGrid').innerHTML = SERVICES.map(s => `<article class="card"><div class="svc"><h3>${L(s.en,s.es)}</h3><span class="price">${money(s)}</span></div><p class="muted" style="margin:12px 0 0">${L(s.den,s.des)}</p></article>`).join('');
+document.getElementById('punch').innerHTML = Array.from({length:10},(_,i)=> i<6 ? `<b class="on">✂</b>` : i===9 ? `<b class="free">${L('FREE','GRATIS')}</b>` : `<b>${i+1}</b>`).join('');
+document.getElementById('hrs').innerHTML = hoursRows();
+const words = ['Fades','Braids','Designs','Beards','Kids cuts','Lineups','Walk-ins welcome','Se habla español'];
+document.getElementById('tick').innerHTML = [...words,...words].map(w=>`<span>${w}</span>`).join('');
+});
+</script>
+
+</body>
+</html>
