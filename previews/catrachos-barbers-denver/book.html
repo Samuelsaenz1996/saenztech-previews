@@ -81,7 +81,7 @@ function render(){
   const nx = document.getElementById('next'); nx.disabled = !valid(); nx.style.opacity = valid()?1:.4;
   nx.innerHTML = S.step===3 ? L('Confirm booking','Confirmar reserva') : L('Continue','Continuar');
   if (S.done) return;
-  if (S.step===0) stage.innerHTML = `<h2 style="font-size:32px">${L('What are we doing today?','¿Qué te hacemos hoy?')}</h2><p class="muted">${L('Pick one or more. Designs are add-ons.','Escoge uno o más. Los diseños son adicionales.')}</p><div class="opts">${SERVICES.map(s=>`<button type="button" class="opt" data-s="${esc(s.id)}" aria-pressed="${S.svcs.includes(s.id)}"><strong>${L(esc(s.en),esc(s.es))} · ${money(s)}</strong><small>~${s.mins} min${s.addon?' · '+L('add-on','adicional'):''}</small></button>`).join('')}</div>`;
+  if (S.step===0) stage.innerHTML = `<h2 style="font-size:32px">${L('What are we doing today?','¿Qué te hacemos hoy?')}</h2><p class="muted">${L('Pick one or more for one person. Designs are add-ons. Booking for you and your kid? Book two appointments back to back.','Escoge uno o más para una persona. Los diseños son adicionales. ¿Para ti y tu niño? Reserva dos citas seguidas.')}</p><div class="opts">${SERVICES.map(s=>`<button type="button" class="opt" data-s="${esc(s.id)}" aria-pressed="${S.svcs.includes(s.id)}"><strong>${L(esc(s.en),esc(s.es))} · ${money(s)}</strong><small>~${s.mins} min${s.addon?' · '+L('add-on','adicional'):''}</small></button>`).join('')}</div>`;
   if (S.step===1) stage.innerHTML = `<h2 style="font-size:32px">${L('Who do you want?','¿Con quién?')}</h2><div class="opts"><button type="button" class="opt" data-b="any" aria-pressed="${S.barber==='any'}"><strong>${L('First available','El primero disponible')}</strong><small>${L('Most open times','Más horarios libres')}</small></button>${BARBERS.map(b=>`<button type="button" class="opt" data-b="${esc(b.id)}" aria-pressed="${S.barber===b.id}"><strong>${esc(b.name)}</strong><small>${L(esc(b.en),esc(b.es))}</small></button>`).join('')}</div>`;
   if (S.step===2) {
     const times = S.loading ? `<p class="muted">${L('Finding open times…','Buscando horarios…')}</p>`
@@ -111,7 +111,7 @@ function summary(){
 }
 stage.addEventListener('click', e => {
   const o = e.target.closest('.opt'); if (!o || o.disabled) return;
-  if (o.dataset.s) { const id=o.dataset.s; S.svcs = S.svcs.includes(id) ? S.svcs.filter(x=>x!==id) : [...S.svcs,id]; S.time=null; S.slots=null; }
+  if (o.dataset.s) { S.svcs = toggleService(S.svcs, o.dataset.s); S.time=null; S.slots=null; }
   if (o.dataset.b) { S.barber = o.dataset.b; S.time=null; S.slots=null; }
   if (o.dataset.d) { S.date = o.dataset.d; S.time = null; loadSlots(); return; }
   if (o.dataset.t) S.time = o.dataset.t;

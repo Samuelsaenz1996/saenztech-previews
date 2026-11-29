@@ -1,12 +1,12 @@
 /* Shop data — services and prices are from catrachosbarbershop.com; barber profiles are samples to replace. */
 window.SERVICES = [
-  { id:'cut',    en:'Haircut',     es:'Corte de cabello', price:40, from:false, mins:45,
+  { id:'cut',    en:'Haircut',     es:'Corte de cabello', price:40, from:false, mins:45, group:'haircut',
     den:'Fades, tapers, scissor cuts and lineups, finished with a hot-towel neck shave.',
     des:'Fades, tapers, cortes con tijera y lineups, con acabado de toalla caliente en el cuello.' },
   { id:'beard',  en:'Beard',       es:'Barba',            price:40, from:false, mins:30,
     den:'Shape-up, trim and razor lineup with hot towel and beard oil.',
     des:'Perfilado, recorte y línea con navaja, con toalla caliente y aceite para barba.' },
-  { id:'kids',   en:'Kids cut',    es:'Corte de niños',   price:35, from:false, mins:30,
+  { id:'kids',   en:'Kids cut',    es:'Corte de niños',   price:35, from:false, mins:30, group:'haircut',
     den:'Patient, fun cuts for the little ones — fades welcome.',
     des:'Cortes con paciencia y buena onda para los pequeños — fades incluidos.' },
   { id:'design', en:'Design',      es:'Diseño',           price:5,  max:20, from:true, mins:15, addon:true,

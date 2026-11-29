@@ -101,7 +101,7 @@ function draw(){
     bot.innerHTML = back + next();
   }
   if (K.step === 3) {
-    screen.innerHTML = `${progress()}<h1 style="margin-top:18px">${L("What are we doing?",'¿Qué te hacemos?')}</h1><p class="lead">${L('Optional — helps us estimate your wait.','Opcional — nos ayuda a calcular la espera.')}</p>
+    screen.innerHTML = `${progress()}<h1 style="margin-top:18px">${L("What are we doing?",'¿Qué te hacemos?')}</h1><p class="lead">${L('Optional — helps us estimate your wait.','Opcional — nos ayuda a calcular la espera.')}${K.party > 1 ? '' : '<br><small class="muted">' + L('Bringing a kid too? Go back and set “How many cuts” to 2.','¿Traes a un niño también? Regresa y pon 2 en “¿Cuántos cortes?”.') + '</small>'}</p>
       <div class="tiles">${SERVICES.map(s=>`<button class="tile-b" data-s="${esc(s.id)}" aria-pressed="${K.svcs.includes(s.id)}"><b>${L(esc(s.en),esc(s.es))}</b><small>${money(s)} · ~${s.mins} min</small></button>`).join('')}</div>`;
     bot.innerHTML = back + next();
   }
@@ -167,7 +167,7 @@ document.addEventListener('click', e => {
   if (t.id === 'minus') { K.party = Math.max(1, K.party-1); document.getElementById('pty').textContent = K.party; return; }
   if (t.id === 'plus') { K.party = Math.min(4, K.party+1); document.getElementById('pty').textContent = K.party; return; }
   if (t.dataset.b !== undefined) { K.barber = t.dataset.b; K.step = 3; return draw(); }
-  if (t.dataset.s) { const id = t.dataset.s; K.svcs = K.svcs.includes(id) ? K.svcs.filter(x=>x!==id) : [...K.svcs, id]; t.setAttribute('aria-pressed', K.svcs.includes(id)); return; }
+  if (t.dataset.s) { K.svcs = toggleService(K.svcs, t.dataset.s); document.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', K.svcs.includes(b.dataset.s))); return; }
   if (t.id === 'back') { collect(); K.err=''; K.step--; return draw(); }
   if (t.id === 'skip') { return submit(true); }
   if (t.id === 'next') {

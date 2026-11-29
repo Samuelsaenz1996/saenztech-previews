@@ -45,6 +45,7 @@ const ERR = {
   too_many_bookings: ['You already have 3 upcoming bookings. Call us to change one.', 'Ya tienes 3 citas próximas. Llámanos para cambiar una.'],
   line_full: ['The line is full right now. Please try again soon.', 'La fila está llena. Intenta de nuevo pronto.'],
   service_required: ['Pick at least one main service (designs are add-ons).', 'Escoge al menos un servicio principal (los diseños son adicionales).'],
+  service_conflict: ['Pick either Haircut or Kids cut — for two people, set the number of cuts to 2.', 'Escoge Corte o Corte de niños — para dos personas, pon 2 en el número de cortes.'],
   service_invalid: ['Something changed on the menu — please refresh.', 'Algo cambió en el menú — recarga la página.'],
   invalid_credentials: ['Wrong email or password.', 'Correo o contraseña incorrectos.'],
   bad_login: ['Wrong email or password.', 'Correo o contraseña incorrectos.'],
@@ -88,7 +89,7 @@ window.HOURS = {0:[10,14],1:[10,20],2:[10,20],3:[10,20],4:[10,20],5:[10,20],6:[9
 window.ready = (async () => {
   try {
     const sel = 'id,name,first_visit_discount_cents,stamps_for_reward,' +
-      'services(id,slug,name_en,name_es,desc_en,desc_es,price_cents,price_max_cents,duration_min,is_addon,sort,active),' +
+      'services(id,slug,name_en,name_es,desc_en,desc_es,price_cents,price_max_cents,duration_min,is_addon,sort,active,exclusive_group),' +
       'barbers(id,slug,name,specialty_en,specialty_es,years,tags,photo_url,instagram,sort,active),' +
       'business_hours(weekday,opens,closes)';
     const rows = await api.req(`shops?slug=eq.${CFG.shop}&select=${encodeURIComponent(sel)}`);
@@ -98,7 +99,7 @@ window.ready = (async () => {
     window.SERVICES = s.services.filter(x=>x.active).sort((a,b)=>a.sort-b.sort).map(x => ({
       id:x.slug, uuid:x.id, en:x.name_en, es:x.name_es, den:x.desc_en||'', des:x.desc_es||'',
       price:x.price_cents/100, max:x.price_max_cents ? x.price_max_cents/100 : undefined,
-      from:!!x.price_max_cents, mins:x.duration_min, addon:x.is_addon }));
+      from:!!x.price_max_cents, mins:x.duration_min, addon:x.is_addon, group:x.exclusive_group || null }));
     window.BARBERS = s.barbers.filter(x=>x.active).sort((a,b)=>a.sort-b.sort).map(x => ({
       id:x.slug, uuid:x.id, name:x.name, i:(x.name||'?')[0].toUpperCase(), yrs:x.years,
       en:x.specialty_en||'', es:x.specialty_es||'', tags:x.tags||[], photo:x.photo_url, ig:x.instagram }));
@@ -114,6 +115,13 @@ window.ready = (async () => {
 /* ───────── helpers ───────── */
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 window.esc = esc;
+/* toggle a service in a selection; services sharing a group (Haircut / Kids cut) replace each other */
+window.toggleService = (list, id) => {
+  if (list.includes(id)) return list.filter(x => x !== id);
+  const s = (window.SERVICES||[]).find(x => x.id === id);
+  const same = s && s.group ? (window.SERVICES||[]).filter(x => x.group === s.group).map(x => x.id) : [];
+  return [...list.filter(x => !same.includes(x)), id];
+};
 const L = (en,es) => `<span lang="en">${en}</span><span lang="es">${es}</span>`;
 window.L = L;
 const fmt = h => { const ap = h >= 12 ? 'pm' : 'am'; const x = h % 12 || 12; return `${x}:00 ${ap}`; };
