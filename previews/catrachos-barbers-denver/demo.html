@@ -34,7 +34,7 @@ body{padding:0!important}
 .room{padding:clamp(24px,4vw,48px) max(3vw,14px)}
 .room-head{max-width:1500px;margin:0 auto 18px;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
 .room-head h2{margin:0}
-.tour{max-width:1500px;margin:0 auto 18px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.tour{max-width:1500px;margin:0 auto 18px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 .step{text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:var(--r);padding:12px 14px;color:#fff;cursor:pointer;font:15px "Space Grotesk",sans-serif;min-height:92px}
 .step b{display:flex;gap:8px;align-items:center;font:400 15px "Archivo Black",sans-serif;text-transform:uppercase;margin-bottom:4px}
 .step b i{font-style:normal;width:28px;height:28px;flex:none;display:grid;place-items:center;background:var(--panel2);border:2px solid var(--line)}
@@ -196,7 +196,7 @@ body{padding:0!important}
   </footer>
 </div>
 
-<script src="app.js?v=2b05b30a"></script>
+<script src="app.js?v=e8c864a2"></script>
 
 <script>
 ready.then(() => {
@@ -235,6 +235,9 @@ const STEPS = [
   { dev:'staff', spot:'[data-a=chair],[data-a=done],[data-p=done]', en:['Cash checkout','Discounts & stamps, automatic'], es:['Cobro en efectivo','Descuentos y sellos automáticos'],
     hen:'Tap “In chair”, then “Done · checkout”. First-timers get $5 off automatically, every cut earns a stamp, and Kevin R. already has a free cut waiting.',
     hes:'Toca “En silla” y luego “Listo · cobrar”. Los nuevos reciben $5 de descuento automático, cada corte suma un sello, y Kevin R. ya tiene un corte gratis.' },
+  { dev:'staff', view:'customers', spot:'#ctiles,#cq', en:['Loyalty by phone','Every customer, every stamp'], es:['Lealtad por teléfono','Cada cliente, cada sello'],
+    hen:'The owner’s Customers & Rewards tab: look anyone up by phone, see who has a free cut ready or hasn’t been back in 30 days, open a customer to see every visit, fix stamps with a reason, and export the list.',
+    hes:'La pestaña de Clientes y recompensas del dueño: busca a cualquiera por teléfono, ve quién tiene un corte gratis o no ha vuelto en 30 días, abre un cliente para ver cada visita, corrige sellos con un motivo y exporta la lista.' },
   { dev:'site', en:['Phone & website','Book or join from home'], es:['Celular y sitio web','Reserva o únete desde casa'],
     hen:'The new website: real online booking (no more broken button), the live wait time, and “Join the line” so customers can wait anywhere.',
     hes:'El sitio nuevo: reservas en línea que funcionan, la espera en vivo y “Únete a la fila” para que esperen donde quieran.' },
@@ -270,8 +273,9 @@ function drawTour(){
   document.getElementById('hint').textContent = es ? STEPS[cur].hes : STEPS[cur].hen;
 }
 function spotlight(step){
-  const d = devs.find(x => x.dataset.id === step.dev); if (!d) return;
-  d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash');
+  const d = step._d || devs.find(x => x.dataset.id === step.dev); if (!d) return;
+  if (!step._d) { d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash'); }
+  if (step.dev === 'staff') { try { const tab = d.querySelector('iframe').contentDocument.querySelector(`[data-v=${step.view || 'today'}]`); if (tab && tab.getAttribute('aria-pressed') !== 'true') { tab.click(); return setTimeout(() => spotlight(Object.assign({}, step, { dev:null, _d:d })), 700); } } catch(e) {} }
   if (!step.spot) return;
   try {
     const doc = d.querySelector('iframe').contentDocument;
@@ -297,7 +301,7 @@ const INC = [
   ['📲','Walk-in check-in','Registro sin cita','iPad at the door plus “Join the line” from any phone.','iPad en la entrada y “Únete a la fila” desde cualquier celular.'],
   ['📺','Lobby TV','TV de la sala','Live line and wait times, with a QR code to join.','Fila y espera en vivo, con código QR para unirse.'],
   ['💈','Barber dashboard','Panel de barberos','Call next, in chair, cash checkout, no-shows.','Llamar, en silla, cobro en efectivo, no-shows.'],
-  ['⭐','Rewards','Recompensas','$5 off first visit, a stamp every cut, 10th cut free.','$5 menos la primera visita, un sello por corte, el 10º gratis.'],
+  ['⭐','Rewards','Recompensas','$5 off first visit, a stamp every cut, 10th cut free — tracked by phone, with a full customer list.','$5 menos la primera visita, un sello por corte, el 10º gratis — por teléfono, con tu lista de clientes.'],
   ['💬','Texts in EN/ES','Textos en inglés/español','Confirmations and “you’re up next” — with proper opt-in.','Confirmaciones y “ya sigues” — con permiso del cliente.'],
   ['📣','Social media','Redes sociales','Instagram, TikTok, Facebook and Google — content and promos.','Instagram, TikTok, Facebook y Google — contenido y promociones.']
 ];

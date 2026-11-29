@@ -56,7 +56,7 @@ body{padding:0!important;overflow:hidden;height:100dvh;touch-action:manipulation
   <div class="k-bot" id="bot"></div>
 </div>
 
-<script src="app.js?v=2b05b30a"></script>
+<script src="app.js?v=e8c864a2"></script>
 
 <script>
 ready.then(() => {
@@ -133,7 +133,7 @@ async function submit(skip){
   if (skip) { K.phone=''; K.email=''; K.sms=false; K.mkt=false; }
   if (!skip) {
     if (K.phone && K.phone.length !== 10 && !(K.phone.length===11 && K.phone[0]==='1')) { K.err = api.msg({code:'phone_invalid'}); return draw(); }
-    if ((K.sms || K.mkt) && !K.phone && !K.email) { K.err = T('Add your mobile or email so we can reach you.','Agrega tu celular o correo para contactarte.'); return draw(); }
+    if (K.mkt && !K.phone) { K.err = T('Rewards go by your mobile number — add it to earn stamps.','Las recompensas van por tu número de celular — agrégalo para ganar sellos.'); return draw(); }
     if (K.sms && !K.phone) { K.err = T('Add your mobile number to get texts.','Agrega tu celular para recibir textos.'); return draw(); }
   }
   K.err = '';

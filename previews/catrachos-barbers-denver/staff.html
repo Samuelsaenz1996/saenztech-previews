@@ -49,6 +49,36 @@ body{padding:0!important}
 .stamps i{width:28px;height:28px;border-radius:50%;outline:2px dashed #596070;outline-offset:-2px}
 .stamps i.on{background:var(--red);outline:2px solid #fff}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:#000;font-weight:700;padding:12px 18px;z-index:200;box-shadow:6px 6px 0 var(--red)}
+.tabs{display:flex;gap:0;border:2px solid var(--line)}
+.tabs button{min-height:44px;padding:0 14px;background:transparent;color:#d3d7df;border:0;font:700 14px "Space Grotesk",sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--red);color:#fff}
+.cm{padding:18px max(3vw,14px) 40px;max-width:1200px;margin:0 auto}
+.tiles4{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media(max-width:900px){.tiles4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tiles4 button{background:var(--panel);border:2px solid var(--line);padding:14px 10px;text-align:left;color:inherit;cursor:pointer}
+.tiles4 button[aria-pressed=true]{border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+.tiles4 b{display:block;font:400 34px/1 "Archivo Black",sans-serif}
+.tiles4 span{font-size:13px;color:var(--muted);font-weight:700}
+.ctools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.ctools input{flex:1 1 260px;min-height:48px}
+.ctable{width:100%;border-collapse:collapse;background:var(--panel);border:2px solid var(--line)}
+.ctable th{text-align:left;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:10px;border-bottom:2px solid var(--line)}
+.ctable td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ctable tr.row{cursor:pointer}
+.ctable tr.row:hover td{background:rgba(255,255,255,.04)}
+.ctable td b{font-weight:700}
+.mini{display:inline-flex;gap:3px;vertical-align:middle}
+.mini i{width:10px;height:10px;border-radius:50%;outline:1.5px dashed #596070;outline-offset:-1.5px}
+.mini i.on{background:var(--red);outline:1.5px solid #fff}
+@media(max-width:720px){.ctable .hide-sm,.ctable .mini{display:none}.ctable td,.ctable th{padding:10px 8px}}
+.ctable .note{white-space:nowrap}
+.ctable td:nth-child(4){white-space:nowrap}
+.hist{max-height:220px;overflow:auto;border:2px solid var(--line);margin:6px 0 14px}
+.hist div{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line);font-size:14px}
+.hist div small{color:var(--muted)}
+.adj{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:end}
+.adj select,.adj input{min-height:46px}
+#co{max-width:min(620px,94vw)}
 .demo-bar{background:#f2efe6;color:#111;font-weight:700;font-size:13px;text-align:center;padding:6px}
 </style>
 
@@ -58,7 +88,7 @@ body{padding:0!important}
 <dialog id="co"><div class="in" id="coBody"></div></dialog>
 <div class="toast" id="toast" hidden></div>
 
-<script src="app.js?v=2b05b30a"></script>
+<script src="app.js?v=e8c864a2"></script>
 
 <script>
 ready.then(() => {
@@ -73,7 +103,7 @@ const barberName = id => (BARBERS.find(b => (b.uuid || b.id) === id) || {}).name
 const NEEDED = window.STAMPS_NEEDED || 10;
 
 /* ───────── session ───────── */
-const SES = { user:null, staff:null, me: store.get('cat-me') || '', demo:false, queue:[], appts:[], stamps:{}, phones:{} };
+const SES = { user:null, staff:null, me: store.get('cat-me') || '', demo:false, queue:[], appts:[], stamps:{}, phones:{}, view:'today', cq:'', cf:'all', clist:[], csum:null };
 const saveSession = s => store.set('cat-session', JSON.stringify(s));
 const loadSession = () => { try { return JSON.parse(store.get('cat-session') || 'null'); } catch(e) { return null; } };
 const jwtSub = t => { try { return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).sub; } catch(e) { return null; } };
@@ -105,21 +135,61 @@ function demoInit(){
     { id:'q3', display_name:'Daniel F.', party_size:1, barber_pref:b('luis').uuid||'luis', assigned_barber:null, service_ids:[cut.uuid||cut.id], status:'waiting', joined_at:m(11), customer_id:'c3', notify_sms:false, source:'kiosk' },
     { id:'q4', display_name:'Brayan T.', party_size:1, barber_pref:null, assigned_barber:null, service_ids:[beard.uuid||beard.id], status:'waiting', joined_at:m(4), customer_id:'c4', notify_sms:true, source:'kiosk' }
   ];
-  SES.stamps = { c1:3, c2:10, c3:0, c4:6 };
+  demoCustomers();
   const today = new Date(); const at = h => { const d = new Date(today); d.setHours(h, 0, 0, 0); return d.toISOString(); };
   SES.appts = [
     { id:'a1', starts_at:at(15), status:'booked', barber_id:b('luis').uuid||'luis', est_total_cents:4500, discount_cents:500, customer:{ name:'Marco Diaz', phone:'+17205550111' }, appointment_services:[{service_id:cut.uuid||cut.id}] },
     { id:'a2', starts_at:at(17), status:'booked', barber_id:b('carlos').uuid||'carlos', est_total_cents:4000, discount_cents:0, customer:{ name:'Luis Ortega', phone:'+13035550188' }, appointment_services:[{service_id:beard.uuid||beard.id}] }
   ];
 }
+const DC = [];
+function demoCustomers(){
+  const day = 864e5, bn = id => (BARBERS.find(x => x.id === id) || BARBERS[0]).name;
+  const mk = (id, name, phone, lng, n, last, barber) => {
+    const visits = [], ledger = [];
+    for (let i = 0; i < n; i++) { const at = new Date(Date.now() - (last + i * 14) * day).toISOString();
+      visits.push({ at, barber: bn(barber), amount_cents: 4000, discount_cents: i === n - 1 ? 500 : 0 });
+      ledger.push({ at, delta: 1, reason: 'visit', note: null, by: null }); }
+    const joined = new Date(Date.now() - (n ? last + (n - 1) * 14 + 1 : 0.1) * day).toISOString();
+    DC.push({ id, name, phone, email: null, lang: lng, visits, ledger, sms_ok: true, promo_ok: true, joined, first_visit: n ? visits[n-1].at : null });
+  };
+  DC.length = 0;
+  mk('c1','Andrés Morales','+17205550101','es',3,12,'carlos'); mk('c2','Kevin Ramirez','+17205550102','en',10,9,'luis');
+  mk('c3','Daniel Flores','+17205550103','es',0,0,'luis');     mk('c4','Brayan Torres','+17205550104','es',6,16,'marvin');
+  mk('a1','Marco Diaz','+17205550111','en',0,0,'luis');         mk('a2','Luis Ortega','+13035550188','en',2,33,'marvin');
+  mk('c7','Jorge Mejía','+17205550107','es',5,44,'carlos');      mk('c8','Carlos Reyes','+17205550108','es',8,6,'jose');
+  DC.forEach(c => SES.stamps[c.id] = c.ledger.reduce((a, l) => a + l.delta, 0));
+}
+const dcRow = c => { const st = c.ledger.reduce((a, l) => a + l.delta, 0), lv = c.visits.length ? c.visits[0].at : null;
+  return { id:c.id, name:c.name, phone:c.phone, email:c.email, lang:c.lang, stamps:st, visits:c.visits.length, last_visit:lv, first_visit:c.first_visit, sms_ok:c.sms_ok, promo_ok:c.promo_ok, joined:c.joined }; };
+const monthStart = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1).getTime(); };
 const est = e => e.service_ids.reduce((a, id) => a + Math.round(((SERVICES.find(s => s.uuid===id || s.id===id) || {}).price || 0) * 100), 0) * e.party_size;
 const demo = {
   staff_call_next({ p_barber }){ const e = SES.queue.filter(x => x.status==='waiting' && (!x.barber_pref || x.barber_pref===p_barber)).sort((a,b)=>a.joined_at<b.joined_at?-1:1)[0]; if (!e) return null; Object.assign(e,{status:'called',assigned_barber:p_barber,called_at:new Date().toISOString()}); return e; },
   staff_call({ p_entry, p_barber }){ const e = SES.queue.find(x=>x.id===p_entry); Object.assign(e,{status:'called',assigned_barber:p_barber||e.assigned_barber}); return e; },
   staff_queue_set({ p_entry, p_status, p_barber }){ const e = SES.queue.find(x=>x.id===p_entry); e.status=p_status; if (p_status==='in_chair'){ e.started_at=new Date().toISOString(); e.assigned_barber=p_barber||e.assigned_barber; } if (p_status==='waiting') e.assigned_barber=null; return e; },
-  checkout(cust, amount, disc, redeem){ let bal = SES.stamps[cust] || 0; if (redeem){ if (bal < NEEDED) throw new ApiError('not_enough_stamps'); disc = amount; bal -= NEEDED; } else { if (!disc && bal===0) disc = 500; bal += 1; } SES.stamps[cust]=bal; disc=Math.min(disc,amount); return { amount_cents:amount, discount_cents:disc, due_cents:amount-disc, redeemed:!!redeem, stamps:bal, reward_ready: bal>=NEEDED }; },
+  checkout(cust, amount, disc, redeem){ const dc = DC.find(c => c.id === cust); if (!dc) return { amount_cents:amount, discount_cents:Math.min(disc,amount), due_cents:amount-Math.min(disc,amount), redeemed:false, stamps:0, member:false, reward_ready:false };
+    const now = new Date().toISOString(); let bal = SES.stamps[cust] || 0; if (!dc.visits.length && !redeem && !disc) disc = 500;
+    if (redeem) { if (bal < NEEDED) throw new ApiError('not_enough_stamps'); dc.ledger.unshift({ at:now, delta:-NEEDED, reason:'redeem', note:null, by:null }); disc = amount; bal -= NEEDED; }
+    else { dc.ledger.unshift({ at:now, delta:1, reason:'visit', note:null, by:null }); bal += 1; }
+    dc.visits.unshift({ at:now, barber: barberName(myId()) || '—', amount_cents:amount, discount_cents:Math.min(disc,amount) }); if (!dc.first_visit) dc.first_visit = now;
+    SES.stamps[cust]=bal; disc=Math.min(disc,amount); return { amount_cents:amount, discount_cents:disc, due_cents:amount-disc, redeemed:!!redeem, stamps:bal, member:true, reward_ready: bal>=NEEDED }; },
   staff_finish_entry({ p_entry, p_amount_cents, p_redeem }){ const e = SES.queue.find(x=>x.id===p_entry); e.status='done'; return demo.checkout(e.customer_id, p_amount_cents ?? est(e), 0, p_redeem); },
   staff_appt_set({ p_appt, p_status }){ const a = SES.appts.find(x=>x.id===p_appt); a.status=p_status; return a; },
+  staff_attach_phone({ p_entry, p_phone }){ const e = SES.queue.find(x=>x.id===p_entry); const d = String(p_phone||'').replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
+    if (d.length !== 10) throw new ApiError('phone_invalid'); const ph = '+1' + d; let c = DC.find(x => x.phone === ph);
+    if (!c) { c = { id:'n'+(++D.seq), name:e.display_name, phone:ph, email:null, lang:lang(), visits:[], ledger:[], sms_ok:false, promo_ok:false, joined:new Date().toISOString(), first_visit:null }; DC.push(c); SES.stamps[c.id] = 0; }
+    e.customer_id = c.id; return { customer_id:c.id, name:c.name, stamps:SES.stamps[c.id]||0 }; },
+  staff_customers({ p_q, p_filter }){ const q = (p_q||'').trim().toLowerCase(), dg = q.replace(/\D/g,'');
+    return DC.map(dcRow).filter(c => !q || c.name.toLowerCase().includes(q) || (dg.length >= 3 && c.phone.includes(dg)))
+      .filter(c => p_filter==='ready' ? c.stamps >= NEEDED : p_filter==='lapsed' ? (c.last_visit && Date.now()-new Date(c.last_visit) > 30*864e5) : p_filter==='new' ? new Date(c.joined) >= monthStart() : true)
+      .sort((a,b) => (b.last_visit||'') < (a.last_visit||'') ? -1 : 1); },
+  staff_rewards_summary(){ const r = DC.map(dcRow); return { members:r.length, reward_ready:r.filter(c=>c.stamps>=NEEDED).length, lapsed:r.filter(c=>c.last_visit && Date.now()-new Date(c.last_visit) > 30*864e5).length,
+    new_this_month:r.filter(c=>new Date(c.joined)>=monthStart()).length, visits_this_month:DC.reduce((a,c)=>a+c.visits.filter(v=>new Date(v.at)>=monthStart()).length,0), stamps_needed:NEEDED }; },
+  staff_customer_detail({ p_customer }){ const c = DC.find(x=>x.id===p_customer); const r = dcRow(c); return { customer:{ id:c.id, name:c.name, phone:c.phone, email:c.email, lang:c.lang, first_visit:c.first_visit, joined:c.joined }, stamps:r.stamps, visits:c.visits, ledger:c.ledger }; },
+  staff_adjust_stamps({ p_customer, p_delta, p_note }){ const c = DC.find(x=>x.id===p_customer); if (!(p_note||'').trim()) throw new ApiError('note_required');
+    const bal = c.ledger.reduce((a,l)=>a+l.delta,0); if (!p_delta || Math.abs(p_delta) > 20 || bal + p_delta < 0) throw new ApiError('bad_amount');
+    c.ledger.unshift({ at:new Date().toISOString(), delta:p_delta, reason:'adjust', note:p_note.trim(), by:'demo@catrachos.example' }); SES.stamps[c.id] = bal + p_delta; return { stamps: bal + p_delta }; },
   staff_finish_appt({ p_appt, p_amount_cents, p_redeem }){ const a = SES.appts.find(x=>x.id===p_appt); a.status='done'; return demo.checkout(a.id, p_amount_cents ?? a.est_total_cents, a.discount_cents, p_redeem); }
 };
 const call = async (fn, args) => SES.demo ? demo[fn](args) : api.rpc(fn, args);
@@ -210,18 +280,24 @@ function itemAppt(a){
     <div class="meta"><span>${esc((a.appointment_services||[]).map(x => svcName(x.service_id)).join(' + '))}</span><span>· ${esc(barberName(a.barber_id))}</span><span>· ${money(a.est_total_cents - a.discount_cents)}${a.discount_cents?` (${T('$5 off','$5 menos')})`:''}</span>${a.customer_id?`<span>· ✂ ${st}/${NEEDED}</span>`:''}</div>
     <div class="acts">${acts}</div></div>`;
 }
+const isOwner = () => SES.staff && SES.staff.role === 'owner';
+function topBar(){
+  return `${SES.demo ? `<div class="demo-bar">${L('PREVIEW — sample data, nothing is saved','VISTA PREVIA — datos de ejemplo, no se guarda nada')}</div>` : ''}
+  <div class="sb-top"><img src="img/logo-sticker.png" alt=""><b>${L('Dashboard','Panel')}</b>
+    ${isOwner() ? `<div class="tabs" role="group"><button type="button" data-v="today" aria-pressed="${SES.view==='today'}">${L('Today','Hoy')}</button><button type="button" data-v="customers" aria-pressed="${SES.view==='customers'}">${L('Customers & Rewards','Clientes y recompensas')}</button></div>` : ''}
+    ${SES.view === 'today' ? `<label for="me" class="note" style="margin:0">${L('I am','Soy')}</label>
+    <select id="me"><option value="">—</option>${BARBERS.map(b => `<option value="${esc(b.uuid||b.id)}" ${myId()===(b.uuid||b.id)?'selected':''}>${esc(b.name)}</option>`).join('')}</select>` : ''}
+    <div class="lang" role="group"><button type="button" data-l="en" aria-pressed="${lang()==='en'}">EN</button><button type="button" data-l="es" aria-pressed="${lang()==='es'}">ES</button></div>
+    <button class="btn ghost sm" id="out">${L('Sign out','Salir')}</button></div>`;
+}
 function draw(){
+  if (SES.view === 'customers' && isOwner()) return drawCustomers();
   const q = SES.queue;
   const chair = q.filter(e => e.status !== 'waiting'), wait = q.filter(e => e.status === 'waiting');
   const myChair = chair.filter(e => e.assigned_barber === myId());
   const appts = SES.appts;
   const left = appts.filter(a => !['done','cancelled','no_show'].includes(a.status)).length;
-  app.innerHTML = `${SES.demo ? `<div class="demo-bar">${L('PREVIEW — sample data, nothing is saved','VISTA PREVIA — datos de ejemplo, no se guarda nada')}</div>` : ''}
-  <div class="sb-top"><img src="img/logo-sticker.png" alt=""><b>${L('Dashboard','Panel')}</b>
-    <label for="me" class="note" style="margin:0">${L('I am','Soy')}</label>
-    <select id="me"><option value="">—</option>${BARBERS.map(b => `<option value="${esc(b.uuid||b.id)}" ${myId()===(b.uuid||b.id)?'selected':''}>${esc(b.name)}</option>`).join('')}</select>
-    <div class="lang" role="group"><button type="button" data-l="en" aria-pressed="${lang()==='en'}">EN</button><button type="button" data-l="es" aria-pressed="${lang()==='es'}">ES</button></div>
-    <button class="btn ghost sm" id="out">${L('Sign out','Salir')}</button></div>
+  app.innerHTML = `${topBar()}
   <div class="sb-main">
     <section class="panel">
       <div class="sum"><div><b>${wait.length}</b><span>${L('Waiting','Esperando')}</span></div><div><b>${chair.length}</b><span>${L('Called / chair','Llamados / silla')}</span></div><div><b>${left}</b><span>${L('Appts left','Citas')}</span></div></div>
@@ -241,10 +317,86 @@ function draw(){
   </div>`;
 }
 
+/* ───────── customers & rewards (owner) ───────── */
+const fmtPhone = p => { const d = String(p||'').replace(/\D/g,'').replace(/^1(?=\d{10}$)/,''); return d.length === 10 ? `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}` : (p || ''); };
+const fmtDay = iso => iso ? new Date(iso).toLocaleDateString(lang()==='es'?'es-US':'en-US', { month:'short', day:'numeric', year:'numeric', timeZone: CFG.tz }) : '—';
+const daysAgo = iso => { if (!iso) return T('No visits yet','Sin visitas'); const d = Math.floor((Date.now() - new Date(iso)) / 864e5); return d < 1 ? T('Today','Hoy') : d === 1 ? T('Yesterday','Ayer') : T(`${d} days ago`,`Hace ${d} días`); };
+const mini = st => `<span class="mini" aria-label="${st}/${NEEDED}">${Array.from({length:NEEDED},(_,i)=>`<i class="${i<Math.min(st,NEEDED)?'on':''}"></i>`).join('')}</span>`;
+function drawCustomers(){
+  const F = [['all',L('Members','Miembros'),'members'],['ready',L('Free cut ready','Corte gratis listo'),'reward_ready'],['lapsed',L('Not back in 30+ days','Sin volver 30+ días'),'lapsed'],['new',L('New this month','Nuevos este mes'),'new_this_month']];
+  const sm = SES.csum || {};
+  app.innerHTML = `${topBar()}<div class="cm">
+    <div class="tiles4" id="ctiles">${F.map(([k,l,f]) => `<button type="button" data-f="${k}" aria-pressed="${SES.cf===k}"><b>${sm[f] ?? '–'}</b><span>${l}</span></button>`).join('')}
+      <button type="button" disabled style="cursor:default"><b>${sm.visits_this_month ?? '–'}</b><span>${L('Visits this month','Visitas este mes')}</span></button></div>
+    <div class="ctools"><input id="cq" type="search" inputmode="search" autocomplete="off" placeholder="${T('Search by phone or name','Buscar por teléfono o nombre')}" value="${esc(SES.cq)}">
+      <button class="btn ghost" id="csv" type="button">${L('Export CSV','Exportar CSV')}</button></div>
+    <div id="clist"><p class="empty">${L('Loading…','Cargando…')}</p></div>
+    <p class="note" style="margin-top:12px">${L(`Rewards go by phone number. Every finished visit adds a stamp; ${NEEDED} stamps = a free cut.`,`Las recompensas van por número de teléfono. Cada visita suma un sello; ${NEEDED} sellos = un corte gratis.`)}</p>
+  </div>`;
+  renderList();
+}
+function renderList(){
+  const el = document.getElementById('clist'); if (!el) return;
+  const list = SES.clist;
+  el.innerHTML = list.length ? `<table class="ctable"><thead><tr><th>${L('Customer','Cliente')}</th><th>${L('Stamps','Sellos')}</th><th class="hide-sm">${L('Visits','Visitas')}</th><th>${L('Last visit','Última visita')}</th><th class="hide-sm">${L('Texts','Textos')}</th></tr></thead><tbody>
+    ${list.map(c => `<tr class="row" data-c="${esc(c.id)}" tabindex="0"><td><b>${esc(c.name)}</b><br><span class="note">${esc(fmtPhone(c.phone))}</span></td>
+      <td>${mini(c.stamps)} <b style="margin-left:6px">${c.stamps}</b>${c.stamps >= NEEDED ? ` <span class="badge red">${T('Free cut','Gratis')}</span>` : ''}</td>
+      <td class="hide-sm">${c.visits}</td><td>${esc(daysAgo(c.last_visit))}</td><td class="hide-sm">${c.sms_ok ? '✓' : '—'}</td></tr>`).join('')}</tbody></table>`
+    : `<p class="empty">${SES.cq ? T('No one matches that search.','Nadie coincide con esa búsqueda.') : T('No members in this list yet.','Aún no hay miembros en esta lista.')}</p>`;
+}
+async function loadCustomers(){
+  try {
+    const [sum, list] = await Promise.all([ call('staff_rewards_summary', { p_shop: window.SHOP_ID }), call('staff_customers', { p_shop: window.SHOP_ID, p_q: SES.cq || null, p_filter: SES.cf }) ]);
+    SES.csum = sum; SES.clist = list || [];
+  } catch(err) { toast(api.msg(err)); }
+  if (SES.view !== 'customers') return;
+  const t = document.getElementById('ctiles');
+  if (t) { const map = { all:'members', ready:'reward_ready', lapsed:'lapsed', new:'new_this_month' };
+    t.querySelectorAll('[data-f]').forEach(b => { b.querySelector('b').textContent = SES.csum ? SES.csum[map[b.dataset.f]] : '–'; b.setAttribute('aria-pressed', SES.cf === b.dataset.f); });
+    t.lastElementChild.querySelector('b').textContent = SES.csum ? SES.csum.visits_this_month : '–'; }
+  renderList();
+}
+function exportCsv(){
+  const q = v => `"${String(v ?? '').replace(/"/g,'""')}"`;
+  const rows = [['Name','Phone','Email','Stamps','Visits','Last visit','First visit','Texts OK','Promos OK','Joined']]
+    .concat(SES.clist.map(c => [c.name, fmtPhone(c.phone), c.email, c.stamps, c.visits, c.last_visit ? fmtDay(c.last_visit) : '', c.first_visit ? fmtDay(c.first_visit) : '', c.sms_ok ? 'yes' : 'no', c.promo_ok ? 'yes' : 'no', fmtDay(c.joined)]));
+  const blob = new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type:'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `catrachos-rewards-${SES.cf}-${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+async function openCustomer(id){
+  let d; try { d = await call('staff_customer_detail', { p_customer: id }); } catch(err) { return toast(api.msg(err)); }
+  const c = d.customer, st = d.stamps;
+  const reason = l => l.reason === 'visit' ? T('Visit','Visita') : l.reason === 'redeem' ? T('Free cut redeemed','Corte gratis canjeado') : T('Adjusted','Ajuste');
+  coBody.innerHTML = `<h2 style="font-size:30px;margin-bottom:2px">${esc(c.name)}</h2>
+    <p class="muted" style="margin:0">${esc(fmtPhone(c.phone))}${c.email ? ' · ' + esc(c.email) : ''} · ${L('Member since','Miembro desde')} ${esc(fmtDay(c.joined))}</p>
+    <div class="stamps">${Array.from({length:NEEDED},(_,i)=>`<i class="${i<Math.min(st,NEEDED)?'on':''}"></i>`).join('')}</div>
+    <p style="text-align:center;margin:0 0 10px;font-weight:700">${st >= NEEDED ? L(`${st} stamps — free cut ready`,`${st} sellos — corte gratis listo`) : L(`${st}/${NEEDED} stamps · ${NEEDED - st} to a free cut`,`${st}/${NEEDED} sellos · faltan ${NEEDED - st}`)}</p>
+    <h3 style="font-size:16px;margin:10px 0 0">${L('Visits','Visitas')} (${d.visits.length})</h3>
+    <div class="hist">${d.visits.length ? d.visits.map(v => `<div><span>${esc(fmtDay(v.at))} <small>· ${esc(v.barber || '—')}</small></span><span>${money(v.amount_cents - (v.discount_cents||0))}${v.discount_cents ? ` <small>(${money(v.discount_cents)} ${T('off','menos')})</small>` : ''}</span></div>`).join('') : `<div><small>${T('No visits yet','Sin visitas')}</small></div>`}</div>
+    <h3 style="font-size:16px;margin:10px 0 0">${L('Stamp history','Historial de sellos')}</h3>
+    <div class="hist">${d.ledger.length ? d.ledger.map(l => `<div><span>${esc(fmtDay(l.at))} <small>· ${esc(reason(l))}${l.note ? ' — ' + esc(l.note) : ''}${l.by ? ' · ' + esc(l.by) : ''}</small></span><b style="color:${l.delta < 0 ? '#ff8a8a' : '#fff'}">${l.delta > 0 ? '+' : ''}${l.delta}</b></div>`).join('') : `<div><small>${T('No stamps yet','Sin sellos')}</small></div>`}</div>
+    <h3 style="font-size:16px;margin:10px 0 6px">${L('Fix stamps','Corregir sellos')}</h3>
+    <div class="adj"><select id="adjD" aria-label="${T('Change','Cambio')}">${[3,2,1,-1,-2,-3].map(n => `<option value="${n}" ${n===1?'selected':''}>${n>0?'+':''}${n}</option>`).join('')}</select>
+      <input id="adjN" type="text" maxlength="200" placeholder="${T('Reason (required) — e.g. forgot to check in','Motivo (obligatorio) — ej. no se registró')}">
+      <button class="btn primary" id="adjGo" type="button">${L('Save','Guardar')}</button></div>
+    <p class="err" id="adjErr" hidden></p>
+    <button class="btn ghost" style="width:100%;margin-top:14px" id="cdClose" type="button">${L('Close','Cerrar')}</button>`;
+  if (!co.open) co.showModal();
+  document.getElementById('cdClose').onclick = () => co.close();
+  document.getElementById('adjGo').onclick = async () => {
+    const er = document.getElementById('adjErr');
+    try {
+      await call('staff_adjust_stamps', { p_customer: c.id, p_delta: parseInt(document.getElementById('adjD').value, 10), p_note: document.getElementById('adjN').value.trim() });
+      toast(T('Stamps updated','Sellos actualizados')); await openCustomer(c.id); loadCustomers(); changed();
+    } catch(err) { er.hidden = false; er.textContent = api.msg(err); }
+  };
+}
+
 /* ───────── checkout dialog ───────── */
 const co = document.getElementById('co'), coBody = document.getElementById('coBody');
 function openCheckout(kind, rec){
-  const cust = rec.customer_id || (kind === 'appt' && SES.demo ? rec.id : null);
+  let cust = rec.customer_id || (kind === 'appt' && SES.demo ? rec.id : null);
   const st = SES.stamps[cust] || 0;
   const amount = kind === 'appt' ? rec.est_total_cents : est(rec);
   const name = kind === 'appt' ? (rec.customer || {}).name : rec.display_name;
@@ -253,7 +405,8 @@ function openCheckout(kind, rec){
     ${kind === 'appt' && rec.discount_cents ? `<p class="muted">${L('Booked with the $5 first-visit discount.','Reservó con $5 de descuento de primera visita.')}</p>` : ''}
     ${cust ? `<div class="stamps">${Array.from({length:NEEDED},(_,i)=>`<i class="${i<Math.min(st,NEEDED)?'on':''}"></i>`).join('')}</div>
       ${st >= NEEDED ? `<label class="check"><input type="checkbox" id="rd"><span>${L(`Redeem free cut (uses ${NEEDED} stamps)`,`Usar corte gratis (usa ${NEEDED} sellos)`)}</span></label>` : `<p class="note" style="text-align:center">${L(`${st}/${NEEDED} stamps — this visit adds 1`,`${st}/${NEEDED} sellos — esta visita suma 1`)}</p>`}`
-      : `<p class="note">${L('No phone/email on file — no stamps for this visit.','Sin teléfono/correo — esta visita no suma sellos.')}</p>`}
+      : kind === 'queue' ? `<div class="field"><label for="aph">${L('Add their phone to earn a stamp (optional)','Agrega su teléfono para ganar un sello (opcional)')}</label><input id="aph" type="tel" inputmode="numeric" autocomplete="off" placeholder="(303) 555-0123"></div>`
+      : `<p class="note">${L('No phone on file — no stamp for this visit.','Sin teléfono — esta visita no suma sello.')}</p>`}
     <p class="err" id="coErr" hidden></p>
     <div class="nav2"><button class="btn ghost" id="coCancel" type="button">${L('Cancel','Cancelar')}</button><button class="btn primary" id="coGo" type="button">${L('Complete','Completar')}</button></div>`;
   co.showModal();
@@ -263,17 +416,19 @@ function openCheckout(kind, rec){
     const er = document.getElementById('coErr');
     if (!(v >= 0)) { er.hidden = false; er.textContent = T('Enter a price.','Escribe un precio.'); return; }
     const redeem = !!(document.getElementById('rd') || {}).checked;
+    const aph = document.getElementById('aph'), phd = aph ? aph.value.replace(/\D/g,'') : '';
     try {
+      if (phd) { const a = await call('staff_attach_phone', { p_entry: rec.id, p_phone: phd }); cust = a.customer_id; rec.customer_id = a.customer_id; SES.stamps[cust] = a.stamps; aph.disabled = true; }
       const r = kind === 'appt'
         ? await call('staff_finish_appt', { p_appt: rec.id, p_amount_cents: v, p_redeem: redeem })
         : await call('staff_finish_entry', { p_entry: rec.id, p_amount_cents: v, p_redeem: redeem });
       coBody.innerHTML = `<p class="muted" style="text-align:center;margin:0">${L('Collect in cash','Cobrar en efectivo')}</p>
         <div class="collect">${money(r.due_cents)}</div>
         ${r.discount_cents ? `<p style="text-align:center;margin:0">${r.redeemed ? L('Free cut redeemed 🎉','Corte gratis canjeado 🎉') : L(`${money(r.discount_cents)} off`,`${money(r.discount_cents)} de descuento`)}</p>` : ''}
-        ${cust ? `<div class="stamps">${Array.from({length:NEEDED},(_,i)=>`<i class="${i<Math.min(r.stamps,NEEDED)?'on':''}"></i>`).join('')}</div><p class="note" style="text-align:center">${r.reward_ready ? L('Free cut earned — next visit is on us!','¡Ganó un corte gratis para la próxima!') : L(`${r.stamps}/${NEEDED} stamps`,`${r.stamps}/${NEEDED} sellos`)}</p>` : ''}
+        ${(r.member ?? !!cust) ? `<div class="stamps">${Array.from({length:NEEDED},(_,i)=>`<i class="${i<Math.min(r.stamps,NEEDED)?'on':''}"></i>`).join('')}</div><p class="note" style="text-align:center">${r.reward_ready ? L('Free cut earned — next visit is on us!','¡Ganó un corte gratis para la próxima!') : L(`${r.stamps}/${NEEDED} stamps`,`${r.stamps}/${NEEDED} sellos`)}</p>` : `<p class="note" style="text-align:center">${L('No phone — no stamp this visit.','Sin teléfono — esta visita no suma sello.')}</p>`}
         <button class="btn primary" style="width:100%;margin-top:12px" id="coOk" type="button">${L('Done','Listo')}</button>`;
       document.getElementById('coOk').onclick = () => co.close();
-      if (cust) SES.stamps[cust] = r.stamps;
+      if (cust && (r.member ?? true)) SES.stamps[cust] = r.stamps;
       changed(); await refresh();
     } catch(err) { er.hidden = false; er.textContent = api.msg(err); }
   };
@@ -284,6 +439,9 @@ document.addEventListener('click', async e => {
   const t = e.target.closest('button'); if (!t || !SES.staff) return;
   try {
     if (t.id === 'out') return signOut();
+    if (t.dataset.v) { SES.view = t.dataset.v; draw(); if (SES.view === 'customers') loadCustomers(); else refresh(); return; }
+    if (t.dataset.f) { SES.cf = t.dataset.f; return loadCustomers(); }
+    if (t.id === 'csv') return exportCsv();
     if (t.id === 'callNext') {
       const r = await call('staff_call_next', { p_shop: window.SHOP_ID, p_barber: myId() });
       toast(r ? T(`Called ${r.display_name}`,`Llamaste a ${r.display_name}`) : T('Nobody waiting for you right now.','Nadie esperando por ti ahora.'));
@@ -307,12 +465,15 @@ document.addEventListener('click', async e => {
     }
   } catch(err) { toast(api.msg(err)); refresh(); }
 });
+document.addEventListener('click', e => { const r = e.target.closest('tr[data-c]'); if (r) openCustomer(r.dataset.c); });
+document.addEventListener('keydown', e => { const r = e.target.closest && e.target.closest('tr[data-c]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openCustomer(r.dataset.c); } });
+document.addEventListener('input', e => { if (e.target.id === 'cq') { SES.cq = e.target.value; clearTimeout(loadCustomers.t); loadCustomers.t = setTimeout(loadCustomers, 250); } });
 document.addEventListener('change', e => { if (e.target.id === 'me') { SES.me = e.target.value; store.set('cat-me', SES.me); draw(); } });
-document.addEventListener('langchange', () => { if (SES.staff) draw(); else drawLogin(); });
+document.addEventListener('langchange', () => { if (SES.staff) { draw(); if (SES.view === 'customers') renderList(); } else drawLogin(); });
 
-async function refresh(){ try { await load(); } catch(err) { if (err.code !== 'network') toast(api.msg(err)); } if (!co.open) draw(); }
-async function start(){ await refresh(); clearInterval(start.t); start.t = setInterval(() => { if (!co.open) refresh(); }, CFG.demoShop ? 5000 : 10000); }
-bus.on(m => { if (m && m.type === 'changed' && SES.staff && !co.open) refresh(); });
+async function refresh(){ try { await load(); } catch(err) { if (err.code !== 'network') toast(api.msg(err)); } if (!co.open && SES.view === 'today') draw(); }
+async function start(){ await refresh(); clearInterval(start.t); start.t = setInterval(() => { if (!co.open && SES.view === 'today') refresh(); }, CFG.demoShop ? 5000 : 10000); }
+bus.on(m => { if (m && m.type === 'changed' && SES.staff && !co.open) SES.view === 'today' ? refresh() : loadCustomers(); });
 const changed = () => bus.post({ type:'changed' });
 
 (async () => {

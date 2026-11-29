@@ -51,6 +51,8 @@ const ERR = {
   bad_login: ['Wrong email or password.', 'Correo o contraseña incorrectos.'],
   not_allowed: ['This account isn\'t set up as staff for this shop.', 'Esta cuenta no está registrada como personal de esta barbería.'],
   not_enough_stamps: ['Not enough stamps for a free cut yet.', 'Aún no tiene suficientes sellos para un corte gratis.'],
+  note_required: ['Add a reason for the change.', 'Escribe el motivo del cambio.'],
+  bad_amount: ['That change would put stamps below zero or is too big.', 'Ese cambio deja los sellos bajo cero o es muy grande.'],
   bad_status: ['That person was already moved — refreshing.', 'Esa persona ya se movió — actualizando.'],
   network: ["We couldn't reach the shop's system. Check your connection and try again.", 'No pudimos conectar. Revisa tu conexión e intenta de nuevo.']
 };
@@ -80,7 +82,7 @@ const api = {
   rpc(fn, args){ return api.req(`rpc/${fn}`, { method:'POST', body: JSON.stringify(args || {}) }); },
   msg(e){ const m = ERR[e && e.code] || ERR.network; return window.lang && window.lang()==='es' ? m[1] : m[0]; }
 };
-window.api = api;
+window.api = api; window.ApiError = ApiError;
 
 /* Hours fallback (0=Sun … 6=Sat), replaced by the database when live */
 window.HOURS = {0:[10,14],1:[10,20],2:[10,20],3:[10,20],4:[10,20],5:[10,20],6:[9,18]};
