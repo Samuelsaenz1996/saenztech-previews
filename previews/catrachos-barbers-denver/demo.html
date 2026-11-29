@@ -86,6 +86,8 @@ body{padding:0!important}
 .scr iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#0a0c11}
 .dev:not(.main) .scr iframe{pointer-events:none}
 .dev:not(.main):hover .bezel{border-color:#fff}
+.dev.flash .bezel{animation:flash 1.2s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(200,16,46,.9),0 18px 40px rgba(0,0,0,.55);border-color:#c8102e}100%{box-shadow:0 0 0 22px rgba(200,16,46,0),0 18px 40px rgba(0,0,0,.55)}}
 @media(max-width:1000px){.tour{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"main" "r1" "r2" "r3"}}
 
 /* included */
@@ -221,16 +223,16 @@ devs.forEach(d => d.addEventListener('click', e => { if (!d.classList.contains('
 
 /* ───────── guided tour ───────── */
 const STEPS = [
-  { dev:'kiosk', en:['Walk-in checks in','On the iPad at the door'], es:['Cliente sin cita se registra','En el iPad de la entrada'],
+  { dev:'kiosk', spot:'#go,#next', en:['Walk-in checks in','On the iPad at the door'], es:['Cliente sin cita se registra','En el iPad de la entrada'],
     hen:'Tap “Tap to start”, enter a name, pick a barber and add a phone. The lobby TV on the right updates the moment you finish.',
     hes:'Toca “Toca para empezar”, escribe un nombre, escoge barbero y agrega un teléfono. La TV de la sala se actualiza al instante.' },
   { dev:'board', en:['Lobby TV','Who’s in the chair & up next'], es:['TV de la sala','Quién está y quién sigue'],
     hen:'Customers see their spot and wait time — first name and last initial only. Scanning the QR code joins the line from their phone.',
     hes:'Los clientes ven su lugar y su espera — solo nombre e inicial. Con el código QR se unen a la fila desde su celular.' },
-  { dev:'staff', en:['Barber calls next','One tap on the dashboard'], es:['El barbero llama','Un toque en el panel'],
+  { dev:'staff', spot:'#callNext', en:['Barber calls next','One tap on the dashboard'], es:['El barbero llama','Un toque en el panel'],
     hen:'This is Luis’s dashboard. Tap “Call next” — the TV flashes “Your turn!” and the customer gets a text in their language.',
     hes:'Este es el panel de Luis. Toca “Llamar al siguiente” — la TV muestra “¡Te toca!” y el cliente recibe un texto en su idioma.' },
-  { dev:'staff', en:['Cash checkout','Discounts & stamps, automatic'], es:['Cobro en efectivo','Descuentos y sellos automáticos'],
+  { dev:'staff', spot:'[data-a=chair],[data-a=done],[data-p=done]', en:['Cash checkout','Discounts & stamps, automatic'], es:['Cobro en efectivo','Descuentos y sellos automáticos'],
     hen:'Tap “In chair”, then “Done · checkout”. First-timers get $5 off automatically, every cut earns a stamp, and Kevin R. already has a free cut waiting.',
     hes:'Toca “En silla” y luego “Listo · cobrar”. Los nuevos reciben $5 de descuento automático, cada corte suma un sello, y Kevin R. ya tiene un corte gratis.' },
   { dev:'site', en:['Phone & website','Book or join from home'], es:['Celular y sitio web','Reserva o únete desde casa'],
@@ -267,7 +269,26 @@ function drawTour(){
   document.getElementById('tour').innerHTML = STEPS.map((s, i) => `<button class="step${s.price?' price-step':''}" type="button" data-i="${i}" aria-pressed="${i===cur}"><b><i>${i+1}</i>${esc((es?s.es:s.en)[0])}</b><small>${esc((es?s.es:s.en)[1])}</small></button>`).join('');
   document.getElementById('hint').textContent = es ? STEPS[cur].hes : STEPS[cur].hen;
 }
-document.getElementById('tour').addEventListener('click', e => { const b = e.target.closest('.step'); if (!b) return; const s = STEPS[+b.dataset.i]; if (s.price) { document.getElementById('pricing').scrollIntoView({ behavior:'smooth' }); return; } cur = +b.dataset.i; show(s.dev); drawTour(); });
+function spotlight(step){
+  const d = devs.find(x => x.dataset.id === step.dev); if (!d) return;
+  d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash');
+  if (!step.spot) return;
+  try {
+    const doc = d.querySelector('iframe').contentDocument;
+    const els = [...doc.querySelectorAll(step.spot)];
+    els.forEach(el => { el.style.transition = 'box-shadow .3s, transform .3s'; el.style.boxShadow = '0 0 0 6px #fff, 0 0 0 12px #c8102e'; el.style.transform = 'scale(1.06)'; });
+    if (els[0]) els[0].scrollIntoView({ block:'center', behavior:'smooth' });
+    setTimeout(() => els.forEach(el => { el.style.boxShadow = ''; el.style.transform = ''; }), 3500);
+  } catch(e) {}
+}
+document.getElementById('tour').addEventListener('click', e => {
+  const b = e.target.closest('.step'); if (!b) return;
+  const s = STEPS[+b.dataset.i];
+  if (s.price) { document.getElementById('pricing').scrollIntoView({ behavior:'smooth' }); return; }
+  cur = +b.dataset.i; show(s.dev); drawTour();
+  document.getElementById('hint').scrollIntoView({ behavior:'smooth', block:'start' });
+  setTimeout(() => spotlight(s), 350);
+});
 
 /* ───────── what's included / comparison ───────── */
 const INC = [
