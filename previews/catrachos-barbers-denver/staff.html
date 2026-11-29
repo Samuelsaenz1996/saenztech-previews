@@ -79,6 +79,47 @@ body{padding:0!important}
 .adj{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:end}
 .adj select,.adj input{min-height:46px}
 #co{max-width:min(620px,94vw)}
+.ov{padding:18px max(3vw,14px) 40px;max-width:1240px;margin:0 auto}
+.ov-now{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:var(--panel);border:2px solid var(--line);padding:12px 16px;margin-bottom:16px;font-weight:700}
+.ov-now .dot{width:10px;height:10px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 4px rgba(46,204,113,.2)}
+.ov-now span.n{font:400 22px "Archivo Black",sans-serif;margin-right:4px}
+.ov-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ov-head h1{font-size:clamp(24px,3.4vw,40px);line-height:1.05;margin:0}
+.ov-head h1 em{font-style:normal;color:var(--red)}
+.ov-head p{margin:6px 0 0;color:var(--muted);font-weight:700}
+.up{color:#2ecc71}.down{color:#ff8a8a}
+.seg{display:flex;border:2px solid var(--line)}
+.seg button{min-height:46px;padding:0 16px;background:transparent;color:#d3d7df;border:0;font:700 14px "Space Grotesk",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#000}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--panel);border:2px solid var(--line);padding:14px}
+.card b{display:block;font:400 34px/1 "Archivo Black",sans-serif}
+.card span{display:block;font-weight:700;margin-top:6px}
+.card small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.tip{background:#f2efe6;color:#111;padding:12px 16px;font-weight:700;margin-bottom:16px;border-left:8px solid var(--red)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--panel);border:2px solid var(--line);padding:16px}
+.box h2{font-size:20px;margin:0 0 4px}
+.box .sub{color:var(--muted);font-size:13px;font-weight:700;margin:0 0 12px}
+.hbar{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:10px;align-items:center;margin:8px 0;font-weight:700}
+.hbar .tr{height:14px;background:rgba(255,255,255,.07)}
+.hbar .fl{height:100%;background:var(--red)}
+.hbar .v{text-align:right;font-variant-numeric:tabular-nums}
+.hbar small{display:block;color:var(--muted);font-size:12px;font-weight:700}
+.vbars{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:18px}
+.vbars div{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.vbars i{display:block;width:100%;background:var(--red);min-height:2px;position:relative}
+.vbars i.top{background:#fff}
+.vbars em{font-style:normal;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.vbars span{font-size:11px;color:var(--muted);margin-top:6px;white-space:nowrap;font-weight:700}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.todo li:last-child{border-bottom:0}
+.todo button.lnk{background:none;border:0;color:#fff;font:700 15px "Space Grotesk",sans-serif;text-align:left;cursor:pointer;padding:0}
+.todo small{display:block;color:var(--muted);font-weight:700}
+.todo a.call{white-space:nowrap;border:2px solid var(--line);padding:6px 10px;color:#fff;text-decoration:none;font-weight:700;font-size:13px}
 .demo-bar{background:#f2efe6;color:#111;font-weight:700;font-size:13px;text-align:center;padding:6px}
 </style>
 
@@ -103,7 +144,7 @@ const barberName = id => (BARBERS.find(b => (b.uuid || b.id) === id) || {}).name
 const NEEDED = window.STAMPS_NEEDED || 10;
 
 /* ───────── session ───────── */
-const SES = { user:null, staff:null, me: store.get('cat-me') || '', demo:false, queue:[], appts:[], stamps:{}, phones:{}, view:'today', cq:'', cf:'all', clist:[], csum:null };
+const SES = { user:null, staff:null, me: store.get('cat-me') || '', demo:false, queue:[], appts:[], stamps:{}, phones:{}, view:'today', ov:{ p:'today', d:null }, cq:'', cf:'all', clist:[], csum:null };
 const saveSession = s => store.set('cat-session', JSON.stringify(s));
 const loadSession = () => { try { return JSON.parse(store.get('cat-session') || 'null'); } catch(e) { return null; } };
 const jwtSub = t => { try { return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).sub; } catch(e) { return null; } };
@@ -191,6 +232,23 @@ const demo = {
   staff_adjust_stamps({ p_customer, p_delta, p_note }){ const c = DC.find(x=>x.id===p_customer); if (!(p_note||'').trim()) throw new ApiError('note_required');
     const bal = c.ledger.reduce((a,l)=>a+l.delta,0); if (!p_delta || Math.abs(p_delta) > 20 || bal + p_delta < 0) throw new ApiError('bad_amount');
     c.ledger.unshift({ at:new Date().toISOString(), delta:p_delta, reason:'adjust', note:p_note.trim(), by:'demo@catrachos.example' }); SES.stamps[c.id] = bal + p_delta; return { stamps: bal + p_delta }; },
+  staff_overview({ p_period }){
+    const k = p_period === 'month' ? 30 : p_period === 'week' ? 7 : 1, f = x => Math.round(x * k);
+    const sv = [['Haircut','Corte de cabello',.72],['Beard','Barba',.36],['Kids cut','Corte de niños',.05],['Facemask','Mascarilla facial',.04],['Design','Diseño',.03]];
+    const cuts = k === 1 ? 12 : f(12.4), names = BARBERS.map(b => b.name);
+    return { cuts, prev_cuts: k === 1 ? 10 : Math.round(cuts * .88), walkins: cuts - (k === 1 ? 1 : f(.6)), booked: k === 1 ? 1 : f(.6),
+      new_customers: k === 1 ? 1 : f(.25), returning: Math.round(cuts * .2), no_phone: Math.round(cuts * .75), free_cuts: k === 1 ? 0 : Math.max(1, f(.08)),
+      no_shows: k === 1 ? 0 : f(.1), left_line: k === 1 ? 0 : f(.07), avg_wait_min: 22,
+      services: sv.map(([en, es, r]) => ({ name_en: en, name_es: es, n: Math.max(1, Math.round(cuts * r)) })),
+      barbers: names.map((n, i) => ({ name: n, cuts: Math.round(cuts * [.28,.26,.24,.22][i % 4]), new_customers: i === 2 ? (k === 1 ? 1 : f(.1)) : 0, free_cuts: 0 })),
+      hours: [10,11,12,13,14,15,16,17,18,19].map((h, i) => ({ h, n: Math.round(cuts * [.05,.07,.09,.08,.09,.1,.13,.14,.15,.1][i]) })),
+      days: [1,2,3,4,5,6,7].map((d, i) => ({ d, n: Math.round(cuts / 7 * [.8,.7,.8,1,1.4,1.8,.5][i]) })),
+      now: { waiting: SES.queue.filter(x => x.status === 'waiting').length, in_chair: SES.queue.filter(x => ['called','in_chair'].includes(x.status)).length,
+        next_appt: SES.appts[0] ? { at: SES.appts[0].starts_at, name: SES.appts[0].customer.name, barber: barberName(SES.appts[0].barber_id) } : null },
+      ready: DC.map(dcRow).filter(c => c.stamps >= NEEDED).map(c => ({ id: c.id, name: c.name, phone: c.phone, st: c.stamps })),
+      lapsed: DC.map(dcRow).filter(c => c.visits >= 2 && c.last_visit && Date.now() - new Date(c.last_visit) > 30 * 864e5).map(c => ({ id: c.id, name: c.name, phone: c.phone, visits: c.visits, last_visit: c.last_visit })),
+      no_shows_today: [] };
+  },
   staff_finish_appt({ p_appt, p_amount_cents, p_redeem }){ const a = SES.appts.find(x=>x.id===p_appt); a.status='done'; return demo.checkout(a.id, p_amount_cents ?? a.est_total_cents, a.discount_cents, p_redeem); }
 };
 const call = async (fn, args) => SES.demo ? demo[fn](args) : api.rpc(fn, args);
@@ -286,7 +344,7 @@ function topBar(){
   return `${SES.demo ? `<div class="demo-bar">${L('PREVIEW — sample data, nothing is saved','VISTA PREVIA — datos de ejemplo, no se guarda nada')}</div>` : ''}
   <div class="sb-top"><img src="img/logo-sticker.png" alt=""><b>${L('Dashboard','Panel')}</b>
     ${(SES.shops || []).length > 1 ? `<select id="shopSel" aria-label="${T('Shop','Tienda')}">${SES.shops.map(x => `<option value="${esc(x.slug)}" ${x.slug === CFG.shop ? 'selected' : ''}>${esc(x.demo ? T('Demo shop (sample data)','Tienda demo (datos de ejemplo)') : T('Live shop','Tienda real'))}</option>`).join('')}</select>` : ''}
-    ${isOwner() ? `<div class="tabs" role="group"><button type="button" data-v="today" aria-pressed="${SES.view==='today'}">${L('Today','Hoy')}</button><button type="button" data-v="customers" aria-pressed="${SES.view==='customers'}">${L('Customers & Rewards','Clientes y recompensas')}</button></div>` : ''}
+    ${isOwner() ? `<div class="tabs" role="group"><button type="button" data-v="overview" aria-pressed="${SES.view==='overview'}">${L('Overview','Resumen')}</button><button type="button" data-v="today" aria-pressed="${SES.view==='today'}">${L('Line & chairs','Fila y sillas')}</button><button type="button" data-v="customers" aria-pressed="${SES.view==='customers'}">${L('Customers','Clientes')}</button></div>` : ''}
     ${SES.view === 'today' ? `<label for="me" class="note" style="margin:0">${L('I am','Soy')}</label>
     <select id="me"><option value="">—</option>${BARBERS.map(b => `<option value="${esc(b.uuid||b.id)}" ${myId()===(b.uuid||b.id)?'selected':''}>${esc(b.name)}</option>`).join('')}</select>` : ''}
     <div class="lang" role="group"><button type="button" data-l="en" aria-pressed="${lang()==='en'}">EN</button><button type="button" data-l="es" aria-pressed="${lang()==='es'}">ES</button></div>
@@ -294,6 +352,7 @@ function topBar(){
 }
 function draw(){
   if (SES.view === 'customers' && isOwner()) return drawCustomers();
+  if (SES.view === 'overview' && isOwner()) return drawOverview();
   const q = SES.queue;
   const chair = q.filter(e => e.status !== 'waiting'), wait = q.filter(e => e.status === 'waiting');
   const myChair = chair.filter(e => e.assigned_barber === myId());
@@ -317,6 +376,77 @@ function draw(){
       ${appts.length ? appts.map(itemAppt).join('') : `<p class="empty">${L('No appointments today.','No hay citas hoy.')}</p>`}
     </section>
   </div>`;
+}
+
+/* ───────── overview (owner) ───────── */
+const DAYS = { en:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], es:['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'] };
+const hourLbl = h => lang()==='es' ? `${h}h` : `${h % 12 || 12}${h < 12 ? 'a' : 'p'}`;
+function drawOverview(){
+  app.innerHTML = `${topBar()}<div class="ov" id="ov"><p class="empty">${L('Loading…','Cargando…')}</p></div>`;
+  if (SES.ov.d) renderOverview();
+  loadOverview();
+}
+async function loadOverview(){
+  try { SES.ov.d = await call('staff_overview', { p_shop: window.SHOP_ID, p_period: SES.ov.p }); }
+  catch(err) { if (err.code !== 'network') toast(api.msg(err)); return; }
+  if (SES.view === 'overview' && !co.open) renderOverview();
+}
+function renderOverview(){
+  const el = document.getElementById('ov'); if (!el) return;
+  const d = SES.ov.d, p = SES.ov.p, es = lang() === 'es';
+  const n = d.now || {}, na = n.next_appt;
+  const pct = d.prev_cuts ? Math.round((d.cuts - d.prev_cuts) / d.prev_cuts * 100) : null;
+  const vs = p === 'today' ? T('vs. this time last week','vs. a esta hora la semana pasada') : p === 'week' ? T('vs. the 7 days before','vs. los 7 días anteriores') : T('vs. the 30 days before','vs. los 30 días anteriores');
+  const trend = pct === null ? '' : `<span class="${pct >= 0 ? 'up' : 'down'}">${pct >= 0 ? '▲' : '▼'} ${Math.abs(pct)}%</span> ${vs}`;
+  const when = p === 'today' ? T('so far today','hoy hasta ahora') : p === 'week' ? T('in the last 7 days','en los últimos 7 días') : T('in the last 30 days','en los últimos 30 días');
+  const maxB = Math.max(1, ...d.barbers.map(b => b.cuts)), maxS = Math.max(1, ...d.services.map(x => x.n));
+  const hrs = []; const hmap = Object.fromEntries(d.hours.map(x => [x.h, x.n]));
+  const hs = d.hours.map(x => x.h), h0 = Math.min(9, ...hs), h1 = Math.max(19, ...hs);
+  for (let h = h0; h <= h1; h++) hrs.push({ h, n: hmap[h] || 0 });
+  const maxH = Math.max(1, ...hrs.map(x => x.n)), topH = hrs.find(x => x.n === maxH);
+  const dmap = Object.fromEntries(d.days.map(x => [x.d, x.n])); const dys = [1,2,3,4,5,6,7].map(k => ({ k, n: dmap[k] || 0 }));
+  const maxD = Math.max(1, ...dys.map(x => x.n)), topD = dys.find(x => x.n === maxD);
+  const vbars = (arr, max, lbl, top) => `<div class="vbars">${arr.map(x => `<div><em>${x.n || ''}</em><i class="${x === top && x.n ? 'top' : ''}" style="height:${Math.round(x.n / max * 100)}%"></i><span>${lbl(x)}</span></div>`).join('')}</div>`;
+  const phoneLink = ph => ph ? `<a class="call" href="tel:${esc(ph)}">${esc(fmtPhone(ph))}</a>` : '';
+  const card = (v, label, sub) => `<div class="card"><b>${v}</b><span>${label}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
+  el.innerHTML = `
+    <div class="ov-now"><i class="dot"></i><span>${L('Right now','Ahora')}:</span>
+      <span><span class="n">${n.waiting || 0}</span>${L('waiting','esperando')}</span>
+      <span><span class="n">${n.in_chair || 0}</span>${L('in a chair','en silla')}</span>
+      <span>${na ? `${L('Next appointment','Próxima cita')}: ${esc(tm(na.at))} · ${esc(na.name)}${na.barber ? ` ${T('with','con')} ${esc(na.barber)}` : ''}` : L('No more appointments today','No hay más citas hoy')}</span></div>
+    <div class="ov-head"><div><h1><em>${d.cuts}</em> ${d.cuts === 1 ? T('cut','corte') : T('cuts','cortes')} ${when}</h1><p>${trend}</p></div>
+      <div class="seg" role="group">${[['today',L('Today','Hoy')],['week',L('Last 7 days','Últimos 7 días')],['month',L('Last 30 days','Últimos 30 días')]].map(([k,l]) => `<button type="button" data-per="${k}" aria-pressed="${p===k}">${l}</button>`).join('')}</div></div>
+    <div class="cards">
+      ${card(d.walkins, L('Walk-ins','Sin cita'), `${d.booked} ${T('booked online','con cita en línea')}`)}
+      ${card(d.new_customers, L('New customers','Clientes nuevos'), T('first visit ever','primera visita'))}
+      ${card(d.returning, L('Came back','Regresaron'), T('regulars with rewards','clientes con recompensas'))}
+      ${card(d.avg_wait_min != null ? d.avg_wait_min + ' min' : '—', L('Average wait','Espera promedio'), T('check-in to chair','del registro a la silla'))}
+      ${card(d.free_cuts, L('Free cuts given','Cortes gratis dados'), T('10-stamp rewards','premio de 10 sellos'))}
+      ${card(d.no_shows, L('No-shows','No vinieron'), T('booked but didn’t come','reservaron y no vinieron'))}
+      ${card(d.left_line, L('Left the line','Se fueron de la fila'), T('got tired of waiting','se cansaron de esperar'))}
+      ${card(d.no_phone, L('No phone given','Sin teléfono'), T('walk-ins not in rewards','sin cita, sin recompensas'))}
+    </div>
+    ${d.cuts && d.no_phone / d.cuts > 0.3 ? `<div class="tip">${L(`${Math.round(d.no_phone / d.cuts * 100)}% of cuts ${when} were walk-ins who didn’t give a phone. Ask at checkout — each phone you add is a customer you can bring back.`,`El ${Math.round(d.no_phone / d.cuts * 100)}% de los cortes ${when} fueron clientes sin teléfono. Pídelo al cobrar — cada teléfono es un cliente que puedes traer de vuelta.`)}</div>` : ''}
+    <div class="grid2">
+      <section class="box"><h2>${L('Cuts by barber','Cortes por barbero')}</h2><p class="sub">${L('who did what','quién hizo qué')}</p>
+        ${d.barbers.map(b => `<div class="hbar"><div>${esc(b.name)}${b.new_customers ? `<small>+${b.new_customers} ${T('new','nuevos')}</small>` : ''}</div><div class="tr"><div class="fl" style="width:${Math.round(b.cuts / maxB * 100)}%"></div></div><div class="v">${b.cuts}</div></div>`).join('')}</section>
+      <section class="box"><h2>${L('What people get','Qué piden')}</h2><p class="sub">${L('services on those visits','servicios en esas visitas')}</p>
+        ${d.services.length ? d.services.map(x => `<div class="hbar"><div>${esc(es ? x.name_es : x.name_en)}</div><div class="tr"><div class="fl" style="width:${Math.round(x.n / maxS * 100)}%;background:#fff"></div></div><div class="v">${x.n}</div></div>`).join('') : `<p class="empty">${L('Nothing yet.','Nada aún.')}</p>`}</section>
+    </div>
+    <div class="grid2">
+      <section class="box"><h2>${L('Busiest hours','Horas más llenas')}</h2><p class="sub">${topH && topH.n ? L(`Busiest around ${hourLbl(topH.h)}`,`Más lleno a las ${hourLbl(topH.h)}`) : L('No cuts yet','Sin cortes aún')}</p>
+        ${vbars(hrs, maxH, x => hourLbl(x.h), topH)}</section>
+      ${p === 'today' ? `<section class="box"><h2>${L('No-shows today','No vinieron hoy')}</h2><p class="sub">${L('worth a call','vale la pena llamar')}</p>
+        ${d.no_shows_today.length ? `<ul class="todo">${d.no_shows_today.map(x => `<li><span>${esc(x.name)}<small>${esc(tm(x.starts_at))}</small></span>${phoneLink(x.phone)}</li>`).join('')}</ul>` : `<p class="empty">${L('None today 👍','Ninguno hoy 👍')}</p>`}</section>`
+      : `<section class="box"><h2>${L('Busiest days','Días más llenos')}</h2><p class="sub">${L(`${(es?DAYS.es:DAYS.en)[topD.k-1]} is the busiest day`,`El ${(es?DAYS.es:DAYS.en)[topD.k-1]} es el día más lleno`)}</p>
+        ${vbars(dys, maxD, x => (es ? DAYS.es : DAYS.en)[x.k - 1], topD)}</section>`}
+    </div>
+    <div class="grid2">
+      <section class="box"><h2>${L('Free cut ready','Corte gratis listo')}</h2><p class="sub">${L('tell them next time they come in','díselo la próxima vez que vengan')}</p>
+        ${d.ready.length ? `<ul class="todo">${d.ready.map(x => `<li><span><button class="lnk" type="button" data-cust="${esc(x.id)}">${esc(x.name)}</button><small>${x.st} ${T('stamps','sellos')}</small></span>${phoneLink(x.phone)}</li>`).join('')}</ul>` : `<p class="empty">${L('Nobody yet.','Nadie aún.')}</p>`}</section>
+      <section class="box"><h2>${L('Regulars who stopped coming','Clientes que dejaron de venir')}</h2><p class="sub">${L('3+ visits, nothing in 30+ days — send a text','3+ visitas, nada en 30+ días — mándales un texto')}</p>
+        ${d.lapsed.length ? `<ul class="todo">${d.lapsed.map(x => `<li><span><button class="lnk" type="button" data-cust="${esc(x.id)}">${esc(x.name)}</button><small>${x.visits} ${T('visits','visitas')} · ${T('last','última')} ${esc(daysAgo(x.last_visit).toLowerCase())}</small></span>${phoneLink(x.phone)}</li>`).join('')}</ul>` : `<p class="empty">${L('Everyone’s coming back 👍','Todos están regresando 👍')}</p>`}</section>
+    </div>`;
 }
 
 /* ───────── customers & rewards (owner) ───────── */
@@ -441,8 +571,10 @@ document.addEventListener('click', async e => {
   const t = e.target.closest('button'); if (!t || !SES.staff) return;
   try {
     if (t.id === 'out') return signOut();
-    if (t.dataset.v) { SES.view = t.dataset.v; draw(); if (SES.view === 'customers') loadCustomers(); else refresh(); return; }
+    if (t.dataset.v) { SES.view = t.dataset.v; draw(); if (SES.view === 'customers') loadCustomers(); else if (SES.view === 'today') refresh(); return; }
     if (t.dataset.f) { SES.cf = t.dataset.f; return loadCustomers(); }
+    if (t.dataset.per) { SES.ov.p = t.dataset.per; document.querySelectorAll('[data-per]').forEach(b => b.setAttribute('aria-pressed', b.dataset.per === SES.ov.p)); return loadOverview(); }
+    if (t.dataset.cust) return openCustomer(t.dataset.cust);
     if (t.id === 'csv') return exportCsv();
     if (t.id === 'callNext') {
       const r = await call('staff_call_next', { p_shop: window.SHOP_ID, p_barber: myId() });
@@ -475,8 +607,13 @@ document.addEventListener('change', e => { if (e.target.id === 'me') { SES.me = 
 document.addEventListener('langchange', () => { if (SES.staff) { draw(); if (SES.view === 'customers') renderList(); } else drawLogin(); });
 
 async function refresh(){ try { await load(); } catch(err) { if (err.code !== 'network') toast(api.msg(err)); } if (!co.open && SES.view === 'today') draw(); }
-async function start(){ await refresh(); clearInterval(start.t); start.t = setInterval(() => { if (!co.open && SES.view === 'today') refresh(); }, CFG.demoShop ? 5000 : 10000); }
-bus.on(m => { if (m && m.type === 'changed' && SES.staff && !co.open) SES.view === 'today' ? refresh() : loadCustomers(); });
+async function start(){
+  if (isOwner() && !start.once) { start.once = true; SES.view = 'overview'; }
+  if (SES.view === 'overview') drawOverview(); else await refresh();
+  clearInterval(start.t); let tick = 0;
+  start.t = setInterval(() => { if (co.open) return; tick++; if (SES.view === 'today') refresh(); else if (SES.view === 'overview' && tick % 6 === 0) loadOverview(); }, CFG.demoShop ? 5000 : 10000);
+}
+bus.on(m => { if (m && m.type === 'changed' && SES.staff && !co.open) SES.view === 'today' ? refresh() : SES.view === 'overview' ? loadOverview() : loadCustomers(); });
 const changed = () => bus.post({ type:'changed' });
 
 (async () => {
