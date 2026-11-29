@@ -34,7 +34,7 @@ body{padding:0!important}
 .room{padding:clamp(24px,4vw,48px) max(3vw,14px)}
 .room-head{max-width:1500px;margin:0 auto 18px;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
 .room-head h2{margin:0}
-.tour{max-width:1500px;margin:0 auto 18px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.tour{max-width:1500px;margin:0 auto 18px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .step{text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:var(--r);padding:12px 14px;color:#fff;cursor:pointer;font:15px "Space Grotesk",sans-serif;min-height:92px}
 .step b{display:flex;gap:8px;align-items:center;font:400 15px "Archivo Black",sans-serif;text-transform:uppercase;margin-bottom:4px}
 .step b i{font-style:normal;width:28px;height:28px;flex:none;display:grid;place-items:center;background:var(--panel2);border:2px solid var(--line)}
@@ -42,6 +42,28 @@ body{padding:0!important}
 .step[aria-pressed=true]{border-color:#fff;background:var(--red)}
 .step[aria-pressed=true] b i{background:#fff;color:#000;border-color:#fff}
 .step[aria-pressed=true] small{color:#ffe1e5}
+.step.price-step{background:#f2efe6;color:#111;border-color:#f2efe6}
+.step.price-step small{color:#555}
+.step.price-step b i{background:var(--red);color:#fff;border-color:var(--red)}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch;margin-top:28px}
+.plan{background:var(--panel);border:2px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column}
+.plan.best{border:3px solid #fff;box-shadow:10px 10px 0 var(--red);transform:translateY(-8px)}
+.plan .rec{align-self:flex-start;background:var(--red);font-weight:700;font-size:13px;padding:4px 10px;margin-bottom:12px}
+.plan h3{font-size:24px;margin-bottom:6px}
+.plan .amt{font:400 54px/1 "Archivo Black",sans-serif;margin:10px 0 4px}
+.plan .amt small{font:500 18px "Space Grotesk",sans-serif;color:var(--muted)}
+.plan .setup{color:var(--muted);font-size:15px;margin:0 0 16px}
+.plan ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:9px;font-size:15px}
+.plan li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px}
+.plan li::before{content:"✓";color:#3ddc84;font-weight:700}
+.plan .btn{margin-top:auto;width:100%}
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.terms div{background:#f2efe6;color:#111;padding:18px 20px;font-size:15px}
+.terms b{display:block;font:400 17px "Archivo Black",sans-serif;text-transform:uppercase;margin-bottom:4px}
+.payback{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:30px;background:var(--red);padding:22px 26px}
+.payback b{font:400 52px/1 "Archivo Black",sans-serif}
+@media(max-width:900px){.plans,.terms{grid-template-columns:minmax(0,1fr)}.plan.best{transform:none}}
 .hint{max-width:1500px;margin:0 auto 18px;background:#f2efe6;color:#111;padding:12px 16px;font-weight:700;display:flex;gap:12px;align-items:center}
 .hint::before{content:"→";background:var(--red);color:#fff;width:30px;height:30px;flex:none;display:grid;place-items:center}
 .stage{max-width:1500px;margin:0 auto;display:grid;gap:18px;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);grid-template-areas:"main r1" "main r2" "main r3";align-items:start}
@@ -86,6 +108,7 @@ body{padding:0!important}
     <b>CATRACHOS <small>LIVE DEMO</small></b>
     <span class="livechip" id="liveChip"><span class="dot"></span><span id="liveTxt">Live</span></span>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="es">ES</button></div>
+    <a class="btn primary sm" href="#pricing"><span lang="en">Pricing</span><span lang="es">Precios</span></a>
     <button class="btn ghost sm" id="reset" type="button"><span lang="en">Reset demo</span><span lang="es">Reiniciar demo</span></button>
   </header>
 
@@ -146,6 +169,22 @@ body{padding:0!important}
     </div>
   </section>
 
+  <section class="band alt" id="pricing">
+    <div class="wrap">
+      <span class="tape red"><span lang="en">Options & pricing</span><span lang="es">Opciones y precios</span></span>
+      <h2><span lang="en">Pick what fits the shop.</span><span lang="es">Escoge lo que mejor le queda a la barbería.</span></h2>
+      <p class="lead" style="margin:0"><span lang="en">One setup fee, then a simple monthly price. Hosting, texts and support included.</span><span lang="es">Un pago inicial y luego una mensualidad sencilla. Incluye hospedaje, textos y soporte.</span></p>
+      <div class="plans" id="plans"></div>
+      <div class="payback"><b><span lang="en">4 cuts</span><span lang="es">4 cortes</span></b><p style="margin:0;max-width:760px;font-weight:700"><span lang="en">Four extra $40 cuts a month pays for the Shop System — and it replaces what Squire does today.</span><span lang="es">Cuatro cortes extra de $40 al mes pagan el Sistema completo — y reemplaza lo que hoy hace Squire.</span></p></div>
+      <div class="terms">
+        <div><b><span lang="en">30-day trial</span><span lang="es">Prueba de 30 días</span></b><span lang="en">Run it side by side with Squire until you’re sure.</span><span lang="es">Úsalo junto con Squire hasta que estés seguro.</span></div>
+        <div><b><span lang="en">No long contract</span><span lang="es">Sin contrato largo</span></b><span lang="en">Month to month, 30 days’ notice to cancel.</span><span lang="es">Mes a mes, 30 días de aviso para cancelar.</span></div>
+        <div><b><span lang="en">Launch offer</span><span lang="es">Oferta de lanzamiento</span></b><span lang="en">Sign in December: setup drops to $750.</span><span lang="es">Firma en diciembre: el pago inicial baja a $750.</span></div>
+      </div>
+      <p class="note" style="margin-top:16px"><span lang="en">The domain, the website content and the customer list always stay yours.</span><span lang="es">El dominio, el contenido del sitio y la lista de clientes siempre son tuyos.</span></p>
+    </div>
+  </section>
+
   <footer class="dh-foot">
     <img src="img/wordmark-white.png" alt="Catrachos Barber's" style="width:260px;margin:0 auto 16px">
     <h2><span lang="en">Ready when you are.</span><span lang="es">Listos cuando tú digas.</span></h2>
@@ -196,15 +235,39 @@ const STEPS = [
     hes:'Toca “En silla” y luego “Listo · cobrar”. Los nuevos reciben $5 de descuento automático, cada corte suma un sello, y Kevin R. ya tiene un corte gratis.' },
   { dev:'site', en:['Phone & website','Book or join from home'], es:['Celular y sitio web','Reserva o únete desde casa'],
     hen:'The new website: real online booking (no more broken button), the live wait time, and “Join the line” so customers can wait anywhere.',
-    hes:'El sitio nuevo: reservas en línea que funcionan, la espera en vivo y “Únete a la fila” para que esperen donde quieran.' }
+    hes:'El sitio nuevo: reservas en línea que funcionan, la espera en vivo y “Únete a la fila” para que esperen donde quieran.' },
+  { dev:null, price:true, en:['Options & pricing','Pick what fits the shop'], es:['Opciones y precios','Escoge lo que le queda'],
+    hen:'Three ways to start. Most shops pick the Shop System — it replaces Squire and runs everything you just saw.',
+    hes:'Tres formas de empezar. La mayoría escoge el Sistema completo — reemplaza Squire y hace todo lo que acabas de ver.' }
 ];
+const PLANS = [
+  { en:'Website', es:'Sitio web', mo:49, setup:900, best:false,
+    fen:['New bilingual website','Your logo, photos and colors','Hosting, updates and support'],
+    fes:['Sitio web nuevo y bilingüe','Tu logo, fotos y colores','Hospedaje, actualizaciones y soporte'] },
+  { en:'Shop System', es:'Sistema completo', mo:149, setup:1500, best:true,
+    fen:['Everything in Website','Online booking (replaces Squire)','iPad check-in + lobby TV','Barber dashboard, cash checkout','Rewards + your customer list','Texts in English and Spanish'],
+    fes:['Todo lo del Sitio web','Reservas en línea (reemplaza Squire)','Registro en iPad + TV de la sala','Panel de barberos, cobro en efectivo','Recompensas + tu lista de clientes','Textos en inglés y español'] },
+  { en:'Shop + Growth', es:'Sistema + Crecimiento', mo:449, setup:1500, best:false,
+    fen:['Everything in Shop System','Instagram, TikTok, Facebook: ~12 posts + 4 reels a month','Google profile + review requests','Monthly promo to your rewards list'],
+    fes:['Todo lo del Sistema completo','Instagram, TikTok, Facebook: ~12 posts + 4 reels al mes','Perfil de Google + pedir reseñas','Promoción mensual a tu lista de recompensas'] }
+];
+function drawPlans(){
+  const es = lang() === 'es';
+  document.getElementById('plans').innerHTML = PLANS.map(p => `<article class="plan${p.best?' best':''}">
+    ${p.best ? `<span class="rec">${es?'Recomendado':'Recommended'}</span>` : ''}
+    <h3>${esc(es?p.es:p.en)}</h3>
+    <div class="amt">$${p.mo}<small> /${es?'mes':'mo'}</small></div>
+    <p class="setup">$${p.setup.toLocaleString('en-US')} ${es?'pago inicial (una vez)':'one-time setup'}</p>
+    <ul>${(es?p.fes:p.fen).map(f=>`<li><span>${esc(f)}</span></li>`).join('')}</ul>
+    <a class="btn ${p.best?'primary':'ghost'}" href="#room">${es?'Ver la demo':'See it live'}</a></article>`).join('');
+}
 let cur = 0;
 function drawTour(){
   const es = lang() === 'es';
-  document.getElementById('tour').innerHTML = STEPS.map((s, i) => `<button class="step" type="button" data-i="${i}" aria-pressed="${i===cur}"><b><i>${i+1}</i>${esc((es?s.es:s.en)[0])}</b><small>${esc((es?s.es:s.en)[1])}</small></button>`).join('');
+  document.getElementById('tour').innerHTML = STEPS.map((s, i) => `<button class="step${s.price?' price-step':''}" type="button" data-i="${i}" aria-pressed="${i===cur}"><b><i>${i+1}</i>${esc((es?s.es:s.en)[0])}</b><small>${esc((es?s.es:s.en)[1])}</small></button>`).join('');
   document.getElementById('hint').textContent = es ? STEPS[cur].hes : STEPS[cur].hen;
 }
-document.getElementById('tour').addEventListener('click', e => { const b = e.target.closest('.step'); if (!b) return; cur = +b.dataset.i; show(STEPS[cur].dev); drawTour(); });
+document.getElementById('tour').addEventListener('click', e => { const b = e.target.closest('.step'); if (!b) return; const s = STEPS[+b.dataset.i]; if (s.price) { document.getElementById('pricing').scrollIntoView({ behavior:'smooth' }); return; } cur = +b.dataset.i; show(s.dev); drawTour(); });
 
 /* ───────── what's included / comparison ───────── */
 const INC = [
@@ -245,8 +308,8 @@ resetBtn.addEventListener('click', async () => { await doReset(); document.query
 let first = null; try { first = sessionStorage.getItem('cat-demo-reset'); } catch(e) {}
 if (api.live && !first) doReset();
 
-document.addEventListener('langchange', () => { drawTour(); drawStatic(); liveTxt.textContent = api.live ? (lang()==='es' ? 'En vivo' : 'Live') : (lang()==='es' ? 'Vista previa' : 'Preview'); });
-drawTour(); drawStatic(); devs.forEach(fit);
+document.addEventListener('langchange', () => { drawTour(); drawStatic(); drawPlans(); liveTxt.textContent = api.live ? (lang()==='es' ? 'En vivo' : 'Live') : (lang()==='es' ? 'Vista previa' : 'Preview'); });
+drawTour(); drawStatic(); drawPlans(); devs.forEach(fit);
 });
 </script>
 
