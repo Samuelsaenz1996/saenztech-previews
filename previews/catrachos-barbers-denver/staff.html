@@ -58,7 +58,7 @@ body{padding:0!important}
 <dialog id="co"><div class="in" id="coBody"></div></dialog>
 <div class="toast" id="toast" hidden></div>
 
-<script src="app.js?v=bf0d0e76"></script>
+<script src="app.js?v=2b05b30a"></script>
 
 <script>
 ready.then(() => {
@@ -102,7 +102,7 @@ function demoInit(){
   SES.queue = [
     { id:'q1', display_name:'Andrés M.', party_size:1, barber_pref:null, assigned_barber:b('carlos').uuid||'carlos', service_ids:[cut.uuid||cut.id], status:'in_chair', joined_at:m(40), started_at:m(12), customer_id:'c1', notify_sms:true, source:'kiosk' },
     { id:'q2', display_name:'Kevin R.', party_size:1, barber_pref:null, assigned_barber:null, service_ids:[cut.uuid||cut.id], status:'waiting', joined_at:m(18), customer_id:'c2', notify_sms:true, source:'web' },
-    { id:'q3', display_name:'Daniel F.', party_size:2, barber_pref:b('luis').uuid||'luis', assigned_barber:null, service_ids:[cut.uuid||cut.id], status:'waiting', joined_at:m(11), customer_id:'c3', notify_sms:false, source:'kiosk' },
+    { id:'q3', display_name:'Daniel F.', party_size:1, barber_pref:b('luis').uuid||'luis', assigned_barber:null, service_ids:[cut.uuid||cut.id], status:'waiting', joined_at:m(11), customer_id:'c3', notify_sms:false, source:'kiosk' },
     { id:'q4', display_name:'Brayan T.', party_size:1, barber_pref:null, assigned_barber:null, service_ids:[beard.uuid||beard.id], status:'waiting', joined_at:m(4), customer_id:'c4', notify_sms:true, source:'kiosk' }
   ];
   SES.stamps = { c1:3, c2:10, c3:0, c4:6 };

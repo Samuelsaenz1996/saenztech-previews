@@ -45,7 +45,7 @@ const ERR = {
   too_many_bookings: ['You already have 3 upcoming bookings. Call us to change one.', 'Ya tienes 3 citas próximas. Llámanos para cambiar una.'],
   line_full: ['The line is full right now. Please try again soon.', 'La fila está llena. Intenta de nuevo pronto.'],
   service_required: ['Pick at least one main service (designs are add-ons).', 'Escoge al menos un servicio principal (los diseños son adicionales).'],
-  service_conflict: ['Pick either Haircut or Kids cut — for two people, set the number of cuts to 2.', 'Escoge Corte o Corte de niños — para dos personas, pon 2 en el número de cortes.'],
+  service_conflict: ['Pick either Haircut or Kids cut — for a second person, check them in separately.', 'Escoge Corte o Corte de niños — para otra persona, regístrala por separado.'],
   service_invalid: ['Something changed on the menu — please refresh.', 'Algo cambió en el menú — recarga la página.'],
   invalid_credentials: ['Wrong email or password.', 'Correo o contraseña incorrectos.'],
   bad_login: ['Wrong email or password.', 'Correo o contraseña incorrectos.'],

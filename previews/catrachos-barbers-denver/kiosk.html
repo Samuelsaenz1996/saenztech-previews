@@ -34,9 +34,6 @@ body{padding:0!important;overflow:hidden;height:100dvh;touch-action:manipulation
 .tile-b[aria-pressed=true] small{color:#ffe1e5}
 .tile-b.any{background:#fff;color:#000}.tile-b.any small{color:#333}
 .tile-b.any[aria-pressed=true]{background:var(--red);color:#fff}.tile-b.any[aria-pressed=true] small{color:#ffe1e5}
-.stepper{display:flex;align-items:center;gap:18px;margin-top:22px}
-.stepper button{width:76px;height:76px;font-size:38px;background:var(--panel2);border:3px solid var(--line);color:#fff;border-radius:var(--r);cursor:pointer}
-.stepper output{font:400 44px "Archivo Black",sans-serif;min-width:60px;text-align:center}
 .k .check{font-size:19px;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:14px 16px;border:2px solid var(--line);border-radius:var(--r);background:var(--panel)}
 .k .check input{width:34px;height:34px;min-height:0}
 .offer{display:inline-block;justify-self:start;background:var(--red);padding:8px 16px;font:400 24px "Archivo Black",sans-serif;transform:rotate(-2deg);margin-bottom:18px}
@@ -59,7 +56,7 @@ body{padding:0!important;overflow:hidden;height:100dvh;touch-action:manipulation
   <div class="k-bot" id="bot"></div>
 </div>
 
-<script src="app.js?v=bf0d0e76"></script>
+<script src="app.js?v=2b05b30a"></script>
 
 <script>
 ready.then(() => {
@@ -89,8 +86,7 @@ function draw(){
   const err = K.err ? `<p class="err">${esc(K.err)}</p>` : '';
   if (K.step === 1) {
     screen.innerHTML = `${progress()}<h1 style="margin-top:18px">${L("What's your name?",'¿Cómo te llamas?')}</h1>
-      <input id="nm" autocomplete="off" autocapitalize="words" maxlength="60" value="${esc(K.name)}" placeholder="${T('First and last name','Nombre y apellido')}">
-      <div class="stepper"><span style="font-weight:700;font-size:20px">${L('How many cuts?','¿Cuántos cortes?')}</span><button type="button" id="minus" aria-label="Less">−</button><output id="pty">${K.party}</output><button type="button" id="plus" aria-label="More">+</button></div>${err}`;
+      <input id="nm" autocomplete="off" autocapitalize="words" maxlength="60" value="${esc(K.name)}" placeholder="${T('First and last name','Nombre y apellido')}">${err}`;
     bot.innerHTML = `<button class="btn ghost" id="cancel">${L('Cancel','Cancelar')}</button>${next()}`;
     setTimeout(()=>{ const i = document.getElementById('nm'); i && i.focus(); }, 50);
   }
@@ -101,7 +97,7 @@ function draw(){
     bot.innerHTML = back + next();
   }
   if (K.step === 3) {
-    screen.innerHTML = `${progress()}<h1 style="margin-top:18px">${L("What are we doing?",'¿Qué te hacemos?')}</h1><p class="lead">${L('Optional — helps us estimate your wait.','Opcional — nos ayuda a calcular la espera.')}${K.party > 1 ? '' : '<br><small class="muted">' + L('Bringing a kid too? Go back and set “How many cuts” to 2.','¿Traes a un niño también? Regresa y pon 2 en “¿Cuántos cortes?”.') + '</small>'}</p>
+    screen.innerHTML = `${progress()}<h1 style="margin-top:18px">${L("What are we doing?",'¿Qué te hacemos?')}</h1><p class="lead">${L('Optional — helps us estimate your wait.','Opcional — nos ayuda a calcular la espera.')}<br><small class="muted">${L('Bringing a kid too? Check them in separately so they get their own spot.','¿Traes a un niño también? Regístralo por separado para que tenga su propio lugar.')}</small></p>
       <div class="tiles">${SERVICES.map(s=>`<button class="tile-b" data-s="${esc(s.id)}" aria-pressed="${K.svcs.includes(s.id)}"><b>${L(esc(s.en),esc(s.es))}</b><small>${money(s)} · ~${s.mins} min</small></button>`).join('')}</div>`;
     bot.innerHTML = back + next();
   }
@@ -147,7 +143,7 @@ async function submit(skip){
       K.result = await api.rpc('join_queue', {
         p_slug: CFG.shop, p_name: K.name, p_phone: K.phone || null, p_email: K.email || null,
         p_barber: K.barber || null, p_service_ids: K.svcs.map(id => SERVICES.find(s=>s.id===id).uuid),
-        p_party: K.party, p_lang: lang(), p_source: 'kiosk',
+        p_party: 1, p_lang: lang(), p_source: 'kiosk',
         p_sms_consent: K.sms && !!K.phone, p_sms_consent_text: K.sms && K.phone ? shownText(document.getElementById('c1t')) : null,
         p_marketing_consent: K.mkt, p_marketing_consent_text: K.mkt ? shownText(document.getElementById('c2t')) : null,
         p_user_agent: 'kiosk ' + navigator.userAgent });
@@ -164,8 +160,6 @@ document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.id === 'go') { K.step = 1; return draw(); }
   if (t.id === 'cancel' || t.id === 'fin') return reset();
-  if (t.id === 'minus') { K.party = Math.max(1, K.party-1); document.getElementById('pty').textContent = K.party; return; }
-  if (t.id === 'plus') { K.party = Math.min(4, K.party+1); document.getElementById('pty').textContent = K.party; return; }
   if (t.dataset.b !== undefined) { K.barber = t.dataset.b; K.step = 3; return draw(); }
   if (t.dataset.s) { K.svcs = toggleService(K.svcs, t.dataset.s); document.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', K.svcs.includes(b.dataset.s))); return; }
   if (t.id === 'back') { collect(); K.err=''; K.step--; return draw(); }
