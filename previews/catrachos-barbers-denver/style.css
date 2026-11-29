@@ -203,3 +203,25 @@ dialog .x{float:right;background:none;border:0;color:#fff;font-size:30px;min-wid
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* app install + rewards status */
+.isteps{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+.isteps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;background:var(--bg);border:2px solid var(--line);padding:10px 12px}
+.isteps .si{width:44px;height:44px;display:grid;place-items:center;background:#fff;color:#1a6cff;border-radius:10px;font:700 22px "Space Grotesk",sans-serif}
+.isteps .sn{display:inline-grid;place-items:center;width:22px;height:22px;background:var(--red);color:#fff;border-radius:50%;font-size:12px;margin-right:4px}
+.isteps small{display:block;color:var(--muted);font-weight:500;margin-top:2px}
+.appbar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#f2efe6;color:#111;padding:14px 18px;margin-bottom:22px;border-left:8px solid var(--red)}
+.appbar b{font:400 18px "Archivo Black",sans-serif;text-transform:uppercase}
+.appbar p{margin:2px 0 0;font-weight:600}
+.myr{border:2px solid var(--line);background:var(--panel);padding:16px;margin-bottom:22px}
+.myr .punch{max-width:none;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:10px 0}
+.myr .punch b{font-size:11px}
+.myr .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.myr .top h3{margin:0;font-size:20px}
+.myr p{margin:0}
+.myr .lnk{background:none;border:0;color:var(--muted);text-decoration:underline;font:600 13px "Space Grotesk",sans-serif;cursor:pointer;padding:0}
+.fstat{margin:-4px 0 14px;padding:12px 14px;border:2px dashed var(--line);font-weight:600}
+.fstat .punch{max-width:none;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-top:10px}
+.fstat .punch b{font-size:10px}
+@media (display-mode: standalone){ .hide-in-app{display:none!important} }
+.myr .punch b.free,.fstat .punch b.free{font-size:8px;letter-spacing:-.02em}

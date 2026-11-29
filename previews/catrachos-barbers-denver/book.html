@@ -7,7 +7,16 @@
 <meta name="description" content="Book your haircut, beard or kids cut at Catrachos Barbershop, Denver. Pick your barber and time in under a minute.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=45a2f2be">
+<link rel="stylesheet" href="style.css?v=3bc5fade">
+<meta name="theme-color" content="#0a0c11">
+<link rel="manifest" href="manifest.webmanifest" id="mf">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Catrachos">
+<script>(function(){try{var m=location.search.match(/[?&]shop=([a-z0-9-]+)/),s=m?m[1]:sessionStorage.getItem('cat-shop');if(s==='catrachos-demo')document.getElementById('mf').href='manifest-demo.webmanifest'}catch(e){}})()</script>
 </head>
 <body data-page="book">
 <script src="data.js?v=0ebdb233"></script>
@@ -18,6 +27,8 @@
 </div></section>
 <section class="band"><div class="wrap booker">
   <div>
+    <div class="appbar hide-in-app" id="appbar"><div><b><span lang="en">📲 Get the Catrachos app</span><span lang="es">📲 Descarga la app de Catrachos</span></b><p><span lang="en">Book in two taps and see your stamps. No app store needed.</span><span lang="es">Reserva en dos toques y ve tus sellos. Sin tienda de apps.</span></p></div><button class="btn primary" type="button" data-install><span lang="en">Add to Home Screen</span><span lang="es">Agregar a inicio</span></button></div>
+    <div class="myr" id="myr" hidden></div>
     <div class="stepbar" id="bar"></div>
     <div id="stage" aria-live="polite"></div>
     <div class="nav2" id="nav"><button class="btn ghost" id="back" type="button"><span lang="en">← Back</span><span lang="es">← Atrás</span></button><button class="btn primary" id="next" type="button"><span lang="en">Continue</span><span lang="es">Continuar</span></button></div>
@@ -30,7 +41,7 @@
   </aside>
 </div></section>
 
-<script src="app.js?v=e8c864a2"></script>
+<script src="app.js?v=f39aadb8"></script>
 
 <script>
 ready.then(() => {
@@ -93,11 +104,14 @@ function render(){
     <h3 style="margin-top:24px">${L('Open times','Horarios libres')}</h3>${times}`;
   }
   if (S.step===3 && !stage.querySelector('#info')) stage.innerHTML = `<h2 style="font-size:32px">${L('Almost done','Casi listo')}</h2><form id="info" novalidate>
-   <div class="row2"><div class="field"><label for="fn">${L('Name','Nombre')}</label><input id="fn" autocomplete="name" maxlength="80"></div><div class="field"><label for="fp">${L('Mobile number','Celular')}</label><input id="fp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(303) 555-0123"></div></div>
+   <div class="field"><label for="fp">${L('Mobile number — we’ll find your rewards','Celular — buscamos tus recompensas')}</label><input id="fp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(303) 555-0123" value="${esc(store.get('cat-phone') || '')}"></div>
+   <div class="fstat" id="fstat" hidden></div>
+   <div class="field"><label for="fn">${L('Name','Nombre')}</label><input id="fn" autocomplete="name" maxlength="80" value="${esc(store.get('cat-name') || '')}"></div>
    <div class="field"><label for="fe">${L('Email (optional)','Correo (opcional)')}</label><input id="fe" type="email" autocomplete="email"></div>
    <label class="check"><input type="checkbox" id="c1" checked><span id="c1t">${L('Text me my confirmation and a reminder. Msg & data rates may apply. Reply STOP to opt out.','Envíenme la confirmación y un recordatorio por texto. Pueden aplicar tarifas. Responde STOP para cancelar.')}</span></label>
    <label class="check"><input type="checkbox" id="c2"><span id="c2t">${L('Join Catrachos Rewards and get deals by text/email — <b class="gold">$5 off my first visit</b>.','Unirme a Recompensas Catrachos y recibir ofertas por texto/correo — <b class="gold">$5 de descuento en mi primera visita</b>.')}</span></label>
    <p class="err" id="ferr" hidden></p></form>`;
+  if (S.step===3) checkPhone();
   summary();
 }
 function summary(){
@@ -105,9 +119,9 @@ function summary(){
   const b = S.barber==='any' ? L('First available','El primero disponible') : S.barber ? esc(bar(S.barber).name) : '';
   const d = S.date && days.find(x=>key(x)===S.date);
   document.getElementById('sum').innerHTML = `<dt>${L('Service','Servicio')}</dt><dd>${sv.length?sv.map(s=>L(esc(s.en),esc(s.es))).join(' + '):'—'}</dd><dt>${L('Barber','Barbero')}</dt><dd>${b||'—'}</dd><dt>${L('When','Cuándo')}</dt><dd>${d?d.toLocaleDateString(loc(),{weekday:'short',month:'short',day:'numeric'}):'—'}${S.time?' · '+tlabel(S.time):''}</dd><dt>${L('Time','Duración')}</dt><dd>${mins()?'~'+mins()+' min':'—'}</dd>`;
-  const tot = sv.reduce((a,s)=>a+s.price,0); const reward = document.querySelector('#c2')?.checked;
+  const tot = sv.reduce((a,s)=>a+s.price,0); const reward = document.querySelector('#c2')?.checked && (!S.rw || S.rw.new);
   document.getElementById('tot').textContent = '$'+(reward?Math.max(tot-5,0):tot)+(sv.some(s=>s.from)?'+':'');
-  document.getElementById('disc').innerHTML = (reward ? L('Includes $5 first-visit reward (new customers).','Incluye $5 de recompensa de primera visita (clientes nuevos).') : L('Join rewards on the last step for $5 off your first visit.','Únete a recompensas en el último paso: $5 menos en tu primera visita.')) + ' ' + L('Cash only.','Solo efectivo.');
+  document.getElementById('disc').innerHTML = (S.rw && S.rw.member && !S.rw.new ? (S.rw.stamps >= S.rw.needed ? L('Free cut ready — tell your barber.','Corte gratis listo — díselo a tu barbero.') : L(`This visit adds a stamp (${S.rw.stamps + 1}/${S.rw.needed}).`,`Esta visita suma un sello (${S.rw.stamps + 1}/${S.rw.needed}).`)) : reward ? L('Includes $5 first-visit reward (new customers).','Incluye $5 de recompensa de primera visita (clientes nuevos).') : L('Join rewards on the last step for $5 off your first visit.','Únete a recompensas en el último paso: $5 menos en tu primera visita.')) + ' ' + L('Cash only.','Solo efectivo.');
 }
 stage.addEventListener('click', e => {
   const o = e.target.closest('.opt'); if (!o || o.disabled) return;
@@ -118,6 +132,28 @@ stage.addEventListener('click', e => {
   render();
 });
 stage.addEventListener('change', e => { if (e.target.id==='c2') summary(); });
+stage.addEventListener('input', e => { if (e.target.id==='fp') { clearTimeout(checkPhone.t); checkPhone.t = setTimeout(checkPhone, 350); } });
+async function checkPhone(){
+  const fp = stage.querySelector('#fp'), box = stage.querySelector('#fstat'); if (!fp || !box) return;
+  const d = fp.value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
+  if (d.length !== 10) { box.hidden = true; S.rw = null; summary(); return; }
+  try { S.rw = await lookupRewards(d); } catch(e) { box.hidden = true; return; }
+  box.hidden = false;
+  box.innerHTML = rewardsText(S.rw) + (S.rw.member && !S.rw.new ? `<div class="punch">${punchHTML(S.rw.stamps, S.rw.needed)}</div>` : '');
+  const c2t = stage.querySelector('#c2t');
+  if (c2t && S.rw.member && !S.rw.new) c2t.innerHTML = L('Keep me in Catrachos Rewards and send me deals by text/email.','Mantenerme en Recompensas Catrachos y enviarme ofertas por texto/correo.');
+  summary();
+}
+async function drawMine(){
+  const el = document.getElementById('myr'), ph = store.get('cat-phone');
+  if (!ph) { el.hidden = true; return; }
+  let r; try { r = await lookupRewards(ph); } catch(e) { el.hidden = true; return; }
+  const f = ph.replace(/\D/g,''); const fmt = f.length === 10 ? `(${f.slice(0,3)}) ${f.slice(3,6)}-${f.slice(6)}` : ph;
+  el.hidden = false;
+  el.innerHTML = `<div class="top"><h3>${L('My rewards','Mis recompensas')}</h3><span class="note">${esc(fmt)} · <button class="lnk" type="button" id="forget">${L('Not you?','¿No eres tú?')}</button></span></div>
+    ${r.member && !r.new ? `<div class="punch">${punchHTML(r.stamps, r.needed)}</div>` : ''}<p>${rewardsText(r)}</p>`;
+  el.querySelector('#forget').onclick = () => { store.del('cat-phone'); store.del('cat-name'); drawMine(); const fp = stage.querySelector('#fp'); if (fp) { fp.value = ''; checkPhone(); } };
+}
 document.getElementById('back').addEventListener('click', () => { S.step--; render(); });
 document.getElementById('next').addEventListener('click', async () => {
   if (!valid()) return;
@@ -152,7 +188,8 @@ document.getElementById('next').addEventListener('click', async () => {
     if (err.code === 'slot_taken') { S.step = 2; S.time = null; await loadSlots(); stage.insertAdjacentHTML('afterbegin', `<p class="err">${esc(api.msg(err))}</p>`); return; }
     return fail(api.msg(err));
   }
-  S.done = true; render();
+  store.set('cat-phone', p); store.set('cat-name', n);
+  S.done = true; render(); drawMine();
   const d = days.find(x=>key(x)===S.date);
   const due = Math.max(res.total_cents - res.discount_cents, 0)/100;
   stage.innerHTML = `<div class="card ok"><div class="big">✓</div><h2 style="font-size:34px">${es()?'¡Nos vemos, ':'See you soon, '}${esc(n.split(' ')[0])}!</h2>
@@ -161,8 +198,8 @@ document.getElementById('next').addEventListener('click', async () => {
    <p class="muted" style="margin:0 auto 20px">${c1 ? L('A confirmation text is on its way.','Te mandamos la confirmación por texto.') : L('Save this screen as your confirmation.','Guarda esta pantalla como confirmación.')}${api.live?'':' '+L('(Preview — not saved.)','(Vista previa — no se guardó.)')}</p>
    <div class="cta" style="justify-content:center"><a class="btn ghost" href="${SHOP.maps}">${L('Directions','Cómo llegar')}</a><a class="btn primary" href="index.html">${L('Back home','Volver al inicio')}</a></div></div>`;
 });
-document.addEventListener('langchange', () => { if (S.done) return; if (S.step===3) summary(); else render(); });
-render();
+document.addEventListener('langchange', () => { drawMine(); if (S.done) return; if (S.step===3) { summary(); checkPhone(); } else render(); });
+render(); drawMine();
 });
 </script>
 

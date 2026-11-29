@@ -7,7 +7,16 @@
 <meta name="description" content="Live demo of the new Catrachos Barbers website, walk-in check-in, lobby TV and barber dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=45a2f2be">
+<link rel="stylesheet" href="style.css?v=3bc5fade">
+<meta name="theme-color" content="#0a0c11">
+<link rel="manifest" href="manifest.webmanifest" id="mf">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Catrachos">
+<script>(function(){try{var m=location.search.match(/[?&]shop=([a-z0-9-]+)/),s=m?m[1]:sessionStorage.getItem('cat-shop');if(s==='catrachos-demo')document.getElementById('mf').href='manifest-demo.webmanifest'}catch(e){}})()</script>
 </head>
 <body data-page="demo" data-chrome="none">
 <script src="data.js?v=0ebdb233"></script>
@@ -102,6 +111,45 @@ body{padding:0!important}
 .cmp td:last-child{text-align:left;white-space:normal}
 .yes{color:#3ddc84;font-weight:700}
 .dh-foot{padding:40px max(5vw,16px);border-top:14px solid transparent;border-image:var(--pole) 14;background:#050608;text-align:center}
+
+.appsec{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+@media(max-width:900px){.appsec{grid-template-columns:minmax(0,1fr)}}
+.qrrow{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:18px 0}
+.qrbox{background:#fff;padding:10px;width:156px;height:156px;flex:none}
+.qrbox img,.qrbox canvas{width:136px!important;height:136px!important}
+.ostabs{display:flex;border:2px solid var(--line);width:max-content;margin:14px 0 10px}
+.ostabs button{min-height:42px;padding:0 16px;background:transparent;color:#d3d7df;border:0;font:700 14px "Space Grotesk",sans-serif;cursor:pointer}
+.ostabs button[aria-pressed=true]{background:#fff;color:#000}
+.pm{width:270px;height:560px;margin:0 auto;border:10px solid #1b1e26;border-radius:42px;background:#0a0c11;position:relative;overflow:hidden;box-shadow:14px 14px 0 var(--red)}
+.pm:before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:84px;height:22px;background:#000;border-radius:12px;z-index:5}
+.pm .fr{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.pm .fr.on{opacity:1}
+.pm .url{position:absolute;left:12px;right:12px;bottom:46px;background:#2a2d35;color:#cfd3da;border-radius:10px;font:600 11px "Space Grotesk",sans-serif;padding:8px;text-align:center}
+.pm .bar{position:absolute;left:0;right:0;bottom:0;height:40px;background:#1b1e26;display:flex;justify-content:space-around;align-items:center;color:#5d9bff}
+.pm .bar .sh{animation:pulse 1.1s infinite;border-radius:8px;padding:2px 4px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.0)}50%{box-shadow:0 0 0 6px rgba(255,255,255,.35)}}
+.pm .pg{padding:52px 16px 0}
+.pm .pg img{width:88px;transform:rotate(-6deg)}
+.pm .pg h4{font:400 26px/1 "Archivo Black",sans-serif;text-transform:uppercase;margin:10px 0}
+.pm .pg i{display:block;height:44px;border:2px solid #2a2d35;margin:8px 0;border-radius:4px}
+.pm .pg i.r{background:var(--red);border-color:var(--red)}
+.pm .sheet{position:absolute;left:0;right:0;bottom:0;background:#f2f2f7;color:#111;border-radius:16px 16px 0 0;padding:14px 12px 16px;transform:translateY(100%);transition:transform .6s .2s}
+.pm .fr.on .sheet{transform:none}
+.pm .sheet div{background:#fff;border-radius:10px;margin-bottom:8px}
+.pm .sheet p{margin:0;padding:11px 12px;font:600 13px "Space Grotesk",sans-serif;border-bottom:1px solid #e5e5ea;display:flex;justify-content:space-between}
+.pm .sheet p:last-child{border:0}
+.pm .sheet p.hl{background:#dfe9ff;color:#1a4fd6;animation:pulse2 1.1s infinite}
+@keyframes pulse2{50%{background:#c7d8ff}}
+.pm .home{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 10px;padding:56px 16px;background:linear-gradient(160deg,#243b8a,#7a1630)}
+.pm .home span{display:flex;flex-direction:column;align-items:center;gap:4px;font:600 9px "Space Grotesk",sans-serif;color:#fff}
+.pm .home span i{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.25)}
+.pm .home span img{width:46px;height:46px;border-radius:12px}
+.pm .fr.on .home .new{animation:pop .7s .3s both}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pm-cap{text-align:center;font-weight:700;margin-top:16px;min-height:24px}
+.pm-dots{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.pm-dots b{width:8px;height:8px;border-radius:50%;background:#3a3f4b}
+.pm-dots b.on{background:var(--red)}
 </style>
 
 <div class="dh">
@@ -155,6 +203,27 @@ body{padding:0!important}
     </div>
   </section>
 
+  <section class="band" id="app">
+    <div class="wrap appsec">
+      <div>
+        <span class="tape red"><span lang="en">Their phone, their app</span><span lang="es">Su celular, su app</span></span>
+        <h2><span lang="en">Catrachos on every customer’s Home Screen.</span><span lang="es">Catrachos en la pantalla de inicio de cada cliente.</span></h2>
+        <p class="lead"><span lang="en">No app store, no download, nothing to pay Apple or Google. Customers add it in 10 seconds and it opens like a real app: book, join the line, and see their rewards by phone number.</span><span lang="es">Sin tienda de apps, sin descargas, sin pagarle a Apple ni a Google. El cliente la agrega en 10 segundos y abre como una app de verdad: reservar, unirse a la fila y ver sus recompensas con su número.</span></p>
+        <div class="qrrow"><div class="qrbox" id="appqr"></div><p style="margin:0;max-width:300px;font-weight:700"><span lang="en">Scan with your phone camera to try it now. Then follow the steps below.</span><span lang="es">Escanea con la cámara de tu celular para probarla ahora. Luego sigue los pasos.</span><br><a class="note" id="applink" href="#" style="word-break:break-all"></a></p></div>
+        <div class="ostabs" role="group"><button type="button" data-os="ios" aria-pressed="true">iPhone</button><button type="button" data-os="android" aria-pressed="false">Android</button></div>
+        <ol class="isteps" id="appsteps"></ol>
+      </div>
+      <div>
+        <div class="pm" id="pm">
+          <div class="fr on"><div class="pg"><img src="img/logo-sticker.png" alt=""><h4><span lang="en">Your chair, your time.</span><span lang="es">Tu silla, a tu hora.</span></h4><i class="r"></i><i></i><i></i><i></i></div><div class="url">catrachosbarbershop.com/book</div><div class="bar"><span>‹</span><span>›</span><span class="sh">⬆︎</span><span>▢</span><span>⧉</span></div></div>
+          <div class="fr"><div class="pg"><img src="img/logo-sticker.png" alt=""><h4>&nbsp;</h4><i></i><i></i></div><div class="sheet"><div><p>Copy <span>⧉</span></p><p>Add to Reading List <span>∞</span></p><p>Add Bookmark <span>📖</span></p></div><div><p class="hl"><span lang="en">Add to Home Screen</span><span lang="es">Agregar a inicio</span> <span>⊞</span></p><p>Markup <span>✎</span></p></div></div></div>
+          <div class="fr"><div class="home"><span><i></i>Photos</span><span><i></i>Maps</span><span><i></i>Camera</span><span><i></i>Clock</span><span><i></i>Weather</span><span><i></i>Notes</span><span><i></i>Music</span><span class="new"><img src="img/apple-touch-icon.png" alt="">Catrachos</span></div></div>
+        </div>
+        <p class="pm-cap" id="pmcap"></p><div class="pm-dots" id="pmdots"><b class="on"></b><b></b><b></b></div>
+      </div>
+    </div>
+  </section>
+
   <section class="band alt">
     <div class="wrap">
       <span class="tape red"><span lang="en">What you get</span><span lang="es">Lo que incluye</span></span>
@@ -196,8 +265,9 @@ body{padding:0!important}
   </footer>
 </div>
 
-<script src="app.js?v=e8c864a2"></script>
+<script src="app.js?v=f39aadb8"></script>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 ready.then(() => {
 /* ───────── device scaling (iframes render at native size, then scale) ───────── */
@@ -239,8 +309,8 @@ const STEPS = [
     hen:'The owner’s Customers & Rewards tab: look anyone up by phone, see who has a free cut ready or hasn’t been back in 30 days, open a customer to see every visit, fix stamps with a reason, and export the list.',
     hes:'La pestaña de Clientes y recompensas del dueño: busca a cualquiera por teléfono, ve quién tiene un corte gratis o no ha vuelto en 30 días, abre un cliente para ver cada visita, corrige sellos con un motivo y exporta la lista.' },
   { dev:'site', en:['Phone & website','Book or join from home'], es:['Celular y sitio web','Reserva o únete desde casa'],
-    hen:'The new website: real online booking (no more broken button), the live wait time, and “Join the line” so customers can wait anywhere.',
-    hes:'El sitio nuevo: reservas en línea que funcionan, la espera en vivo y “Únete a la fila” para que esperen donde quieran.' },
+    hen:'The new website: real online booking (no more broken button), the live wait time, and “Join the line” so customers can wait anywhere. Customers can add it to their Home Screen like an app — see “Their phone, their app” below.',
+    hes:'El sitio nuevo: reservas en línea que funcionan, la espera en vivo y “Únete a la fila” para que esperen donde quieran. Los clientes la pueden agregar a su pantalla de inicio como app — mira “Su celular, su app” abajo.' },
   { dev:null, price:true, en:['Options & pricing','Pick what fits the shop'], es:['Opciones y precios','Escoge lo que le queda'],
     hen:'Three ways to start. Most shops pick the Shop System — it replaces Squire and runs everything you just saw.',
     hes:'Tres formas de empezar. La mayoría escoge el Sistema completo — reemplaza Squire y hace todo lo que acabas de ver.' }
@@ -301,6 +371,7 @@ const INC = [
   ['📲','Walk-in check-in','Registro sin cita','iPad at the door plus “Join the line” from any phone.','iPad en la entrada y “Únete a la fila” desde cualquier celular.'],
   ['📺','Lobby TV','TV de la sala','Live line and wait times, with a QR code to join.','Fila y espera en vivo, con código QR para unirse.'],
   ['💈','Barber dashboard','Panel de barberos','Call next, in chair, cash checkout, no-shows.','Llamar, en silla, cobro en efectivo, no-shows.'],
+  ['📲','Your own app','Tu propia app','Customers add Catrachos to their Home Screen — no app store. Book, join the line, see stamps.','Los clientes agregan Catrachos a su pantalla de inicio — sin tienda de apps. Reservar, fila y sellos.'],
   ['⭐','Rewards','Recompensas','$5 off first visit, a stamp every cut, 10th cut free — tracked by phone, with a full customer list.','$5 menos la primera visita, un sello por corte, el 10º gratis — por teléfono, con tu lista de clientes.'],
   ['💬','Texts in EN/ES','Textos en inglés/español','Confirmations and “you’re up next” — with proper opt-in.','Confirmaciones y “ya sigues” — con permiso del cliente.'],
   ['📣','Social media','Redes sociales','Instagram, TikTok, Facebook and Google — content and promos.','Instagram, TikTok, Facebook y Google — contenido y promociones.']
@@ -336,6 +407,23 @@ if (api.live && !first) doReset();
 document.addEventListener('langchange', () => { drawTour(); drawStatic(); drawPlans(); liveTxt.textContent = api.live ? (lang()==='es' ? 'En vivo' : 'Live') : (lang()==='es' ? 'Vista previa' : 'Preview'); });
 drawTour(); drawStatic(); drawPlans(); devs.forEach(fit);
 });
+
+/* ───────── their phone, their app ───────── */
+(function(){
+  const PUBLIC = 'https://samuelsaenz1996.github.io/saenztech-previews/previews/catrachos-barbers-denver/';
+  const base = /github\.io$/.test(location.host) ? new URL('.', location.href).href : PUBLIC;
+  const url = base + 'book.html?shop=catrachos-demo';
+  const a = document.getElementById('applink'); a.href = url; a.textContent = url.replace(/^https:\/\//, '');
+  try { new QRCode(document.getElementById('appqr'), { text: url, width: 136, height: 136, colorDark:'#000', colorLight:'#fff', correctLevel: QRCode.CorrectLevel.M }); } catch(e) {}
+  let os = 'ios';
+  const drawSteps = () => { document.getElementById('appsteps').innerHTML = installSteps(os); document.querySelectorAll('[data-os]').forEach(b => b.setAttribute('aria-pressed', b.dataset.os === os)); };
+  document.querySelectorAll('[data-os]').forEach(b => b.addEventListener('click', () => { os = b.dataset.os; drawSteps(); }));
+  const caps = () => [L('1 · Tap Share in Safari','1 · Toca Compartir en Safari'), L('2 · Tap “Add to Home Screen”','2 · Toca “Agregar a inicio”'), L('3 · Catrachos is on the Home Screen','3 · Catrachos ya está en inicio')];
+  const frs = [...document.querySelectorAll('#pm .fr')], dots = [...document.querySelectorAll('#pmdots b')]; let k = 0;
+  const show = () => { frs.forEach((f, i) => f.classList.toggle('on', i === k)); dots.forEach((d, i) => d.classList.toggle('on', i === k)); document.getElementById('pmcap').innerHTML = caps()[k]; };
+  setInterval(() => { k = (k + 1) % 3; show(); }, 2800); show(); drawSteps();
+  document.addEventListener('langchange', () => { show(); drawSteps(); });
+})();
 </script>
 
 </body>

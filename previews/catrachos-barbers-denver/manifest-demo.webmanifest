@@ -1,0 +1,17 @@
+{
+  "id": "catrachos-demo",
+  "name": "Catrachos Barbers (Demo)",
+  "short_name": "Catrachos",
+  "description": "Book your cut, join the line and check your rewards.",
+  "start_url": "book.html?shop=catrachos-demo&source=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0c11",
+  "theme_color": "#0a0c11",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -187,7 +187,7 @@ if (chrome) {
     <div><h4>${L('Hours','Horario')}</h4><ul class="muted"><li>${L('Mon–Fri','Lun–Vie')} 10am – 8pm</li><li>${L('Saturday','Sábado')} 9am – 6pm</li><li>${L('Sunday','Domingo')} 10am – 2pm</li><li style="color:#fff;font-weight:700">${L('Cash only','Solo efectivo')}</li></ul></div>
     <div><h4>${L('Explore','Explora')}</h4><ul>${links.slice(1).map(([h,,en,es]) => `<li><a href="${h}">${L(en,es)}</a></li>`).join('')}<li><a href="book.html">${L('Book an appointment','Reservar una cita')}</a></li></ul></div>
   </div>
-  <div class="copy"><span>© ${new Date().getFullYear()} Catrachos Barbers. ${L('All rights reserved.','Todos los derechos reservados.')}</span><span>${L('Walk-ins always welcome','Siempre bienvenidos sin cita')} · <a href="kiosk.html">${L('In-shop check-in','Registro en tienda')}</a> · <a href="board.html">${L('TV board','Pantalla TV')}</a> · <a href="staff.html">${L('Barber login','Acceso barberos')}</a></span></div></div>`;
+  <div class="copy"><span>© ${new Date().getFullYear()} Catrachos Barbers. ${L('All rights reserved.','Todos los derechos reservados.')}</span><span>${L('Walk-ins always welcome','Siempre bienvenidos sin cita')} · <a href="kiosk.html">${L('In-shop check-in','Registro en tienda')}</a> · <a href="board.html">${L('TV board','Pantalla TV')}</a> · <a href="staff.html">${L('Barber login','Acceso barberos')}</a> · <a href="#" data-install>${L('Get the app','Descarga la app')}</a></span></div></div>`;
   document.body.append(footer);
   if (isPreviewHost) footer.querySelector('.copy').insertAdjacentHTML('afterend', `<p class="note" style="margin-top:14px">${L('Design concept prepared by Saenztech for Catrachos Barbers — not the shop\'s official website.','Concepto de diseño preparado por Saenztech para Catrachos Barbers — no es el sitio oficial de la barbería.')}</p>`);
   document.body.insertAdjacentHTML('beforeend', `<div class="sticky-cta"><a class="btn primary" href="book.html">${L('Book','Reservar')}</a><button class="btn blue" type="button" data-join>${L('Join the line','Unirme a la fila')}</button></div>`);
@@ -315,3 +315,59 @@ const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 window.ready.then(() => { if (chrome) setInterval(refreshQueue, 60000); });
 }
+
+/* ───────── app (Add to Home Screen) ───────── */
+const isStandalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const platform = () => { const u = navigator.userAgent; if (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) return 'ios'; if (/Android/.test(u)) return 'android'; return 'desktop'; };
+window.isStandalone = isStandalone; window.platform = platform;
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; document.dispatchEvent(new Event('installready')); });
+window.addEventListener('appinstalled', () => { deferredPrompt = null; try { document.getElementById('installDlg')?.close(); } catch(e) {} });
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude\.ai|claudeusercontent/.test(location.host)) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+const shareIcon = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="vertical-align:-5px"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+const plusIcon = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="vertical-align:-5px"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+window.installSteps = (os) => {
+  const ios = [
+    [shareIcon, L('Tap the <b>Share</b> button','Toca el botón de <b>Compartir</b>'), L('At the bottom of Safari (or next to the address bar).','Abajo en Safari (o junto a la barra de dirección).')],
+    [plusIcon, L('Tap <b>Add to Home Screen</b>','Toca <b>Agregar a inicio</b>'), L('Scroll down the list if you don’t see it.','Desliza hacia abajo si no lo ves.')],
+    ['✓', L('Tap <b>Add</b>','Toca <b>Agregar</b>'), L('Catrachos is now on your Home Screen, like any app.','Catrachos ya está en tu pantalla de inicio, como cualquier app.')]];
+  const android = [
+    ['⋮', L('Tap the <b>⋮ menu</b> in Chrome','Toca el <b>menú ⋮</b> de Chrome'), L('Top-right corner.','Arriba a la derecha.')],
+    [plusIcon, L('Tap <b>Add to Home screen</b> or <b>Install app</b>','Toca <b>Agregar a la pantalla principal</b> o <b>Instalar app</b>'), ''],
+    ['✓', L('Tap <b>Install</b>','Toca <b>Instalar</b>'), L('Catrachos is now on your Home Screen, like any app.','Catrachos ya está en tu pantalla de inicio, como cualquier app.')]];
+  return (os === 'android' ? android : ios).map(([i, t, s], n) => `<li><span class="si">${i}</span><span><b class="sn">${n + 1}</b> ${t}${s ? `<small>${s}</small>` : ''}</span></li>`).join('');
+};
+window.openInstall = () => {
+  let dlg = document.getElementById('installDlg');
+  if (!dlg) { dlg = document.createElement('dialog'); dlg.id = 'installDlg'; document.body.append(dlg); dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); }); }
+  const os = platform();
+  if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.finally(() => { deferredPrompt = null; }); return; }
+  dlg.innerHTML = `<div class="in"><button class="x" data-close aria-label="Close">×</button>
+    <div style="display:flex;gap:14px;align-items:center;margin-bottom:12px"><img src="img/apple-touch-icon.png" alt="" style="width:64px;height:64px;border-radius:14px"><div><h2 style="font-size:24px;margin:0">${L('Get the Catrachos app','Descarga la app de Catrachos')}</h2><p class="muted" style="margin:2px 0 0">${L('Free · no app store · 10 seconds','Gratis · sin tienda de apps · 10 segundos')}</p></div></div>
+    ${os === 'desktop' ? `<p>${L('Open this page on your phone, then:','Abre esta página en tu celular y luego:')}</p>` : ''}
+    ${os === 'desktop' ? `<p class="note" style="margin:6px 0 4px">iPhone</p><ol class="isteps">${installSteps('ios')}</ol><p class="note" style="margin:10px 0 4px">Android</p><ol class="isteps">${installSteps('android')}</ol>` : `<ol class="isteps">${installSteps(os)}</ol>`}
+    <p class="note" style="margin-top:12px">${L('Book in two taps, see your stamps and join the line from anywhere.','Reserva en dos toques, ve tus sellos y únete a la fila desde donde estés.')}</p>
+    <button class="btn primary" data-close style="width:100%;margin-top:10px" type="button">${L('Got it','Entendido')}</button></div>`;
+  dlg.showModal();
+};
+document.addEventListener('click', e => { const a = e.target.closest('[data-install]'); if (a) { e.preventDefault(); openInstall(); } });
+
+/* ───────── rewards card (shared) ───────── */
+window.punchHTML = (st, need) => Array.from({ length: need }, (_, i) => i === need - 1
+  ? `<b class="${st >= need ? 'on' : 'free'}">${st >= need ? '✓' : L('FREE','GRATIS')}</b>`
+  : `<b class="${i < st ? 'on' : ''}">${i < st ? '✓' : i + 1}</b>`).join('');
+window.rewardsText = r => {
+  if (!r.member || r.new) return L(`New here? Join rewards below and get <b class="gold">$${(r.first_visit_off_cents || 500) / 100} off</b> your first visit.`, `¿Primera vez? Únete a recompensas abajo y obtén <b class="gold">$${(r.first_visit_off_cents || 500) / 100} de descuento</b> en tu primera visita.`);
+  if (r.stamps >= r.needed) return L('🎉 <b>You have a free cut!</b> Tell your barber at checkout.', '🎉 <b>¡Tienes un corte gratis!</b> Díselo a tu barbero al pagar.');
+  const left = r.needed - r.stamps;
+  return L(`Welcome back! <b>${r.stamps} of ${r.needed}</b> stamps — ${left} more ${left === 1 ? 'cut' : 'cuts'} to a free one.`, `¡Bienvenido de nuevo! <b>${r.stamps} de ${r.needed}</b> sellos — te ${left === 1 ? 'falta 1 corte' : `faltan ${left} cortes`} para uno gratis.`);
+};
+window.lookupRewards = async phone => {
+  const d = String(phone || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+  if (d.length !== 10) throw new ApiError('phone_invalid');
+  if (api.live) return api.rpc('rewards_lookup', { p_slug: CFG.shop, p_phone: d });
+  const last = +d.slice(-1); // preview: sample answers
+  return last === 0 ? { member: false, new: true, stamps: 0, needed: 10, visits: 0, first_visit_off_cents: 500 } : { member: true, new: false, stamps: last === 9 ? 10 : last, needed: 10, visits: last, first_visit_off_cents: 500 };
+};
