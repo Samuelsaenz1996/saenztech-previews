@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catrachos — Live Demo</title>
+<meta name="description" content="Live demo of the new Catrachos Barbers website, walk-in check-in, lobby TV and barber dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="demo" data-chrome="none">
+<script src="data.js"></script>
+<style>
+body{padding:0!important}
+.dh{min-height:100vh}
+.dh-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px max(4vw,14px);background:rgba(10,12,17,.94);backdrop-filter:blur(10px);border-bottom:3px solid var(--red)}
+.dh-top img{height:48px;transform:rotate(-6deg)}
+.dh-top b{font:400 20px "Archivo Black",sans-serif;margin-right:auto}
+.dh-top b small{display:block;font:700 12px "Space Grotesk",sans-serif;color:var(--muted);letter-spacing:.1em}
+.livechip{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:13px;border:2px solid #fff;padding:6px 10px;background:#000}
+.hero2{position:relative;padding:clamp(40px,7vw,96px) max(5vw,16px,calc((100vw - 1240px)/2)) clamp(30px,5vw,60px);overflow:hidden;background:#0b1530}
+.hero2::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#22408f 30%,rgba(34,64,143,.2) 62%,rgba(34,64,143,.2) 80%,#22408f 97%),url(img/design-cut.jpg) 85% 35%/auto 140% no-repeat,#22408f;background-blend-mode:normal,luminosity;filter:contrast(1.1)}
+.hero2::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,17,.2),rgba(10,12,17,.95))}
+.hero2>*{position:relative;z-index:1}
+.hero2 h1{font-size:clamp(46px,8vw,104px);line-height:.9;margin:0 0 18px}
+.hero2 h1 .o{color:transparent;-webkit-text-stroke:2px #fff;display:block}
+.hero2 .lead{max-width:640px;font-size:20px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 26px}
+.chips span{background:#000;border:2px solid #fff;padding:7px 12px;font-weight:700;font-size:14px}
+.chips span:nth-child(odd){background:var(--red);border-color:var(--red)}
+
+/* control room */
+.room{padding:clamp(24px,4vw,48px) max(3vw,14px)}
+.room-head{max-width:1500px;margin:0 auto 18px;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.room-head h2{margin:0}
+.tour{max-width:1500px;margin:0 auto 18px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.step{text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:var(--r);padding:12px 14px;color:#fff;cursor:pointer;font:15px "Space Grotesk",sans-serif;min-height:92px}
+.step b{display:flex;gap:8px;align-items:center;font:400 15px "Archivo Black",sans-serif;text-transform:uppercase;margin-bottom:4px}
+.step b i{font-style:normal;width:28px;height:28px;flex:none;display:grid;place-items:center;background:var(--panel2);border:2px solid var(--line)}
+.step small{color:var(--muted)}
+.step[aria-pressed=true]{border-color:#fff;background:var(--red)}
+.step[aria-pressed=true] b i{background:#fff;color:#000;border-color:#fff}
+.step[aria-pressed=true] small{color:#ffe1e5}
+.hint{max-width:1500px;margin:0 auto 18px;background:#f2efe6;color:#111;padding:12px 16px;font-weight:700;display:flex;gap:12px;align-items:center}
+.hint::before{content:"→";background:var(--red);color:#fff;width:30px;height:30px;flex:none;display:grid;place-items:center}
+.stage{max-width:1500px;margin:0 auto;display:grid;gap:18px;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);grid-template-areas:"main r1" "main r2" "main r3";align-items:start}
+.dev{position:relative;cursor:pointer}
+.dev.main{grid-area:main;cursor:default}
+.dev[data-slot="r1"]{grid-area:r1}.dev[data-slot="r2"]{grid-area:r2}.dev[data-slot="r3"]{grid-area:r3}
+.dev .lbl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-weight:700}
+.dev .lbl b{font:400 15px "Archivo Black",sans-serif;text-transform:uppercase}
+.dev .lbl a{font-size:13px;color:var(--muted)}
+.dev:not(.main) .lbl::after{content:"Show big ↗";font-size:12px;color:var(--muted)}
+.bezel{background:#050608;border:2px solid #2a2f3b;box-shadow:0 18px 40px rgba(0,0,0,.55);padding:10px;border-radius:22px}
+.dev.tv .bezel{border-radius:10px;padding:8px 8px 14px}
+.dev.phone .bezel{border-radius:36px;padding:12px;max-width:360px;margin:0 auto}
+.dev.phone.main .bezel{max-width:420px}
+.dev.laptop .bezel{border-radius:14px 14px 4px 4px;padding:10px 10px 12px}
+.dev.laptop .base{height:12px;background:linear-gradient(#2a2f3b,#14171e);border-radius:0 0 12px 12px;margin:0 -3%}
+.scr{position:relative;overflow:hidden;background:#000;border-radius:12px}
+.dev.tv .scr,.dev.laptop .scr{border-radius:4px}
+.dev.phone .scr{border-radius:26px}
+.scr iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#0a0c11}
+.dev:not(.main) .scr iframe{pointer-events:none}
+.dev:not(.main):hover .bezel{border-color:#fff}
+@media(max-width:1000px){.tour{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"main" "r1" "r2" "r3"}}
+
+/* included */
+.inc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.inc .card h3{font-size:19px}
+.inc .card .icon{background:var(--red);color:#fff}
+.cmp{width:100%;border-collapse:collapse;font-size:16px}
+.cmp th,.cmp td{padding:14px 10px;border-bottom:2px solid var(--line);text-align:left;vertical-align:top}
+.cmp th{font:400 15px "Archivo Black",sans-serif;text-transform:uppercase}
+.cmp td:first-child{font-weight:700;width:24%}
+.cmp td:nth-child(2){color:var(--muted)}
+.cmp td:last-child{text-align:left;white-space:normal}
+.yes{color:#3ddc84;font-weight:700}
+.dh-foot{padding:40px max(5vw,16px);border-top:14px solid transparent;border-image:var(--pole) 14;background:#050608;text-align:center}
+</style>
+
+<div class="dh">
+  <header class="dh-top">
+    <img src="img/logo-sticker.png" alt="">
+    <b>CATRACHOS <small>LIVE DEMO</small></b>
+    <span class="livechip" id="liveChip"><span class="dot"></span><span id="liveTxt">Live</span></span>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="es">ES</button></div>
+    <button class="btn ghost sm" id="reset" type="button"><span lang="en">Reset demo</span><span lang="es">Reiniciar demo</span></button>
+  </header>
+
+  <section class="hero2">
+    <span class="tape red"><span lang="en">Prepared for Catrachos Barbers · Denver</span><span lang="es">Preparado para Catrachos Barbers · Denver</span></span>
+    <h1><span lang="en">Your shop,<span class="o">upgraded.</span></span><span lang="es">Tu barbería,<span class="o">al siguiente nivel.</span></span></h1>
+    <p class="lead"><span lang="en">A new website, online booking that works, walk-in check-in, a lobby TV, a barber dashboard and rewards — one system, in English and Spanish.</span><span lang="es">Un sitio web nuevo, reservas en línea que sí funcionan, registro sin cita, pantalla para la sala, panel para barberos y recompensas — un solo sistema, en inglés y español.</span></p>
+    <div class="chips">
+      <span lang="en">Replaces Squire</span><span lang="es">Reemplaza Squire</span>
+      <span lang="en">Built for cash-only</span><span lang="es">Hecho para efectivo</span>
+      <span lang="en">Bilingual</span><span lang="es">Bilingüe</span>
+      <span lang="en">You own your customer list</span><span lang="es">La lista de clientes es tuya</span>
+    </div>
+    <a class="btn primary" href="#room"><span lang="en">Start the live demo</span><span lang="es">Ver la demo en vivo</span></a>
+  </section>
+
+  <section class="room" id="room">
+    <div class="room-head">
+      <div><span class="tape"><span lang="en">Everything is live</span><span lang="es">Todo está en vivo</span></span>
+      <h2><span lang="en">The shop, in real time.</span><span lang="es">La barbería, en tiempo real.</span></h2></div>
+      <p class="muted" style="margin:0;max-width:520px"><span lang="en">Each screen is the real thing, connected to the same database. Change something on one and watch the others update.</span><span lang="es">Cada pantalla es real y está conectada a la misma base de datos. Cambia algo en una y mira cómo se actualizan las demás.</span></p>
+    </div>
+    <div class="tour" id="tour"></div>
+    <div class="hint" id="hint"></div>
+    <div class="stage" id="stage">
+      <div class="dev ipad main" data-id="kiosk" data-w="1180" data-h="820">
+        <div class="lbl"><b><span lang="en">iPad check-in</span><span lang="es">Registro en iPad</span></b><a href="kiosk.html?shop=catrachos-demo" target="_blank" rel="noopener"><span lang="en">Full screen</span><span lang="es">Pantalla completa</span></a></div>
+        <div class="bezel"><div class="scr"><iframe title="iPad check-in" src="kiosk.html?shop=catrachos-demo"></iframe></div></div>
+      </div>
+      <div class="dev tv" data-slot="r1" data-id="board" data-w="1600" data-h="900">
+        <div class="lbl"><b><span lang="en">Lobby TV</span><span lang="es">TV de la sala</span></b><a href="board.html?shop=catrachos-demo" target="_blank" rel="noopener"><span lang="en">Full screen</span><span lang="es">Pantalla completa</span></a></div>
+        <div class="bezel"><div class="scr"><iframe title="Lobby TV" src="board.html?shop=catrachos-demo"></iframe></div></div>
+      </div>
+      <div class="dev laptop" data-slot="r2" data-id="staff" data-w="1366" data-h="860">
+        <div class="lbl"><b><span lang="en">Barber dashboard</span><span lang="es">Panel del barbero</span></b><a href="staff.html?shop=catrachos-demo&autologin=demo" target="_blank" rel="noopener"><span lang="en">Full screen</span><span lang="es">Pantalla completa</span></a></div>
+        <div class="bezel"><div class="scr"><iframe title="Barber dashboard" src="staff.html?shop=catrachos-demo&autologin=demo"></iframe></div></div><div class="base"></div>
+      </div>
+      <div class="dev phone" data-slot="r3" data-id="site" data-w="390" data-h="780">
+        <div class="lbl"><b><span lang="en">Website on a phone</span><span lang="es">Sitio web en celular</span></b><a href="index.html?shop=catrachos-demo" target="_blank" rel="noopener"><span lang="en">Full screen</span><span lang="es">Pantalla completa</span></a></div>
+        <div class="bezel"><div class="scr"><iframe title="Website" src="index.html?shop=catrachos-demo"></iframe></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <span class="tape red"><span lang="en">What you get</span><span lang="es">Lo que incluye</span></span>
+      <h2><span lang="en">One system. Everything connected.</span><span lang="es">Un sistema. Todo conectado.</span></h2>
+      <div class="inc" id="inc"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <span class="tape"><span lang="en">Today vs. new</span><span lang="es">Hoy vs. nuevo</span></span>
+      <h2><span lang="en">What changes for the shop.</span><span lang="es">Lo que cambia para la barbería.</span></h2>
+      <div class="scroll"><table class="cmp"><thead><tr><th></th><th><span lang="en">Today</span><span lang="es">Hoy</span></th><th><span lang="en">With the new system</span><span lang="es">Con el sistema nuevo</span></th></tr></thead><tbody id="cmp"></tbody></table></div>
+    </div>
+  </section>
+
+  <footer class="dh-foot">
+    <img src="img/wordmark-white.png" alt="Catrachos Barber's" style="width:260px;margin:0 auto 16px">
+    <h2><span lang="en">Ready when you are.</span><span lang="es">Listos cuando tú digas.</span></h2>
+    <p class="muted" style="margin:0 auto 6px"><span lang="en">Designed and built by Saenztech · saenz-tech.com</span><span lang="es">Diseñado y construido por Saenztech · saenz-tech.com</span></p>
+    <p class="note" style="margin:0 auto 6px"><span lang="en">Design concept prepared for Catrachos Barbers — not the shop's official website.</span><span lang="es">Concepto de diseño preparado para Catrachos Barbers — no es el sitio oficial de la barbería.</span></p>
+    <p class="note" style="margin:0 auto"><span lang="en">Demo data only — names and numbers are samples. Real texts are never sent from the demo.</span><span lang="es">Solo datos de demostración — los nombres y números son de ejemplo. La demo nunca envía textos reales.</span></p>
+  </footer>
+</div>
+
+<script src="app.js"></script>
+
+<script>
+ready.then(() => {
+/* ───────── device scaling (iframes render at native size, then scale) ───────── */
+const devs = [...document.querySelectorAll('.dev')];
+const fit = d => {
+  const scr = d.querySelector('.scr'), f = d.querySelector('iframe');
+  const W = +d.dataset.w, H = +d.dataset.h, w = scr.clientWidth, k = w / W;
+  f.style.width = W + 'px'; f.style.height = H + 'px'; f.style.transform = `scale(${k})`;
+  scr.style.height = Math.round(H * k) + 'px';
+};
+const ro = new ResizeObserver(es => es.forEach(e => fit(e.target.closest('.dev'))));
+devs.forEach(d => ro.observe(d.querySelector('.scr')));
+
+function show(id){
+  const target = devs.find(d => d.dataset.id === id); if (!target || target.classList.contains('main')) return;
+  const cur = devs.find(d => d.classList.contains('main'));
+  const slot = target.dataset.slot;
+  cur.classList.remove('main'); cur.dataset.slot = slot;
+  target.classList.add('main'); delete target.dataset.slot;
+  devs.forEach(fit);
+}
+devs.forEach(d => d.addEventListener('click', e => { if (!d.classList.contains('main') && !e.target.closest('a')) show(d.dataset.id); }));
+
+/* ───────── guided tour ───────── */
+const STEPS = [
+  { dev:'kiosk', en:['Walk-in checks in','On the iPad at the door'], es:['Cliente sin cita se registra','En el iPad de la entrada'],
+    hen:'Tap “Tap to start”, enter a name, pick a barber and add a phone. The lobby TV on the right updates the moment you finish.',
+    hes:'Toca “Toca para empezar”, escribe un nombre, escoge barbero y agrega un teléfono. La TV de la sala se actualiza al instante.' },
+  { dev:'board', en:['Lobby TV','Who’s in the chair & up next'], es:['TV de la sala','Quién está y quién sigue'],
+    hen:'Customers see their spot and wait time — first name and last initial only. Scanning the QR code joins the line from their phone.',
+    hes:'Los clientes ven su lugar y su espera — solo nombre e inicial. Con el código QR se unen a la fila desde su celular.' },
+  { dev:'staff', en:['Barber calls next','One tap on the dashboard'], es:['El barbero llama','Un toque en el panel'],
+    hen:'This is Luis’s dashboard. Tap “Call next” — the TV flashes “Your turn!” and the customer gets a text in their language.',
+    hes:'Este es el panel de Luis. Toca “Llamar al siguiente” — la TV muestra “¡Te toca!” y el cliente recibe un texto en su idioma.' },
+  { dev:'staff', en:['Cash checkout','Discounts & stamps, automatic'], es:['Cobro en efectivo','Descuentos y sellos automáticos'],
+    hen:'Tap “In chair”, then “Done · checkout”. First-timers get $5 off automatically, every cut earns a stamp, and Kevin R. already has a free cut waiting.',
+    hes:'Toca “En silla” y luego “Listo · cobrar”. Los nuevos reciben $5 de descuento automático, cada corte suma un sello, y Kevin R. ya tiene un corte gratis.' },
+  { dev:'site', en:['Phone & website','Book or join from home'], es:['Celular y sitio web','Reserva o únete desde casa'],
+    hen:'The new website: real online booking (no more broken button), the live wait time, and “Join the line” so customers can wait anywhere.',
+    hes:'El sitio nuevo: reservas en línea que funcionan, la espera en vivo y “Únete a la fila” para que esperen donde quieran.' }
+];
+let cur = 0;
+function drawTour(){
+  const es = lang() === 'es';
+  document.getElementById('tour').innerHTML = STEPS.map((s, i) => `<button class="step" type="button" data-i="${i}" aria-pressed="${i===cur}"><b><i>${i+1}</i>${esc((es?s.es:s.en)[0])}</b><small>${esc((es?s.es:s.en)[1])}</small></button>`).join('');
+  document.getElementById('hint').textContent = es ? STEPS[cur].hes : STEPS[cur].hen;
+}
+document.getElementById('tour').addEventListener('click', e => { const b = e.target.closest('.step'); if (!b) return; cur = +b.dataset.i; show(STEPS[cur].dev); drawTour(); });
+
+/* ───────── what's included / comparison ───────── */
+const INC = [
+  ['🌐','Website','Sitio web','Multi-page, bilingual, built in your colors with your logo and photos.','Varias páginas, bilingüe, con tus colores, logo y fotos.'],
+  ['📅','Online booking','Reservas en línea','Real-time availability per barber. Replaces the Squire button.','Disponibilidad en tiempo real por barbero. Reemplaza el botón de Squire.'],
+  ['📲','Walk-in check-in','Registro sin cita','iPad at the door plus “Join the line” from any phone.','iPad en la entrada y “Únete a la fila” desde cualquier celular.'],
+  ['📺','Lobby TV','TV de la sala','Live line and wait times, with a QR code to join.','Fila y espera en vivo, con código QR para unirse.'],
+  ['💈','Barber dashboard','Panel de barberos','Call next, in chair, cash checkout, no-shows.','Llamar, en silla, cobro en efectivo, no-shows.'],
+  ['⭐','Rewards','Recompensas','$5 off first visit, a stamp every cut, 10th cut free.','$5 menos la primera visita, un sello por corte, el 10º gratis.'],
+  ['💬','Texts in EN/ES','Textos en inglés/español','Confirmations and “you’re up next” — with proper opt-in.','Confirmaciones y “ya sigues” — con permiso del cliente.'],
+  ['📣','Social media','Redes sociales','Instagram, TikTok, Facebook and Google — content and promos.','Instagram, TikTok, Facebook y Google — contenido y promociones.']
+];
+const CMP = [
+  ['Booking','Reservas','“Book now” button doesn’t work','El botón “Reservar” no funciona','Online booking that checks each barber’s real availability','Reservas en línea con la disponibilidad real de cada barbero'],
+  ['Walk-ins','Sin cita','Spreadsheet on an iPad','Hoja de cálculo en un iPad','Check-in screen, live TV, texts when it’s your turn','Pantalla de registro, TV en vivo, texto cuando te toca'],
+  ['Customers','Clientes','No list to market to','No hay lista para promociones','Your own opt-in list of phones and emails','Tu propia lista de teléfonos y correos con permiso'],
+  ['Loyalty','Lealtad','None','Ninguna','Automatic stamps and free cuts, tracked by phone number','Sellos y cortes gratis automáticos por número de teléfono'],
+  ['Language','Idioma','Separate Spanish page','Página aparte en español','Every screen and text in both languages','Cada pantalla y texto en los dos idiomas'],
+  ['Payments','Pagos','Cash only','Solo efectivo','Built around cash — clear “collect $X” at checkout','Hecho para efectivo — “cobrar $X” claro al terminar']
+];
+function drawStatic(){
+  document.getElementById('inc').innerHTML = INC.map(([ic,en,es,den,des]) => `<article class="card"><div class="icon" aria-hidden="true">${ic}</div><h3>${L(esc(en),esc(es))}</h3><p class="muted" style="margin:0">${L(esc(den),esc(des))}</p></article>`).join('');
+  document.getElementById('cmp').innerHTML = CMP.map(([en,es,ten,tes,nen,nes]) => `<tr><td>${L(esc(en),esc(es))}</td><td>${L(esc(ten),esc(tes))}</td><td><span class="yes">✓</span> ${L(esc(nen),esc(nes))}</td></tr>`).join('');
+}
+
+/* ───────── reset & live status ───────── */
+const liveTxt = document.getElementById('liveTxt');
+liveTxt.textContent = api.live ? (lang()==='es' ? 'En vivo' : 'Live') : (lang()==='es' ? 'Vista previa' : 'Preview');
+const resetBtn = document.getElementById('reset');
+resetBtn.hidden = !api.live;
+async function doReset(){
+  resetBtn.disabled = true;
+  try { await api.rpc('reset_demo', {}); bus.post({ type:'changed' }); try { sessionStorage.setItem('cat-demo-reset', '1'); } catch(e) {} }
+  catch(e) {}
+  resetBtn.disabled = false;
+}
+resetBtn.addEventListener('click', async () => { await doReset(); document.querySelectorAll('.dev iframe').forEach(f => { try { f.contentWindow.location.reload(); } catch(e) {} }); });
+let first = null; try { first = sessionStorage.getItem('cat-demo-reset'); } catch(e) {}
+if (api.live && !first) doReset();
+
+document.addEventListener('langchange', () => { drawTour(); drawStatic(); liveTxt.textContent = api.live ? (lang()==='es' ? 'En vivo' : 'Live') : (lang()==='es' ? 'Vista previa' : 'Preview'); });
+drawTour(); drawStatic(); devs.forEach(fit);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Barbers · Catrachos</title>
+<meta name="description" content="Meet the barbers at Catrachos Barbershop in Denver. Pick your barber and book online, or join the walk-in line.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="barbers">
+<script src="data.js"></script>
+<section class="phead"><div class="wrap">
+  <p class="eyebrow"><span lang="en">The crew</span><span lang="es">El equipo</span></p>
+  <h1><span lang="en">Pick your barber.</span><span lang="es">Escoge tu barbero.</span></h1>
+  <p class="lead"><span lang="en">Everyone has a specialty. See who's in today and book the chair you want.</span><span lang="es">Cada uno tiene su especialidad. Mira quién está hoy y reserva la silla que quieras.</span></p>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="grid g4" id="crew"></div>
+  <p class="note" style="margin-top:16px"><span lang="en">Sample profiles — real names, photos and Instagram handles go here.</span><span lang="es">Perfiles de ejemplo — aquí van los nombres, fotos e Instagram reales.</span></p>
+</div></section>
+<section class="band alt"><div class="wrap" style="text-align:center">
+  <h2><span lang="en">Don't mind who? Take the first chair.</span><span lang="es">¿Te da igual? Toma la primera silla.</span></h2>
+  <p class="lead" style="margin:0 auto 20px"><span lang="en">Join the line as "first available" for the shortest wait.</span><span lang="es">Únete a la fila como "el primero disponible" para la espera más corta.</span></p>
+  <button class="btn blue" type="button" data-join><span lang="en">Join the line</span><span lang="es">Unirme a la fila</span></button>
+</div></section>
+
+<script src="app.js"></script>
+
+<script>
+ready.then(() => {
+document.getElementById('crew').innerHTML = BARBERS.map(b => `<article class="card barber">
+ <div class="portrait">${b.photo ? `<img src="${esc(b.photo)}" alt="${esc(b.name)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">` : `<span>${esc(b.i)}</span>`}${b.status ? `<i class="${b.status}">${b.status==='in' ? L('In today','Hoy está') : L('Off today','Hoy descansa')}</i>` : ''}</div>
+ <div class="body"><h3>${esc(b.name)}</h3><p class="muted" style="margin:0">${L(esc(b.en),esc(b.es))}${b.yrs ? ` · ${b.yrs} ${L('yrs','años')}` : ''}</p>
+ <div class="tags">${(b.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+ <a class="btn primary sm" href="book.html#${esc(b.id)}">${L('Book with','Reservar con')} ${esc(b.name)}</a></div></article>`).join('');
+});
+</script>
+
+</body>
+</html>

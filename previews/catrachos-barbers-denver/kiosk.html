@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check In · Catrachos</title>
+<meta name="description" content="Catrachos walk-in check-in.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="kiosk" data-chrome="none">
+<script src="data.js"></script>
+<style>
+body{padding:0!important;overflow:hidden;height:100dvh;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.k{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:radial-gradient(70% 60% at 50% 0%,rgba(36,80,200,.35),transparent 70%),var(--bg)}
+.k-top{display:flex;align-items:center;gap:16px;padding:16px 28px;border-bottom:3px solid var(--red)}
+.k-top img{height:64px;transform:rotate(-6deg)}
+.k-top b{font:400 28px "Archivo Black",sans-serif;margin-right:auto}
+.k-top .lang button{min-height:56px;padding:0 22px;font-size:20px}
+.k-wait{font-weight:700;font-size:18px;background:#000;border:2px solid #fff;padding:10px 16px;display:flex;gap:10px;align-items:center}
+.k-main{overflow:auto;padding:28px clamp(20px,5vw,64px);display:grid;align-content:center}
+.k-main h1{font-size:clamp(40px,6vw,72px);margin-bottom:10px}
+.k-main .lead{font-size:22px;margin-bottom:26px}
+.k-bot{display:flex;justify-content:space-between;gap:16px;padding:16px 28px;border-top:2px solid var(--line)}
+.k .btn{min-height:76px;font-size:22px;padding:0 36px}
+.k input{min-height:76px;font-size:30px;padding:14px 20px;border-width:3px}
+.k label.big{font:400 22px "Archivo Black",sans-serif;text-transform:uppercase;margin-bottom:10px}
+.tiles{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.tile-b{min-height:150px;text-align:left;padding:20px;background:var(--panel);border:3px solid var(--line);border-radius:var(--r);color:#fff;font:700 18px "Space Grotesk",sans-serif;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.tile-b b{font:400 28px "Archivo Black",sans-serif;text-transform:uppercase}
+.tile-b small{color:var(--muted);font-weight:400}
+.tile-b[aria-pressed=true]{background:var(--red);border-color:#fff}
+.tile-b[aria-pressed=true] small{color:#ffe1e5}
+.tile-b.any{background:#fff;color:#000}.tile-b.any small{color:#333}
+.tile-b.any[aria-pressed=true]{background:var(--red);color:#fff}.tile-b.any[aria-pressed=true] small{color:#ffe1e5}
+.stepper{display:flex;align-items:center;gap:18px;margin-top:22px}
+.stepper button{width:76px;height:76px;font-size:38px;background:var(--panel2);border:3px solid var(--line);color:#fff;border-radius:var(--r);cursor:pointer}
+.stepper output{font:400 44px "Archivo Black",sans-serif;min-width:60px;text-align:center}
+.k .check{font-size:19px;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:14px 16px;border:2px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.k .check input{width:34px;height:34px;min-height:0}
+.offer{display:inline-block;justify-self:start;background:var(--red);padding:8px 16px;font:400 24px "Archivo Black",sans-serif;transform:rotate(-2deg);margin-bottom:18px}
+.welcome{text-align:center;justify-items:center}
+.welcome img{width:min(340px,50vw);transform:rotate(-4deg);filter:drop-shadow(0 12px 20px rgba(0,0,0,.6))}
+.welcome .btn{min-height:96px;font-size:30px;padding:0 60px}
+.done-num{font:400 clamp(110px,18vw,200px)/1 "Archivo Black",sans-serif;color:var(--red);text-shadow:6px 6px 0 #000}
+.k .err{font-size:20px}
+.progress{display:flex;gap:8px}.progress i{width:44px;height:8px;background:var(--line)}.progress i.on{background:var(--red)}
+</style>
+
+<div class="k">
+  <div class="k-top">
+    <img src="img/logo-sticker.png" alt="">
+    <b>CATRACHOS</b>
+    <div class="k-wait"><span class="dot"></span><span data-open><span lang="en">Wait ~<span data-wait>–</span> min</span><span lang="es">Espera ~<span data-wait>–</span> min</span></span><span data-closed hidden><span lang="en">Closed</span><span lang="es">Cerrado</span></span></div>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="es">ES</button></div>
+  </div>
+  <main class="k-main" id="screen" aria-live="polite"></main>
+  <div class="k-bot" id="bot"></div>
+</div>
+
+<script src="app.js"></script>
+
+<script>
+ready.then(() => {
+const K = { step:0, name:'', party:1, barber:'', svcs:[], phone:'', email:'', sms:false, mkt:false, result:null, err:'' };
+const screen = document.getElementById('screen'), bot = document.getElementById('bot');
+const T = (en,es) => lang()==='es' ? es : en;
+let idle, doneTimer;
+const touch = () => { clearTimeout(idle); if (K.step > 0) idle = setTimeout(reset, 90000); };
+function reset(){ clearTimeout(doneTimer); Object.assign(K, { step:0, name:'', party:1, barber:'', svcs:[], phone:'', email:'', sms:false, mkt:false, result:null, err:'' }); draw(); }
+const progress = () => `<div class="progress">${[1,2,3,4].map(i=>`<i class="${i<=K.step?'on':''}"></i>`).join('')}</div>`;
+
+function draw(){
+  touch();
+  const q = window.QUEUE;
+  if (K.step === 0) {
+    screen.className = 'k-main welcome';
+    screen.innerHTML = `<img src="img/logo-sticker.png" alt="Catrachos Barber's">
+      <h1 style="margin-top:20px">${L('Walk-in? Check in here.','¿Sin cita? Regístrate aquí.')}</h1>
+      <p class="lead">${q.open ? L(`<b>${q.waiting}</b> ahead · about <b>${q.est_wait_min} min</b>`,`<b>${q.waiting}</b> antes que tú · unos <b>${q.est_wait_min} min</b>`) : L("We're closed right now.",'Estamos cerrados ahora.')}</p>
+      <button class="btn primary" id="go" ${q.open?'':'disabled style="opacity:.4"'}>${L('Tap to start','Toca para empezar')}</button>`;
+    bot.innerHTML = `<span class="muted">${L('Cash only · Se habla español','Solo efectivo · We speak English')}</span><span class="muted">${L('Have an appointment? Let your barber know you\'re here.','¿Tienes cita? Avísale a tu barbero que llegaste.')}</span>`;
+    return;
+  }
+  screen.className = 'k-main';
+  const back = `<button class="btn ghost" id="back">${L('← Back','← Atrás')}</button>`;
+  const next = (label) => `<button class="btn primary" id="next">${label || L('Next →','Siguiente →')}</button>`;
+  const err = K.err ? `<p class="err">${esc(K.err)}</p>` : '';
+  if (K.step === 1) {
+    screen.innerHTML = `${progress()}<h1 style="margin-top:18px">${L("What's your name?",'¿Cómo te llamas?')}</h1>
+      <input id="nm" autocomplete="off" autocapitalize="words" maxlength="60" value="${esc(K.name)}" placeholder="${T('First and last name','Nombre y apellido')}">
+      <div class="stepper"><span style="font-weight:700;font-size:20px">${L('How many cuts?','¿Cuántos cortes?')}</span><button type="button" id="minus" aria-label="Less">−</button><output id="pty">${K.party}</output><button type="button" id="plus" aria-label="More">+</button></div>${err}`;
+    bot.innerHTML = `<button class="btn ghost" id="cancel">${L('Cancel','Cancelar')}</button>${next()}`;
+    setTimeout(()=>{ const i = document.getElementById('nm'); i && i.focus(); }, 50);
+  }
+  if (K.step === 2) {
+    screen.innerHTML = `${progress()}<h1 style="margin-top:18px">${L('Pick your barber','Escoge tu barbero')}</h1>
+      <div class="tiles"><button class="tile-b any" data-b="" aria-pressed="${K.barber===''}"><b>${L('First available','El primero')}</b><small>${L('Shortest wait','Menos espera')}</small></button>
+      ${BARBERS.map(b=>`<button class="tile-b" data-b="${esc(b.uuid||b.id)}" aria-pressed="${K.barber===(b.uuid||b.id)}"><b>${esc(b.name)}</b><small>${L(esc(b.en),esc(b.es))}</small></button>`).join('')}</div>`;
+    bot.innerHTML = back + next();
+  }
+  if (K.step === 3) {
+    screen.innerHTML = `${progress()}<h1 style="margin-top:18px">${L("What are we doing?",'¿Qué te hacemos?')}</h1><p class="lead">${L('Optional — helps us estimate your wait.','Opcional — nos ayuda a calcular la espera.')}</p>
+      <div class="tiles">${SERVICES.map(s=>`<button class="tile-b" data-s="${esc(s.id)}" aria-pressed="${K.svcs.includes(s.id)}"><b>${L(esc(s.en),esc(s.es))}</b><small>${money(s)} · ~${s.mins} min</small></button>`).join('')}</div>`;
+    bot.innerHTML = back + next();
+  }
+  if (K.step === 4) {
+    screen.innerHTML = `${progress()}<span class="offer" style="margin-top:18px">${L('$5 off your first visit','$5 menos en tu primera visita')}</span>
+      <h1>${L('Get a text when you\'re up','Te avisamos por texto')}</h1>
+      <div class="row2" style="gap:0 20px"><div class="field"><label class="big" for="ph">${L('Mobile','Celular')}</label><input id="ph" type="tel" inputmode="numeric" autocomplete="off" value="${esc(K.phone)}" placeholder="(303) 555-0123"></div>
+      <div class="field"><label class="big" for="em">${L('Email (optional)','Correo (opcional)')}</label><input id="em" type="email" inputmode="email" autocomplete="off" value="${esc(K.email)}" style="font-size:24px"></div></div>
+      <label class="check"><input type="checkbox" id="c1" ${K.sms?'checked':''}><span id="c1t">${L('Text me about my spot in line. Msg & data rates may apply. Reply STOP to opt out.','Envíenme textos sobre mi lugar en la fila. Pueden aplicar tarifas. Responde STOP para cancelar.')}</span></label>
+      <label class="check"><input type="checkbox" id="c2" ${K.mkt?'checked':''}><span id="c2t">${L('Join Catrachos Rewards: $5 off my first visit, a stamp every cut, 10th cut free. Send me deals by text/email.','Unirme a Recompensas Catrachos: $5 menos en mi primera visita, un sello por corte, el 10º gratis. Envíenme ofertas por texto/correo.')}</span></label>${err}`;
+    bot.innerHTML = back + `<div style="display:flex;gap:12px"><button class="btn ghost" id="skip">${L('Skip','Omitir')}</button>${next(L('Check in ✓','Registrarme ✓'))}</div>`;
+  }
+  if (K.step === 5) {
+    const r = K.result;
+    screen.className = 'k-main welcome';
+    screen.innerHTML = `<p class="lead" style="margin:0">${esc(r.display_name)}, ${L("you're","eres el")}</p><div class="done-num">#${r.position}</div>
+      <h1 style="margin-top:10px">${r.est_wait_min > 0 ? L(`About ${r.est_wait_min} min`,`Unos ${r.est_wait_min} min`) : L("You're next!",'¡Sigues tú!')}</h1>
+      <p class="lead">${K.sms && K.phone ? L("We'll text you when you're up — feel free to step out.",'Te mandamos un texto cuando sigas — puedes salir si quieres.') : L('Watch the screen — we\'ll call your name.','Mira la pantalla — te llamamos por tu nombre.')}${K.mkt ? '<br>'+L('Rewards on! New here? Your $5 off is applied at checkout.','¡Recompensas activas! ¿Primera vez? Tus $5 de descuento se aplican al pagar.') : ''}</p>
+      ${api.live ? '' : `<p class="note">${L('Preview mode — not saved.','Vista previa — no se guardó.')}</p>`}`;
+    bot.innerHTML = `<span></span><button class="btn primary" id="fin">${L('Done','Listo')}</button>`;
+    doneTimer = setTimeout(reset, 12000);
+  }
+}
+
+function collect(){
+  const nm = document.getElementById('nm'); if (nm) K.name = nm.value.trim();
+  const ph = document.getElementById('ph'); if (ph) K.phone = ph.value.replace(/\D/g,'');
+  const em = document.getElementById('em'); if (em) K.email = em.value.trim();
+  const c1 = document.getElementById('c1'); if (c1) K.sms = c1.checked;
+  const c2 = document.getElementById('c2'); if (c2) K.mkt = c2.checked;
+}
+async function submit(skip){
+  if (skip) { K.phone=''; K.email=''; K.sms=false; K.mkt=false; }
+  if (!skip) {
+    if (K.phone && K.phone.length !== 10 && !(K.phone.length===11 && K.phone[0]==='1')) { K.err = api.msg({code:'phone_invalid'}); return draw(); }
+    if ((K.sms || K.mkt) && !K.phone && !K.email) { K.err = T('Add your mobile or email so we can reach you.','Agrega tu celular o correo para contactarte.'); return draw(); }
+    if (K.sms && !K.phone) { K.err = T('Add your mobile number to get texts.','Agrega tu celular para recibir textos.'); return draw(); }
+  }
+  K.err = '';
+  const btn = document.getElementById('next'); if (btn) btn.disabled = true;
+  try {
+    if (api.live) {
+      K.result = await api.rpc('join_queue', {
+        p_slug: CFG.shop, p_name: K.name, p_phone: K.phone || null, p_email: K.email || null,
+        p_barber: K.barber || null, p_service_ids: K.svcs.map(id => SERVICES.find(s=>s.id===id).uuid),
+        p_party: K.party, p_lang: lang(), p_source: 'kiosk',
+        p_sms_consent: K.sms && !!K.phone, p_sms_consent_text: K.sms && K.phone ? shownText(document.getElementById('c1t')) : null,
+        p_marketing_consent: K.mkt, p_marketing_consent_text: K.mkt ? shownText(document.getElementById('c2t')) : null,
+        p_user_agent: 'kiosk ' + navigator.userAgent });
+    } else {
+      const parts = K.name.split(/\s+/);
+      K.result = { display_name: parts[0][0].toUpperCase() + parts[0].slice(1) + (parts[1] ? ' ' + parts[1][0].toUpperCase() + '.' : ''), position: (window.QUEUE.waiting||0)+1, est_wait_min: window.QUEUE.est_wait_min };
+    }
+    K.step = 5; draw(); refreshQueue(); bus.post({ type:'changed' });
+  } catch(e) { K.err = api.msg(e); draw(); }
+}
+
+document.addEventListener('click', e => {
+  touch();
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.id === 'go') { K.step = 1; return draw(); }
+  if (t.id === 'cancel' || t.id === 'fin') return reset();
+  if (t.id === 'minus') { K.party = Math.max(1, K.party-1); document.getElementById('pty').textContent = K.party; return; }
+  if (t.id === 'plus') { K.party = Math.min(4, K.party+1); document.getElementById('pty').textContent = K.party; return; }
+  if (t.dataset.b !== undefined) { K.barber = t.dataset.b; K.step = 3; return draw(); }
+  if (t.dataset.s) { const id = t.dataset.s; K.svcs = K.svcs.includes(id) ? K.svcs.filter(x=>x!==id) : [...K.svcs, id]; t.setAttribute('aria-pressed', K.svcs.includes(id)); return; }
+  if (t.id === 'back') { collect(); K.err=''; K.step--; return draw(); }
+  if (t.id === 'skip') { return submit(true); }
+  if (t.id === 'next') {
+    collect();
+    if (K.step === 1 && !K.name) { K.err = api.msg({code:'name_required'}); return draw(); }
+    K.err = '';
+    if (K.step === 4) return submit(false);
+    K.step++; return draw();
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && document.getElementById('next')) document.getElementById('next').click(); });
+document.addEventListener('langchange', () => { collect(); draw(); });
+refreshQueue().then(() => { if (K.step === 0) draw(); });
+setInterval(() => refreshQueue().then(() => { if (K.step === 0) draw(); }), 30000);
+bus.on(m => { if (m && m.type === 'changed') refreshQueue().then(() => { if (K.step === 0) draw(); }); });
+draw();
+});
+</script>
+
+</body>
+</html>

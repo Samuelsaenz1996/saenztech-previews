@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rewards · Catrachos</title>
+<meta name="description" content="Join Catrachos Rewards: $5 off your first visit, a stamp every cut and your 10th cut free.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="rewards">
+<script src="data.js"></script>
+<section class="phead"><div class="wrap">
+  <p class="eyebrow"><span lang="en">Catrachos Rewards</span><span lang="es">Recompensas Catrachos</span></p>
+  <h1><span lang="en">Every cut counts.</span><span lang="es">Cada corte cuenta.</span></h1>
+  <p class="lead"><span lang="en">No app, no card to lose. Just your phone number.</span><span lang="es">Sin app, sin tarjeta que perder. Solo tu número de teléfono.</span></p>
+</div></section>
+<section class="band"><div class="wrap split">
+  <div>
+    <ol class="steps" style="padding:0;margin:0 0 28px">
+      <li><div><h3><span lang="en">Join at the iPad or online</span><span lang="es">Únete en el iPad o en línea</span></h3><p class="muted"><span lang="en">Enter your phone or email and agree to receive messages. Your first visit is <b class="gold">$5 off</b>.</span><span lang="es">Pon tu teléfono o correo y acepta recibir mensajes. Tu primera visita tiene <b class="gold">$5 de descuento</b>.</span></p></div></li>
+      <li><div><h3><span lang="en">Earn a stamp every visit</span><span lang="es">Gana un sello en cada visita</span></h3><p class="muted"><span lang="en">Your barber marks you done and the stamp lands automatically.</span><span lang="es">Tu barbero te marca como terminado y el sello se agrega solo.</span></p></div></li>
+      <li><div><h3><span lang="en">10th cut is free</span><span lang="es">El décimo corte es gratis</span></h3><p class="muted"><span lang="en">Plus a birthday treat and first dibs on last-minute openings.</span><span lang="es">Además un regalo de cumpleaños y prioridad en espacios de último momento.</span></p></div></li>
+    </ol>
+    <button class="btn primary" type="button" data-join><span lang="en">Join & get $5 off</span><span lang="es">Únete y ahorra $5</span></button>
+  </div>
+  <div class="card" style="padding:28px">
+    <h3><span lang="en">Check your stamps</span><span lang="es">Revisa tus sellos</span></h3>
+    <form id="chk" novalidate>
+      <div class="field"><label for="ph"><span lang="en">Phone number</span><span lang="es">Número de teléfono</span></label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(303) 555-0123"></div>
+      <button class="btn ghost" style="width:100%"><span lang="en">Look up</span><span lang="es">Buscar</span></button>
+      <p class="err" id="perr" hidden></p>
+    </form>
+    <div id="res" hidden style="margin-top:20px">
+      <p id="rname" style="font-weight:700"></p>
+      <div class="punch" id="punch"></div>
+      <p class="muted" id="rleft" style="margin-top:12px"></p>
+    </div>
+    <p class="note" style="margin-top:14px" id="demoNote"><span lang="en">Preview: any 10-digit number shows a sample card.</span><span lang="es">Vista previa: cualquier número de 10 dígitos muestra una tarjeta de ejemplo.</span></p>
+  </div>
+</div></section>
+<section class="band alt"><div class="wrap">
+  <h2><span lang="en">Your info stays with us.</span><span lang="es">Tu información se queda con nosotros.</span></h2>
+  <p class="lead"><span lang="en">We only message you about your spot in line, your appointments and occasional deals. Reply STOP anytime to opt out, HELP for help. Msg & data rates may apply. We never sell your number.</span><span lang="es">Solo te escribimos sobre tu lugar en la fila, tus citas y ofertas ocasionales. Responde STOP para cancelar, HELP para ayuda. Pueden aplicar tarifas. Nunca vendemos tu número.</span></p>
+</div></section>
+
+<script src="app.js"></script>
+
+<script>
+ready.then(() => {
+const f = document.getElementById('chk');
+document.getElementById('demoNote').hidden = api.live;
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = f.querySelector('#ph').value.replace(/\D/g,''), er = document.getElementById('perr'), es = lang()==='es';
+  if (d.length < 10) { er.hidden = false; er.textContent = api.msg({code:'phone_invalid'}); return; }
+  er.hidden = true;
+  let n, need = window.STAMPS_NEEDED || 10;
+  if (api.live) {
+    try { const r = await api.rpc('rewards_lookup', { p_slug: CFG.shop, p_phone: d }); n = r.stamps; need = r.needed; }
+    catch(err) { er.hidden = false; er.textContent = api.msg(err); return; }
+  } else { n = (+d.slice(-1)) % 9 + 1; }
+  const shown = Math.min(n, need);
+  document.getElementById('punch').innerHTML = Array.from({length:need},(_,i)=> i<shown ? '<b class="on">✂</b>' : i===need-1 ? `<b class="free">${L('FREE','GRATIS')}</b>` : `<b>${i+1}</b>`).join('');
+  document.getElementById('rname').textContent = es ? `Tarjeta de ···${d.slice(-4)}` : `Card for ···${d.slice(-4)}`;
+  document.getElementById('rleft').textContent = n === 0
+    ? (es ? 'Aún no hay sellos. ¡Tu primer corte empieza la tarjeta!' : 'No stamps yet — your next cut starts the card!')
+    : (es ? `${shown} de ${need} sellos — te faltan ${need-shown} para tu corte gratis.` : `${shown} of ${need} stamps — ${need-shown} more to your free cut.`);
+  document.getElementById('res').hidden = false;
+});
+});
+</script>
+
+</body>
+</html>

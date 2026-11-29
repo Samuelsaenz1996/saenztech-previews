@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book an Appointment · Catrachos</title>
+<meta name="description" content="Book your haircut, beard or kids cut at Catrachos Barbershop, Denver. Pick your barber and time in under a minute.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="book">
+<script src="data.js"></script>
+<section class="phead"><div class="wrap">
+  <p class="eyebrow"><span lang="en">Book online</span><span lang="es">Reserva en línea</span></p>
+  <h1><span lang="en">Your chair, your time.</span><span lang="es">Tu silla, a tu hora.</span></h1>
+  <p class="lead"><span lang="en">Four quick steps. Cash only, pay at the shop.</span><span lang="es">Cuatro pasos rápidos. Solo efectivo, pagas en la barbería.</span></p>
+</div></section>
+<section class="band"><div class="wrap booker">
+  <div>
+    <div class="stepbar" id="bar"></div>
+    <div id="stage" aria-live="polite"></div>
+    <div class="nav2" id="nav"><button class="btn ghost" id="back" type="button"><span lang="en">← Back</span><span lang="es">← Atrás</span></button><button class="btn primary" id="next" type="button"><span lang="en">Continue</span><span lang="es">Continuar</span></button></div>
+  </div>
+  <aside class="card summary" aria-label="Summary">
+    <h3><span lang="en">Your booking</span><span lang="es">Tu reserva</span></h3>
+    <dl id="sum"></dl>
+    <div class="total"><span><span lang="en">Estimated total</span><span lang="es">Total estimado</span></span><span id="tot">$0</span></div>
+    <p class="note" style="margin:10px 0 0" id="disc"></p>
+  </aside>
+</div></section>
+
+<script src="app.js"></script>
+
+<script>
+ready.then(() => {
+const S = { step:0, svcs:[], barber:null, date:null, time:null, slots:null, loading:false, done:false, err:'' };
+const steps = [['Service','Servicio'],['Barber','Barbero'],['Date & time','Fecha y hora'],['Your info','Tus datos']];
+const stage = document.getElementById('stage');
+const es = () => lang()==='es';
+const loc = () => es() ? 'es-US' : 'en-US';
+const h = location.hash.slice(1);
+if (SERVICES.some(s=>s.id===h)) S.svcs=[h];
+if (BARBERS.some(b=>b.id===h)) S.barber=h;
+
+// shop-local calendar days (America/Denver)
+const shopNow = new Date(new Date().toLocaleString('en-US',{timeZone:CFG.tz}));
+const days = Array.from({length:14},(_,i)=>{const d=new Date(shopNow);d.setHours(12,0,0,0);d.setDate(d.getDate()+i);return d;}).filter(d => HOURS[d.getDay()]);
+const key = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const svc = id => SERVICES.find(s=>s.id===id);
+const bar = id => BARBERS.find(b=>b.id===id);
+const mins = () => S.svcs.reduce((a,id)=>a+svc(id).mins,0);
+const tlabel = iso => new Date(iso).toLocaleTimeString(loc(),{hour:'numeric',minute:'2-digit',timeZone:CFG.tz});
+
+// demo-mode slots (preview only)
+const seed = str => { let x=0; for (const c of str) x=(x*31+c.charCodeAt(0))>>>0; return x; };
+const demoSlots = () => {
+  const d = days.find(x=>key(x)===S.date); const [o,c] = HOURS[d.getDay()]; const out=[];
+  for (let m=o*60; m+Math.max(mins(),30)<=c*60; m+=30) {
+    const hh = String(Math.floor(m/60)).padStart(2,'0'), mm = String(m%60).padStart(2,'0');
+    out.push({ start:`${S.date}T${hh}:${mm}:00-07:00`, taken: seed(S.date+m+(S.barber||'any'))%4===0 });
+  }
+  return out.filter(x=>!x.taken && new Date(x.start) > new Date(Date.now()+15*60000));
+};
+async function loadSlots(){
+  S.slots = null; S.loading = true; S.err = ''; render();
+  try {
+    if (api.live) {
+      const r = await api.rpc('get_availability', { p_slug: CFG.shop, p_day: S.date, p_minutes: mins(), p_barber: S.barber && S.barber!=='any' ? bar(S.barber).uuid : null });
+      S.slots = r.map(x => ({ start: x.slot_start }));
+    } else S.slots = demoSlots();
+  } catch(e) { S.err = api.msg(e); S.slots = []; }
+  S.loading = false; render();
+}
+const valid = () => [S.svcs.some(id=>!svc(id).addon), !!S.barber, !!(S.date && S.time), true][S.step];
+
+function render(){
+  document.getElementById('bar').innerHTML = steps.map(([en,sp],i)=>`<span class="${i===S.step?'on':i<S.step?'done':''}">${i+1}. ${L(en,sp)}</span>`).join('');
+  document.getElementById('back').style.visibility = S.step && !S.done ? 'visible' : 'hidden';
+  document.getElementById('nav').hidden = S.done;
+  const nx = document.getElementById('next'); nx.disabled = !valid(); nx.style.opacity = valid()?1:.4;
+  nx.innerHTML = S.step===3 ? L('Confirm booking','Confirmar reserva') : L('Continue','Continuar');
+  if (S.done) return;
+  if (S.step===0) stage.innerHTML = `<h2 style="font-size:32px">${L('What are we doing today?','¿Qué te hacemos hoy?')}</h2><p class="muted">${L('Pick one or more. Designs are add-ons.','Escoge uno o más. Los diseños son adicionales.')}</p><div class="opts">${SERVICES.map(s=>`<button type="button" class="opt" data-s="${esc(s.id)}" aria-pressed="${S.svcs.includes(s.id)}"><strong>${L(esc(s.en),esc(s.es))} · ${money(s)}</strong><small>~${s.mins} min${s.addon?' · '+L('add-on','adicional'):''}</small></button>`).join('')}</div>`;
+  if (S.step===1) stage.innerHTML = `<h2 style="font-size:32px">${L('Who do you want?','¿Con quién?')}</h2><div class="opts"><button type="button" class="opt" data-b="any" aria-pressed="${S.barber==='any'}"><strong>${L('First available','El primero disponible')}</strong><small>${L('Most open times','Más horarios libres')}</small></button>${BARBERS.map(b=>`<button type="button" class="opt" data-b="${esc(b.id)}" aria-pressed="${S.barber===b.id}"><strong>${esc(b.name)}</strong><small>${L(esc(b.en),esc(b.es))}</small></button>`).join('')}</div>`;
+  if (S.step===2) {
+    const times = S.loading ? `<p class="muted">${L('Finding open times…','Buscando horarios…')}</p>`
+      : !S.date ? `<p class="muted">${L('Choose a day to see times.','Escoge un día para ver horarios.')}</p>`
+      : S.err ? `<p class="err">${esc(S.err)}</p>`
+      : S.slots && S.slots.length ? `<div class="opts times">${S.slots.map(x=>`<button type="button" class="opt" data-t="${esc(x.start)}" aria-pressed="${S.time===x.start}">${tlabel(x.start)}</button>`).join('')}</div>`
+      : `<p class="muted">${L('Fully booked — try another day or join the walk-in line.','Lleno — prueba otro día o únete a la fila.')}</p>`;
+    stage.innerHTML = `<h2 style="font-size:32px">${L('Pick a day','Escoge el día')}</h2><div class="days">${days.map(d=>`<button type="button" class="opt" data-d="${key(d)}" aria-pressed="${S.date===key(d)}"><small>${d.toLocaleDateString(loc(),{weekday:'short'})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString(loc(),{month:'short'})}</small></button>`).join('')}</div>
+    <h3 style="margin-top:24px">${L('Open times','Horarios libres')}</h3>${times}`;
+  }
+  if (S.step===3 && !stage.querySelector('#info')) stage.innerHTML = `<h2 style="font-size:32px">${L('Almost done','Casi listo')}</h2><form id="info" novalidate>
+   <div class="row2"><div class="field"><label for="fn">${L('Name','Nombre')}</label><input id="fn" autocomplete="name" maxlength="80"></div><div class="field"><label for="fp">${L('Mobile number','Celular')}</label><input id="fp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(303) 555-0123"></div></div>
+   <div class="field"><label for="fe">${L('Email (optional)','Correo (opcional)')}</label><input id="fe" type="email" autocomplete="email"></div>
+   <label class="check"><input type="checkbox" id="c1" checked><span id="c1t">${L('Text me my confirmation and a reminder. Msg & data rates may apply. Reply STOP to opt out.','Envíenme la confirmación y un recordatorio por texto. Pueden aplicar tarifas. Responde STOP para cancelar.')}</span></label>
+   <label class="check"><input type="checkbox" id="c2"><span id="c2t">${L('Join Catrachos Rewards and get deals by text/email — <b class="gold">$5 off my first visit</b>.','Unirme a Recompensas Catrachos y recibir ofertas por texto/correo — <b class="gold">$5 de descuento en mi primera visita</b>.')}</span></label>
+   <p class="err" id="ferr" hidden></p></form>`;
+  summary();
+}
+function summary(){
+  const sv = S.svcs.map(svc);
+  const b = S.barber==='any' ? L('First available','El primero disponible') : S.barber ? esc(bar(S.barber).name) : '';
+  const d = S.date && days.find(x=>key(x)===S.date);
+  document.getElementById('sum').innerHTML = `<dt>${L('Service','Servicio')}</dt><dd>${sv.length?sv.map(s=>L(esc(s.en),esc(s.es))).join(' + '):'—'}</dd><dt>${L('Barber','Barbero')}</dt><dd>${b||'—'}</dd><dt>${L('When','Cuándo')}</dt><dd>${d?d.toLocaleDateString(loc(),{weekday:'short',month:'short',day:'numeric'}):'—'}${S.time?' · '+tlabel(S.time):''}</dd><dt>${L('Time','Duración')}</dt><dd>${mins()?'~'+mins()+' min':'—'}</dd>`;
+  const tot = sv.reduce((a,s)=>a+s.price,0); const reward = document.querySelector('#c2')?.checked;
+  document.getElementById('tot').textContent = '$'+(reward?Math.max(tot-5,0):tot)+(sv.some(s=>s.from)?'+':'');
+  document.getElementById('disc').innerHTML = (reward ? L('Includes $5 first-visit reward (new customers).','Incluye $5 de recompensa de primera visita (clientes nuevos).') : L('Join rewards on the last step for $5 off your first visit.','Únete a recompensas en el último paso: $5 menos en tu primera visita.')) + ' ' + L('Cash only.','Solo efectivo.');
+}
+stage.addEventListener('click', e => {
+  const o = e.target.closest('.opt'); if (!o || o.disabled) return;
+  if (o.dataset.s) { const id=o.dataset.s; S.svcs = S.svcs.includes(id) ? S.svcs.filter(x=>x!==id) : [...S.svcs,id]; S.time=null; S.slots=null; }
+  if (o.dataset.b) { S.barber = o.dataset.b; S.time=null; S.slots=null; }
+  if (o.dataset.d) { S.date = o.dataset.d; S.time = null; loadSlots(); return; }
+  if (o.dataset.t) S.time = o.dataset.t;
+  render();
+});
+stage.addEventListener('change', e => { if (e.target.id==='c2') summary(); });
+document.getElementById('back').addEventListener('click', () => { S.step--; render(); });
+document.getElementById('next').addEventListener('click', async () => {
+  if (!valid()) return;
+  if (S.step<3) {
+    S.step++;
+    if (S.step===2 && S.date && !S.slots) { loadSlots(); }
+    else render();
+    window.scrollTo({top:document.querySelector('.booker').offsetTop-90});
+    return;
+  }
+  const n = stage.querySelector('#fn').value.trim(), p = stage.querySelector('#fp').value.replace(/\D/g,''), em = stage.querySelector('#fe').value.trim(), er = stage.querySelector('#ferr');
+  const fail = m => { er.hidden=false; er.textContent = m; };
+  if (!n) return fail(api.msg({code:'name_required'}));
+  if (p.length<10) return fail(api.msg({code:'phone_invalid'}));
+  er.hidden = true;
+  const c1 = stage.querySelector('#c1').checked, c2 = stage.querySelector('#c2').checked;
+  const nx = document.getElementById('next'); nx.disabled = true;
+  let res;
+  try {
+    if (api.live) {
+      res = await api.rpc('book_appointment', {
+        p_slug: CFG.shop, p_service_ids: S.svcs.map(id=>svc(id).uuid), p_start: S.time, p_name: n, p_phone: p,
+        p_barber: S.barber!=='any' ? bar(S.barber).uuid : null, p_email: em || null, p_lang: lang(),
+        p_sms_consent: c1, p_sms_consent_text: c1 ? shownText(stage.querySelector('#c1t')) : null,
+        p_marketing_consent: c2, p_marketing_consent_text: c2 ? shownText(stage.querySelector('#c2t')) : null,
+        p_user_agent: navigator.userAgent });
+    } else {
+      res = { barber_name: S.barber!=='any' ? bar(S.barber).name : BARBERS[0].name, discount_cents: c2 ? 500 : 0, total_cents: S.svcs.reduce((a,id)=>a+svc(id).price*100,0) };
+    }
+  } catch(err) {
+    nx.disabled = false;
+    if (err.code === 'slot_taken') { S.step = 2; S.time = null; await loadSlots(); stage.insertAdjacentHTML('afterbegin', `<p class="err">${esc(api.msg(err))}</p>`); return; }
+    return fail(api.msg(err));
+  }
+  S.done = true; render();
+  const d = days.find(x=>key(x)===S.date);
+  const due = Math.max(res.total_cents - res.discount_cents, 0)/100;
+  stage.innerHTML = `<div class="card ok"><div class="big">✓</div><h2 style="font-size:34px">${es()?'¡Nos vemos, ':'See you soon, '}${esc(n.split(' ')[0])}!</h2>
+   <p class="lead" style="margin:0 auto 6px">${d.toLocaleDateString(loc(),{weekday:'long',month:'long',day:'numeric'})} · ${tlabel(S.time)}</p>
+   <p class="lead" style="margin:0 auto 18px">${L('with','con')} ${esc(res.barber_name)} · ${L('about','aprox.')} $${due}${S.svcs.some(id=>svc(id).from)?'+':''} ${L('cash','en efectivo')}${res.discount_cents?` (${L('$5 off applied','$5 de descuento aplicado')})`:''}</p>
+   <p class="muted" style="margin:0 auto 20px">${c1 ? L('A confirmation text is on its way.','Te mandamos la confirmación por texto.') : L('Save this screen as your confirmation.','Guarda esta pantalla como confirmación.')}${api.live?'':' '+L('(Preview — not saved.)','(Vista previa — no se guardó.)')}</p>
+   <div class="cta" style="justify-content:center"><a class="btn ghost" href="${SHOP.maps}">${L('Directions','Cómo llegar')}</a><a class="btn primary" href="index.html">${L('Back home','Volver al inicio')}</a></div></div>`;
+});
+document.addEventListener('langchange', () => { if (S.done) return; if (S.step===3) summary(); else render(); });
+render();
+});
+</script>
+
+</body>
+</html>

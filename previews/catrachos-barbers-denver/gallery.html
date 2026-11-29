@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gallery · Catrachos</title>
+<meta name="description" content="Fades, tapers, beards, kids cuts and designs from Catrachos Barbershop, Denver.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="gallery">
+<script src="data.js"></script>
+<section class="phead"><div class="wrap">
+  <p class="eyebrow"><span lang="en">Gallery</span><span lang="es">Galería</span></p>
+  <h1><span lang="en">Fresh out the chair.</span><span lang="es">Recién salidos de la silla.</span></h1>
+  <p class="lead"><span lang="en">Find your next look, then show it to your barber.</span><span lang="es">Encuentra tu próximo estilo y enséñaselo a tu barbero.</span></p>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="filters" id="filters" role="group" aria-label="Filter"></div>
+  <div class="gal" id="gal"></div>
+  <p class="note" style="margin-top:16px"><span lang="en">First four photos are from the shop's current site; the rest are slots for their Instagram work.</span><span lang="es">Las primeras cuatro fotos son de su sitio actual; el resto son espacios para su trabajo de Instagram.</span></p>
+  <div class="cta" style="justify-content:flex-start;margin-top:20px"><a class="btn ghost" href="https://instagram.com/catrachos.barber"><span lang="en">More on Instagram</span><span lang="es">Más en Instagram</span> → @catrachos.barber</a></div>
+</div></section>
+
+<script src="app.js"></script>
+
+<script>
+{
+const cats = [['all','All','Todos'],['fade','Fades','Fades'],['beard','Beards','Barbas'],['kids','Kids','Niños'],['design','Designs','Diseños']];
+const real = [['design','img/design-cut.jpg','Greek-key design'],['fade','img/fade-hexlights.jpg','Textured crop + low fade'],['fade','img/shop-chairs.jpg','Curly top + taper'],['design','img/design-closeup.jpg','Design close-up']];
+const items = [['fade','Burst fade'],['kids','Kids skin fade'],['beard','Full beard lineup'],['design','Freestyle lines'],['beard','Beard sculpt + mask'],['kids','Kids taper'],['fade','Mid drop fade'],['beard','Goatee shape-up']];
+const hue = {fade:'#c8102e',beard:'#8e0b20',kids:'#2450c8',design:'#6fa8ff'};
+const tile = ([c,t],i) => `<figure class="tile" data-c="${c}"><svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs><radialGradient id="g${i}" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="${hue[c]}" stop-opacity=".45"/><stop offset="1" stop-color="#0a0c11"/></radialGradient></defs>
+ <rect width="200" height="250" fill="url(#g${i})"/><text x="100" y="125" text-anchor="middle" fill="#fff" opacity=".25" font-family="Archivo Black,sans-serif" font-size="22">PHOTO</text></svg><figcaption>${t}</figcaption></figure>`;
+const photo = ([c,src,t]) => `<figure class="tile" data-c="${c}"><img src="${src}" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`;
+document.getElementById('gal').innerHTML = real.map(photo).join('') + items.map(tile).join('');
+const f = document.getElementById('filters');
+f.innerHTML = cats.map(([k,en,es],i)=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${i===0}">${L(en,es)}</button>`).join('');
+f.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return;
+  f.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed', x===b));
+  document.querySelectorAll('.tile').forEach(t => t.hidden = !(b.dataset.k==='all' || t.dataset.c===b.dataset.k)); });
+}
+</script>
+
+</body>
+</html>
