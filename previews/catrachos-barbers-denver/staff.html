@@ -110,7 +110,8 @@ const jwtSub = t => { try { return JSON.parse(atob(t.split('.')[1].replace(/-/g,
 api.onUnauthorized = () => { if (!SES.demo) refreshSession().catch(signOut); };
 async function useSession(s){
   api.token = s.access_token; SES.user = jwtSub(s.access_token);
-  const rows = await api.req(`staff?select=shop_id,role,barber_id&user_id=eq.${SES.user}`);
+  const rows = await api.req(`staff?select=shop_id,role,barber_id,shop:shops(slug,name,is_demo)&user_id=eq.${SES.user}`);
+  SES.shops = (rows || []).map(r => ({ slug: r.shop && r.shop.slug, demo: r.shop && r.shop.is_demo, name: r.shop && r.shop.name })).filter(x => x.slug);
   const st = (rows || []).find(r => r.shop_id === window.SHOP_ID);
   if (!st) throw new ApiError('not_allowed');
   SES.staff = st;
@@ -284,6 +285,7 @@ const isOwner = () => SES.staff && SES.staff.role === 'owner';
 function topBar(){
   return `${SES.demo ? `<div class="demo-bar">${L('PREVIEW — sample data, nothing is saved','VISTA PREVIA — datos de ejemplo, no se guarda nada')}</div>` : ''}
   <div class="sb-top"><img src="img/logo-sticker.png" alt=""><b>${L('Dashboard','Panel')}</b>
+    ${(SES.shops || []).length > 1 ? `<select id="shopSel" aria-label="${T('Shop','Tienda')}">${SES.shops.map(x => `<option value="${esc(x.slug)}" ${x.slug === CFG.shop ? 'selected' : ''}>${esc(x.demo ? T('Demo shop (sample data)','Tienda demo (datos de ejemplo)') : T('Live shop','Tienda real'))}</option>`).join('')}</select>` : ''}
     ${isOwner() ? `<div class="tabs" role="group"><button type="button" data-v="today" aria-pressed="${SES.view==='today'}">${L('Today','Hoy')}</button><button type="button" data-v="customers" aria-pressed="${SES.view==='customers'}">${L('Customers & Rewards','Clientes y recompensas')}</button></div>` : ''}
     ${SES.view === 'today' ? `<label for="me" class="note" style="margin:0">${L('I am','Soy')}</label>
     <select id="me"><option value="">—</option>${BARBERS.map(b => `<option value="${esc(b.uuid||b.id)}" ${myId()===(b.uuid||b.id)?'selected':''}>${esc(b.name)}</option>`).join('')}</select>` : ''}
@@ -468,6 +470,7 @@ document.addEventListener('click', async e => {
 document.addEventListener('click', e => { const r = e.target.closest('tr[data-c]'); if (r) openCustomer(r.dataset.c); });
 document.addEventListener('keydown', e => { const r = e.target.closest && e.target.closest('tr[data-c]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openCustomer(r.dataset.c); } });
 document.addEventListener('input', e => { if (e.target.id === 'cq') { SES.cq = e.target.value; clearTimeout(loadCustomers.t); loadCustomers.t = setTimeout(loadCustomers, 250); } });
+document.addEventListener('change', e => { if (e.target.id === 'shopSel') { try { sessionStorage.setItem('cat-shop', e.target.value); } catch(x) {} const u = new URL(location.href); u.searchParams.set('shop', e.target.value); u.searchParams.delete('autologin'); location.href = u.toString(); } });
 document.addEventListener('change', e => { if (e.target.id === 'me') { SES.me = e.target.value; store.set('cat-me', SES.me); draw(); } });
 document.addEventListener('langchange', () => { if (SES.staff) { draw(); if (SES.view === 'customers') renderList(); } else drawLogin(); });
 
