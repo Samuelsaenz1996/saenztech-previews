@@ -271,3 +271,12 @@ dialog.sheet .in{max-width:460px}
 @keyframes wbIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
 dialog.sheet .ok .punch{max-width:320px;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
 dialog.sheet .ok .punch b{font-size:10px}
+
+/* builder credit */
+.foot .made{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px auto 0;width:max-content;max-width:100%;flex-wrap:wrap;padding:8px 16px;border:1px solid rgba(255,255,255,.12);border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);transition:border-color .2s,color .2s}
+.foot .made b{font:700 12px "Space Grotesk",sans-serif;letter-spacing:.22em;color:#fff}
+.foot .made i{font-style:normal;max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .35s ease,opacity .25s}
+.foot .made:hover,.foot .made:focus-visible{border-color:rgba(255,255,255,.4);color:#fff}
+.foot .made:hover i,.foot .made:focus-visible i{max-width:200px;opacity:1}
+@media(hover:none){.foot .made i{max-width:200px;opacity:.75}}
+@media(max-width:600px){.foot .made{flex-wrap:nowrap;gap:8px;font-size:11px}.foot .made b{font-size:11px}.foot .made i{max-width:none;opacity:1;font-size:0}.foot .made i::after{content:"→";font-size:12px}}
