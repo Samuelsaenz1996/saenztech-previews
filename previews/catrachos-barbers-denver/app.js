@@ -227,89 +227,95 @@ window.refreshQueue = async () => {
 
 bus.on(m => { if (m && m.type === 'changed') refreshQueue(); });
 
-/* ───────── walk-in dialog (website) ───────── */
+/* ───────── walk-in sheet (website) ───────── */
 if (chrome) {
-  const dlg = document.createElement('dialog');
-  dlg.innerHTML = `<div class="in"><button class="x" type="button" aria-label="Close">×</button>
-  <div id="joinForm-wrap">
-    <h2 style="font-size:34px">${L('Join the line','Únete a la fila')}</h2>
-    <p class="muted" data-open>${L('<b data-ahead>3</b> waiting · about <b><span data-wait>25</span> min</b>. We\'ll text you when you\'re up next, so you can wait wherever you like.','<b data-ahead>3</b> esperando · unos <b><span data-wait>25</span> min</b>. Te mandamos un texto cuando seas el siguiente, para que esperes donde quieras.')}</p>
-    <p class="err" data-closed hidden>${L("We're closed right now — the line opens when we do.",'Estamos cerrados — la fila abre cuando abrimos.')}</p>
-    <form id="joinForm" novalidate>
-      <div class="field"><label for="jn">${L('Name','Nombre')}</label><input id="jn" autocomplete="name" maxlength="80" required></div>
-      <div class="field"><label for="jp">${L('Mobile number','Celular')}</label><input id="jp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(303) 555-0123" required></div>
-      <div class="field"><label for="jb">${L('Barber','Barbero')}</label><select id="jb"><option value="" data-en="First available" data-es="El primero disponible">First available</option></select></div>
-      <label class="check"><input type="checkbox" id="jc" required><span id="jcText">${L('Text me about my spot in line. Msg & data rates may apply. Reply STOP to opt out.','Envíenme textos sobre mi lugar en la fila. Pueden aplicar tarifas. Responde STOP para cancelar.')}</span></label>
-      <label class="check"><input type="checkbox" id="jm"><span id="jmText">${L('Also send me deals and rewards by text — first visit gets $5 off.','También envíenme ofertas y recompensas por texto — $5 de descuento en la primera visita.')}</span></label>
-      <p class="err" id="je" hidden></p>
-      <button class="btn primary" style="width:100%" id="jgo">${L('Hold my spot','Guardar mi lugar')}</button>
-    </form>
-  </div>
-  <div id="joinOk" hidden class="ok"><div class="big">✓</div><h3 id="joinMsg"></h3><p class="muted" id="joinSub"></p>
-    <button class="btn ghost sm" type="button" id="jleave">${L('Leave the line','Salir de la fila')}</button></div></div>`;
+  const dlg = document.createElement('dialog'); dlg.className = 'sheet';
+  dlg.innerHTML = `<div class="in"><button class="x" type="button" aria-label="Close">×</button><div id="jbody"></div></div>`;
   document.body.append(dlg);
   const $ = s => dlg.querySelector(s);
-  window.ready.then(() => {
-    (window.BARBERS||[]).forEach(b => $('#jb').insertAdjacentHTML('beforeend', `<option value="${esc(b.uuid||b.id)}">${esc(b.name)}</option>`));
-    setLang(window.lang());
-    refreshQueue();
-    if (/[?&]join=1/.test(location.search)) openDialog();
-  });
-  const showSpot = (name, pos, wait, status) => {
-    const es = window.lang()==='es';
-    $('#joinForm-wrap').hidden = true; $('#joinOk').hidden = false;
-    $('#joinMsg').textContent = status === 'called'
-      ? (es ? `¡${name}, ya sigues! Ven a la barbería.` : `${name}, you're up next! Head to the shop.`)
-      : (es ? `${name}, eres el #${pos} en la fila.` : `${name}, you're #${pos} in line.`);
-    $('#joinSub').textContent = status === 'called' ? '' : (es ? `Unos ${wait} min. Te mandamos un texto cuando sigas.` : `About ${wait} min. We'll text you when you're up next.`);
+  const J = { step: 1, phone: '', r: null, name: '', barber: '', err: '' };
+  const head = () => `<div class="sh-head"><span class="sh-dot"></span><span data-open>${L('<b data-ahead>–</b> waiting · about <b><span data-wait>–</span> min</b>','<b data-ahead>–</b> esperando · unos <b><span data-wait>–</span> min</b>')}</span><span data-closed hidden>${L('Closed right now','Cerrado ahora')}</span></div>`;
+  const drawJ = () => {
+    const body = $('#jbody'), err = J.err ? `<p class="err">${esc(J.err)}</p>` : '';
+    if (J.step === 1) {
+      body.innerHTML = `${head()}<h2 class="sh-t">${L('Hold your spot','Aparta tu lugar')}</h2>
+        <p class="sh-s">${L('Wait wherever you like — we’ll text you when you’re up.','Espera donde quieras — te mandamos un texto cuando sigas.')}</p>
+        <label class="sh-l" for="jp">${L('Mobile number','Celular')}</label>
+        <input id="jp" class="sh-in" type="tel" inputmode="tel" autocomplete="tel" placeholder="(303) 555-0123" value="${esc(fmtTyping(J.phone))}">
+        <p class="fine">${smsFine()}</p>${err}
+        <button class="btn primary sh-go" type="button" id="jnext">${L('Continue','Continuar')}</button>`;
+      bindPhone($('#jp')); setTimeout(() => $('#jp') && $('#jp').focus(), 60);
+    } else if (J.step === 2) {
+      const known = J.r && J.r.member && J.r.first_name;
+      body.innerHTML = `${head()}${known ? welcomeHTML(J.r) : `<h2 class="sh-t">${L('Nice to meet you','Mucho gusto')}</h2>
+        <label class="sh-l" for="jn">${L('First name','Nombre')}</label><input id="jn" class="sh-in" autocomplete="given-name" maxlength="40" value="${esc(J.name)}">`}
+        <p class="sh-l" style="margin-top:16px">${L('Barber','Barbero')}</p>
+        <div class="chips2" role="group">${[['', L('First available','El primero')]].concat((window.BARBERS || []).map(b => [b.uuid || b.id, esc(b.name)])).map(([v, t]) => `<button type="button" class="chip2" data-jb="${esc(v)}" aria-pressed="${J.barber === v}">${t}</button>`).join('')}</div>
+        ${known && J.r.rewards_on ? '' : switchHTML('jrw', false)}${err}
+        <button class="btn primary sh-go" type="button" id="jgo">${L('Hold my spot','Apartar mi lugar')}</button>
+        <button class="sh-back" type="button" id="jback">${known ? L('Not you? Change number','¿No eres tú? Cambiar número') : L('← Change number','← Cambiar número')}</button>`;
+      if (!known) setTimeout(() => $('#jn') && $('#jn').focus(), 60);
+    } else {
+      const r = J.done;
+      body.innerHTML = `<div class="ok"><div class="sh-num">${r.status === 'called' ? '✓' : '#' + r.position}</div>
+        <h3>${r.status === 'called' ? L(`${esc(r.name)}, you’re up next! Head to the shop.`,`¡${esc(r.name)}, ya sigues! Ven a la barbería.`) : L(`${esc(r.name)}, you’re #${r.position} in line`,`${esc(r.name)}, eres el #${r.position} en la fila`)}</h3>
+        ${r.status === 'called' ? '' : `<p class="muted">${L(`About ${r.wait} min. We’ll text you when you’re up next.`,`Unos ${r.wait} min. Te mandamos un texto cuando sigas.`)}</p>`}
+        ${r.card || ''}
+        <button class="btn ghost sm" type="button" id="jleave">${L('Leave the line','Salir de la fila')}</button></div>`;
+    }
+    setLang(window.lang()); refreshQueue();
   };
-  const resetForm = () => { $('#joinForm-wrap').hidden = false; $('#joinOk').hidden = true; };
+  window.ready.then(() => { if (/[?&]join=1/.test(location.search)) openDialog(); });
   const openDialog = async () => {
-    dlg.showModal(); refreshQueue();
+    dlg.showModal();
     const saved = store.get('cat-entry');
     if (saved && api.live) {
       try {
         const st = await api.rpc('queue_status', { p_entry: saved });
-        if (st && (st.status === 'waiting' || st.status === 'called')) { showSpot(st.display_name, st.position, st.est_wait_min ?? 0, st.status); return; }
+        if (st && (st.status === 'waiting' || st.status === 'called')) { J.step = 3; J.done = { name: st.display_name, position: st.position, wait: st.est_wait_min ?? 0, status: st.status }; return drawJ(); }
       } catch(e) {}
       store.del('cat-entry');
     }
-    resetForm();
+    Object.assign(J, { step: 1, phone: digits10(store.get('cat-phone') || ''), r: null, name: (store.get('cat-name') || '').split(' ')[0], barber: '', err: '' });
+    drawJ();
   };
   $('.x').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   document.addEventListener('click', e => { if (e.target.closest('[data-join]')) { e.preventDefault(); openDialog(); } });
-  $('#jleave').addEventListener('click', async () => {
-    const saved = store.get('cat-entry');
-    if (saved && api.live) { try { await api.rpc('leave_queue', { p_entry: saved }); } catch(e) {} }
-    store.del('cat-entry'); resetForm(); refreshQueue();
-  });
-  $('#joinForm').addEventListener('submit', async e => {
-    e.preventDefault();
-    const n = $('#jn').value.trim(), p = $('#jp').value.replace(/\D/g,''), c = $('#jc').checked, er = $('#je');
-    const es = window.lang()==='es';
-    const fail = m => { er.hidden = false; er.textContent = m; };
-    if (!n) return fail(api.msg({code:'name_required'}));
-    if (p.length < 10) return fail(api.msg({code:'phone_invalid'}));
-    if (!c) return fail(es ? 'Marca la casilla para que te podamos avisar.' : 'Please tick the box so we can text you.');
-    er.hidden = true;
-    const btn = $('#jgo'); btn.disabled = true;
-    try {
-      if (api.live) {
-        const r = await api.rpc('join_queue', {
-          p_slug: CFG.shop, p_name: n, p_phone: p, p_barber: $('#jb').value || null, p_lang: window.lang(), p_source: 'web',
-          p_sms_consent: true, p_sms_consent_text: shownText($('#jcText')),
-          p_marketing_consent: $('#jm').checked, p_marketing_consent_text: $('#jm').checked ? shownText($('#jmText')) : null,
-          p_user_agent: navigator.userAgent });
-        store.set('cat-entry', r.entry_id);
-        showSpot(r.display_name, r.position, r.est_wait_min);
-        bus.post({ type:'changed' });
-      } else {
-        showSpot(n.split(' ')[0], (window.QUEUE.waiting||0) + 1, window.QUEUE.est_wait_min);
-      }
-      refreshQueue();
-    } catch(err) { fail(api.msg(err)); }
-    btn.disabled = false;
+  dlg.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ($('#jnext') || $('#jgo') || {}).click?.(); } });
+  dlg.addEventListener('click', async e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.jb !== undefined) { J.barber = t.dataset.jb; dlg.querySelectorAll('[data-jb]').forEach(b => b.setAttribute('aria-pressed', b.dataset.jb === J.barber)); return; }
+    if (t.id === 'jback') { J.step = 1; J.err = ''; return drawJ(); }
+    if (t.id === 'jleave') { const saved = store.get('cat-entry'); if (saved && api.live) { try { await api.rpc('leave_queue', { p_entry: saved }); } catch(e) {} } store.del('cat-entry'); J.step = 1; drawJ(); return; }
+    if (t.id === 'jnext') {
+      J.phone = digits10($('#jp').value);
+      if (J.phone.length !== 10) { J.err = api.msg({ code: 'phone_invalid' }); return drawJ(); }
+      J.err = ''; t.disabled = true;
+      try { J.r = await lookupRewards(J.phone); } catch(e) { J.r = null; }
+      J.step = 2; return drawJ();
+    }
+    if (t.id === 'jgo') {
+      const known = J.r && J.r.member && J.r.first_name;
+      const n = known ? J.r.first_name : ($('#jn').value || '').trim();
+      if (!n) { J.err = api.msg({ code: 'name_required' }); J.name = ''; return drawJ(); }
+      J.name = n; const rw = $('#jrw'), mkt = !!(rw && rw.checked);
+      t.disabled = true;
+      try {
+        let res;
+        if (api.live) {
+          res = await api.rpc('join_queue', { p_slug: CFG.shop, p_name: n, p_phone: J.phone, p_barber: J.barber || null, p_lang: window.lang(), p_source: 'web',
+            p_sms_consent: true, p_sms_consent_text: smsFine().replace(/<[^>]+>/g, ''), p_marketing_consent: mkt, p_marketing_consent_text: mkt ? shownText($('#jrwt')) : null,
+            p_user_agent: navigator.userAgent });
+          store.set('cat-entry', res.entry_id); bus.post({ type: 'changed' });
+        } else res = { display_name: n, position: (window.QUEUE.waiting || 0) + 1, est_wait_min: window.QUEUE.est_wait_min };
+        store.set('cat-phone', J.phone); if (!known) store.set('cat-name', n);
+        const st = J.r ? J.r.stamps : 0, need = J.r ? J.r.needed : 10;
+        J.done = { name: n, position: res.position, wait: res.est_wait_min, status: 'waiting',
+          card: (known && (J.r.rewards_on || st)) || mkt ? `<div class="punch" style="margin:14px auto">${punchHTML(st, need)}</div><p class="note">${mkt && !known ? L('Rewards on — your $5 off is applied at checkout.','Recompensas activas — tus $5 de descuento se aplican al pagar.') : L('Your stamp is added at checkout.','Tu sello se suma al pagar.')}</p>` : '' };
+        J.step = 3; drawJ(); refreshQueue();
+      } catch(err) { J.err = api.msg(err); t.disabled = false; drawJ(); }
+    }
   });
 }
 
@@ -372,5 +378,19 @@ window.lookupRewards = async phone => {
   if (d.length !== 10) throw new ApiError('phone_invalid');
   if (api.live) return api.rpc('rewards_lookup', { p_slug: CFG.shop, p_phone: d });
   const last = +d.slice(-1); // preview: sample answers
-  return last === 0 ? { member: false, new: true, stamps: 0, needed: 10, visits: 0, first_visit_off_cents: 500 } : { member: true, new: false, stamps: last === 9 ? 10 : last, needed: 10, visits: last, first_visit_off_cents: 500 };
+  return last === 0 ? { member: false, new: true, stamps: 0, needed: 10, visits: 0, rewards_on: false, first_name: null, first_visit_off_cents: 500 } : { member: true, new: false, stamps: last === 9 ? 10 : last, needed: 10, visits: last, rewards_on: true, first_name: 'Kevin', first_visit_off_cents: 500 };
 };
+
+/* ───────── shared sign-up pieces ───────── */
+window.digits10 = v => String(v || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '').slice(0, 10);
+window.fmtTyping = d => d.length < 4 ? d : d.length < 7 ? `(${d.slice(0,3)}) ${d.slice(3)}` : `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`;
+window.bindPhone = el => { if (!el || el.dataset.bound) return; el.dataset.bound = 1;
+  const f = () => { const d = digits10(el.value); const v = fmtTyping(d); if (el.value !== v) el.value = v; };
+  el.addEventListener('input', f); f(); };
+window.smsFine = () => L('By entering your number you agree to get texts about your visit from Catrachos. Msg & data rates may apply. Reply STOP to opt out.','Al poner tu número aceptas recibir textos de Catrachos sobre tu visita. Pueden aplicar tarifas. Responde STOP para cancelar.');
+window.rewardsCopy = () => L('Join Catrachos Rewards: $5 off my first visit, a stamp every cut, 10th cut free, plus deals by text. Reply STOP anytime.','Unirme a Recompensas Catrachos: $5 menos en mi primera visita, un sello por corte, el 10º gratis y ofertas por texto. Responde STOP cuando quieras.');
+window.switchHTML = (id, on, big) => `<label class="rswitch${big ? ' big' : ''}"><input type="checkbox" role="switch" id="${id}" ${on ? 'checked' : ''}><span class="knob" aria-hidden="true"></span>
+  <span class="rs-txt"><b>${L('Join rewards — $5 off today','Únete a recompensas — $5 menos hoy')}</b><small id="${id}t">${rewardsCopy()}</small></span></label>`;
+window.welcomeHTML = r => `<div class="wb"><p class="wb-hi">${r.first_name ? L(`Welcome back, <b>${esc(r.first_name)}</b>`,`¡Qué gusto verte, <b>${esc(r.first_name)}</b>!`) : L('Welcome back!','¡Bienvenido de nuevo!')}</p>
+  ${r.rewards_on || r.stamps ? `<div class="punch">${punchHTML(r.stamps, r.needed)}</div><p class="wb-sub">${r.stamps >= r.needed ? L('🎉 Your free cut is ready — tell your barber.','🎉 Tu corte gratis está listo — díselo a tu barbero.') : L(`${r.stamps} of ${r.needed} stamps · this visit adds one`,`${r.stamps} de ${r.needed} sellos · esta visita suma uno`)}</p>` : ''}</div>`;
+

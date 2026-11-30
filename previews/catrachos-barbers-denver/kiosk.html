@@ -7,7 +7,7 @@
 <meta name="description" content="Catrachos walk-in check-in.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1021faaf">
+<link rel="stylesheet" href="style.css?v=e642d6d7">
 <meta name="theme-color" content="#0a0c11">
 <link rel="manifest" href="manifest.webmanifest" id="mf">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -51,6 +51,22 @@ body{padding:0!important;overflow:hidden;height:100dvh;touch-action:manipulation
 .welcome .btn{min-height:96px;font-size:30px;padding:0 60px}
 .done-num{font:400 clamp(110px,18vw,200px)/1 "Archivo Black",sans-serif;color:var(--red);text-shadow:6px 6px 0 #000}
 .k .err{font-size:20px}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:520px;width:100%}
+.pad button{min-height:84px;font:400 34px "Archivo Black",sans-serif;background:var(--panel);color:#fff;border:2px solid var(--line);border-radius:18px;cursor:pointer;transition:transform .08s,background .15s}
+.pad button:active{transform:scale(.95);background:#222734}
+.pad button.fn{font:700 20px "Space Grotesk",sans-serif;color:var(--muted)}
+.phone-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:40px;align-items:center}
+@media(max-width:900px){.phone-row{grid-template-columns:minmax(0,1fr)}}
+.pdisp{font:400 clamp(34px,4.6vw,54px)/1.1 "Archivo Black",sans-serif;letter-spacing:.02em;border-bottom:4px solid var(--red);padding:10px 0;min-height:1.4em;margin:6px 0 14px}
+.pdisp .ph{color:#3a3f4b}
+.k .fine{font-size:15px;max-width:560px}
+.k .wb{padding:26px;max-width:760px}
+.k .wb-hi{font-size:clamp(34px,4.4vw,52px);font-family:"Archivo Black",sans-serif;text-transform:uppercase;line-height:1.05}
+.k .wb .punch b{font-size:16px}.k .wb .punch b.free{font-size:12px}.k .wb-sub{font-size:20px}
+.k .rswitch{max-width:760px}
+.k .rswitch .rs-txt b{font:400 24px "Archivo Black",sans-serif;text-transform:uppercase}
+.k .rswitch .rs-txt small{font:400 16px/1.45 "Space Grotesk",sans-serif;text-transform:none;letter-spacing:0}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;font:600 19px "Space Grotesk",sans-serif;cursor:pointer;padding:8px 0;justify-self:start}
 .progress{display:flex;gap:8px}.progress i{width:44px;height:8px;background:var(--line)}.progress i.on{background:var(--red)}
 </style>
 
@@ -65,17 +81,18 @@ body{padding:0!important;overflow:hidden;height:100dvh;touch-action:manipulation
   <div class="k-bot" id="bot"></div>
 </div>
 
-<script src="app.js?v=0cadcc53"></script>
+<script src="app.js?v=39084a1b"></script>
 
 <script>
 ready.then(() => {
-const K = { step:0, name:'', party:1, barber:'', svcs:[], phone:'', email:'', sms:false, mkt:false, result:null, err:'' };
+const K = { step:0, phone:'', r:null, name:'', barber:'', svcs:[], mkt:false, nophone:false, result:null, err:'' };
 const screen = document.getElementById('screen'), bot = document.getElementById('bot');
 const T = (en,es) => lang()==='es' ? es : en;
 let idle, doneTimer;
 const touch = () => { clearTimeout(idle); if (K.step > 0) idle = setTimeout(reset, 90000); };
-function reset(){ clearTimeout(doneTimer); Object.assign(K, { step:0, name:'', party:1, barber:'', svcs:[], phone:'', email:'', sms:false, mkt:false, result:null, err:'' }); draw(); }
+function reset(){ clearTimeout(doneTimer); Object.assign(K, { step:0, phone:'', r:null, name:'', barber:'', svcs:[], mkt:false, nophone:false, result:null, err:'' }); draw(); }
 const progress = () => `<div class="progress">${[1,2,3,4].map(i=>`<i class="${i<=K.step?'on':''}"></i>`).join('')}</div>`;
+const known = () => K.r && K.r.member && K.r.first_name;
 
 function draw(){
   touch();
@@ -91,40 +108,48 @@ function draw(){
   }
   screen.className = 'k-main';
   const back = `<button class="btn ghost" id="back">${L('← Back','← Atrás')}</button>`;
-  const next = (label) => `<button class="btn primary" id="next">${label || L('Next →','Siguiente →')}</button>`;
+  const next = (label, id) => `<button class="btn primary" id="${id || 'next'}">${label || L('Next →','Siguiente →')}</button>`;
   const err = K.err ? `<p class="err">${esc(K.err)}</p>` : '';
   if (K.step === 1) {
-    screen.innerHTML = `${progress()}<h1 style="margin-top:18px">${L("What's your name?",'¿Cómo te llamas?')}</h1>
-      <input id="nm" autocomplete="off" autocapitalize="words" maxlength="60" value="${esc(K.name)}" placeholder="${T('First and last name','Nombre y apellido')}">${err}`;
+    const d = K.phone, shown = d ? esc(fmtTyping(d)) : '<span class="ph">(303) 555-0123</span>';
+    screen.innerHTML = `<div class="phone-row"><div>${progress()}<h1 style="margin-top:18px">${L('Your mobile number','Tu número de celular')}</h1>
+      <p class="lead" style="margin-bottom:6px">${L('We’ll text you when you’re up. Been here before? We’ll find your stamps.','Te avisamos por texto cuando sigas. ¿Ya viniste antes? Buscamos tus sellos.')}</p>
+      <div class="pdisp" aria-live="polite">${shown}</div><p class="fine">${smsFine()}</p>${err}
+      <button class="linkbtn" id="nophone">${L('No phone? Continue without texts','¿Sin celular? Continuar sin textos')}</button></div>
+      <div class="pad" role="group" aria-label="${T('Number pad','Teclado')}">${[1,2,3,4,5,6,7,8,9].map(n => `<button data-k="${n}">${n}</button>`).join('')}<button class="fn" data-k="c">${L('Clear','Borrar')}</button><button data-k="0">0</button><button class="fn" data-k="x" aria-label="${T('Delete','Borrar uno')}">⌫</button></div></div>`;
     bot.innerHTML = `<button class="btn ghost" id="cancel">${L('Cancel','Cancelar')}</button>${next()}`;
-    setTimeout(()=>{ const i = document.getElementById('nm'); i && i.focus(); }, 50);
+    document.getElementById('next').disabled = d.length !== 10; document.getElementById('next').style.opacity = d.length === 10 ? 1 : .45;
   }
   if (K.step === 2) {
-    screen.innerHTML = `${progress()}<h1 style="margin-top:18px">${L('Pick your barber','Escoge tu barbero')}</h1>
-      <div class="tiles"><button class="tile-b any" data-b="" aria-pressed="${K.barber===''}"><b>${L('First available','El primero')}</b><small>${L('Shortest wait','Menos espera')}</small></button>
-      ${BARBERS.map(b=>`<button class="tile-b" data-b="${esc(b.uuid||b.id)}" aria-pressed="${K.barber===(b.uuid||b.id)}"><b>${esc(b.name)}</b><small>${L(esc(b.en),esc(b.es))}</small></button>`).join('')}</div>`;
-    bot.innerHTML = back + next();
+    if (known()) {
+      screen.innerHTML = `${progress()}<div style="margin-top:18px">${welcomeHTML(K.r)}</div>${K.r.rewards_on ? '' : switchHTML('c2', K.mkt, true)}${err}`;
+    } else {
+      screen.innerHTML = `${progress()}<h1 style="margin-top:18px">${K.nophone ? L('What’s your name?','¿Cómo te llamas?') : L('Welcome! What’s your first name?','¡Bienvenido! ¿Cuál es tu nombre?')}</h1>
+        <input id="nm" autocomplete="off" autocapitalize="words" maxlength="40" value="${esc(K.name)}" placeholder="${T('First name','Nombre')}">
+        ${K.nophone ? `<p class="fine" style="margin-top:12px">${L('We’ll call your name when it’s your turn.','Te llamamos por tu nombre cuando sea tu turno.')}</p>` : switchHTML('c2', K.mkt, true)}${err}`;
+      setTimeout(()=>{ const i = document.getElementById('nm'); i && !i.value && i.focus(); }, 60);
+    }
+    bot.innerHTML = `${known() ? `<button class="btn ghost" id="notme">${L('Not you?','¿No eres tú?')}</button>` : back}${next()}`;
   }
   if (K.step === 3) {
-    screen.innerHTML = `${progress()}<h1 style="margin-top:18px">${L("What are we doing?",'¿Qué te hacemos?')}</h1><p class="lead">${L('Optional — helps us estimate your wait.','Opcional — nos ayuda a calcular la espera.')}<br><small class="muted">${L('Bringing a kid too? Check them in separately so they get their own spot.','¿Traes a un niño también? Regístralo por separado para que tenga su propio lugar.')}</small></p>
-      <div class="tiles">${SERVICES.map(s=>`<button class="tile-b" data-s="${esc(s.id)}" aria-pressed="${K.svcs.includes(s.id)}"><b>${L(esc(s.en),esc(s.es))}</b><small>${money(s)} · ~${s.mins} min</small></button>`).join('')}</div>`;
-    bot.innerHTML = back + next();
+    screen.innerHTML = `${progress()}<h1 style="margin-top:18px">${known() ? L(`Who’s cutting today, ${esc(K.r.first_name)}?`,`¿Quién te corta hoy, ${esc(K.r.first_name)}?`) : L('Pick your barber','Escoge tu barbero')}</h1>
+      <div class="tiles"><button class="tile-b any" data-b="" aria-pressed="${K.barber===''}"><b>${L('First available','El primero')}</b><small>${L('Shortest wait','Menos espera')}</small></button>
+      ${BARBERS.map(b=>`<button class="tile-b" data-b="${esc(b.uuid||b.id)}" aria-pressed="${K.barber===(b.uuid||b.id)}"><b>${esc(b.name)}</b><small>${L(esc(b.en),esc(b.es))}</small></button>`).join('')}</div>`;
+    bot.innerHTML = back + '<span></span>';
   }
   if (K.step === 4) {
-    screen.innerHTML = `${progress()}<span class="offer" style="margin-top:18px">${L('$5 off your first visit','$5 menos en tu primera visita')}</span>
-      <h1>${L('Get a text when you\'re up','Te avisamos por texto')}</h1>
-      <div class="row2" style="gap:0 20px"><div class="field"><label class="big" for="ph">${L('Mobile','Celular')}</label><input id="ph" type="tel" inputmode="numeric" autocomplete="off" value="${esc(K.phone)}" placeholder="(303) 555-0123"></div>
-      <div class="field"><label class="big" for="em">${L('Email (optional)','Correo (opcional)')}</label><input id="em" type="email" inputmode="email" autocomplete="off" value="${esc(K.email)}" style="font-size:24px"></div></div>
-      <label class="check"><input type="checkbox" id="c1" ${K.sms?'checked':''}><span id="c1t">${L('Text me about my spot in line. Msg & data rates may apply. Reply STOP to opt out.','Envíenme textos sobre mi lugar en la fila. Pueden aplicar tarifas. Responde STOP para cancelar.')}</span></label>
-      <label class="check"><input type="checkbox" id="c2" ${K.mkt?'checked':''}><span id="c2t">${L('Join Catrachos Rewards: $5 off my first visit, a stamp every cut, 10th cut free. Send me deals by text/email.','Unirme a Recompensas Catrachos: $5 menos en mi primera visita, un sello por corte, el 10º gratis. Envíenme ofertas por texto/correo.')}</span></label>${err}`;
-    bot.innerHTML = back + `<div style="display:flex;gap:12px"><button class="btn ghost" id="skip">${L('Skip','Omitir')}</button>${next(L('Check in ✓','Registrarme ✓'))}</div>`;
+    screen.innerHTML = `${progress()}<h1 style="margin-top:18px">${L("What are we doing?",'¿Qué te hacemos?')}</h1><p class="lead">${L('Optional — helps us estimate your wait.','Opcional — nos ayuda a calcular la espera.')}<br><small class="muted">${L('Bringing a kid too? Check them in separately so they get their own spot.','¿Traes a un niño también? Regístralo por separado para que tenga su propio lugar.')}</small></p>
+      <div class="tiles">${SERVICES.map(s=>`<button class="tile-b" data-s="${esc(s.id)}" aria-pressed="${K.svcs.includes(s.id)}"><b>${L(esc(s.en),esc(s.es))}</b><small>${money(s)} · ~${s.mins} min</small></button>`).join('')}</div>${err}`;
+    bot.innerHTML = back + next(L('Check in ✓','Registrarme ✓'), 'submit');
   }
   if (K.step === 5) {
-    const r = K.result;
+    const r = K.result, st = K.r ? K.r.stamps : 0, need = K.r ? K.r.needed : 10;
+    const showCard = (known() && (K.r.rewards_on || st)) || K.mkt;
     screen.className = 'k-main welcome';
     screen.innerHTML = `<p class="lead" style="margin:0">${esc(r.display_name)}, ${L("you're","eres el")}</p><div class="done-num">#${r.position}</div>
       <h1 style="margin-top:10px">${r.est_wait_min > 0 ? L(`About ${r.est_wait_min} min`,`Unos ${r.est_wait_min} min`) : L("You're next!",'¡Sigues tú!')}</h1>
-      <p class="lead">${K.sms && K.phone ? L("We'll text you when you're up — feel free to step out.",'Te mandamos un texto cuando sigas — puedes salir si quieres.') : L('Watch the screen — we\'ll call your name.','Mira la pantalla — te llamamos por tu nombre.')}${K.mkt ? '<br>'+L('Rewards on! New here? Your $5 off is applied at checkout.','¡Recompensas activas! ¿Primera vez? Tus $5 de descuento se aplican al pagar.') : ''}</p>
+      <p class="lead">${K.phone ? L("We'll text you when you're up — feel free to step out.",'Te mandamos un texto cuando sigas — puedes salir si quieres.') : L('Watch the screen — we\'ll call your name.','Mira la pantalla — te llamamos por tu nombre.')}</p>
+      ${showCard ? `<div class="punch" style="max-width:560px;width:100%">${punchHTML(st, need)}</div><p class="lead" style="margin-top:8px">${K.mkt && !known() ? L('Rewards on — your $5 off is applied at checkout.','Recompensas activas — tus $5 de descuento se aplican al pagar.') : L('Your stamp is added at checkout.','Tu sello se suma al pagar.')}</p>` : ''}
       ${api.live ? '' : `<p class="note">${L('Preview mode — not saved.','Vista previa — no se guardó.')}</p>`}`;
     bot.innerHTML = `<span></span><button class="btn primary" id="fin">${L('Done','Listo')}</button>`;
     doneTimer = setTimeout(reset, 12000);
@@ -133,35 +158,38 @@ function draw(){
 
 function collect(){
   const nm = document.getElementById('nm'); if (nm) K.name = nm.value.trim();
-  const ph = document.getElementById('ph'); if (ph) K.phone = ph.value.replace(/\D/g,'');
-  const em = document.getElementById('em'); if (em) K.email = em.value.trim();
-  const c1 = document.getElementById('c1'); if (c1) K.sms = c1.checked;
   const c2 = document.getElementById('c2'); if (c2) K.mkt = c2.checked;
 }
-async function submit(skip){
-  if (skip) { K.phone=''; K.email=''; K.sms=false; K.mkt=false; }
-  if (!skip) {
-    if (K.phone && K.phone.length !== 10 && !(K.phone.length===11 && K.phone[0]==='1')) { K.err = api.msg({code:'phone_invalid'}); return draw(); }
-    if (K.mkt && !K.phone) { K.err = T('Rewards go by your mobile number — add it to earn stamps.','Las recompensas van por tu número de celular — agrégalo para ganar sellos.'); return draw(); }
-    if (K.sms && !K.phone) { K.err = T('Add your mobile number to get texts.','Agrega tu celular para recibir textos.'); return draw(); }
-  }
+async function lookup(){
+  try { K.r = await lookupRewards(K.phone); } catch(e) { K.r = null; }
+  if (K.r && K.r.lang && K.r.lang !== lang() && known()) setLang(K.r.lang);
+  K.step = 2; draw();
+}
+async function submit(){
+  collect();
+  const name = known() ? K.r.first_name : K.name;
+  if (!name) { K.err = api.msg({code:'name_required'}); K.step = 2; return draw(); }
   K.err = '';
-  const btn = document.getElementById('next'); if (btn) btn.disabled = true;
+  const btn = document.getElementById('submit'); if (btn) btn.disabled = true;
   try {
     if (api.live) {
       K.result = await api.rpc('join_queue', {
-        p_slug: CFG.shop, p_name: K.name, p_phone: K.phone || null, p_email: K.email || null,
+        p_slug: CFG.shop, p_name: name, p_phone: K.phone || null, p_email: null,
         p_barber: K.barber || null, p_service_ids: K.svcs.map(id => SERVICES.find(s=>s.id===id).uuid),
         p_party: 1, p_lang: lang(), p_source: 'kiosk',
-        p_sms_consent: K.sms && !!K.phone, p_sms_consent_text: K.sms && K.phone ? shownText(document.getElementById('c1t')) : null,
-        p_marketing_consent: K.mkt, p_marketing_consent_text: K.mkt ? shownText(document.getElementById('c2t')) : null,
+        p_sms_consent: !!K.phone, p_sms_consent_text: K.phone ? smsFine() : null,
+        p_marketing_consent: K.mkt && !!K.phone, p_marketing_consent_text: K.mkt && K.phone ? rewardsCopy() : null,
         p_user_agent: 'kiosk ' + navigator.userAgent });
     } else {
-      const parts = K.name.split(/\s+/);
-      K.result = { display_name: parts[0][0].toUpperCase() + parts[0].slice(1) + (parts[1] ? ' ' + parts[1][0].toUpperCase() + '.' : ''), position: (window.QUEUE.waiting||0)+1, est_wait_min: window.QUEUE.est_wait_min };
+      K.result = { display_name: name.charAt(0).toUpperCase() + name.slice(1), position: (window.QUEUE.waiting||0)+1, est_wait_min: window.QUEUE.est_wait_min };
     }
     K.step = 5; draw(); refreshQueue(); bus.post({ type:'changed' });
   } catch(e) { K.err = api.msg(e); draw(); }
+}
+function key(k){
+  if (k === 'c') K.phone = ''; else if (k === 'x') K.phone = K.phone.slice(0, -1); else if (K.phone.length < 10) K.phone += k;
+  K.err = ''; draw();
+  if (K.phone.length === 10) setTimeout(() => { if (K.step === 1 && K.phone.length === 10) lookup(); }, 350);
 }
 
 document.addEventListener('click', e => {
@@ -169,19 +197,26 @@ document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.id === 'go') { K.step = 1; return draw(); }
   if (t.id === 'cancel' || t.id === 'fin') return reset();
-  if (t.dataset.b !== undefined) { K.barber = t.dataset.b; K.step = 3; return draw(); }
+  if (t.dataset.k !== undefined) return key(t.dataset.k);
+  if (t.id === 'nophone') { K.phone = ''; K.r = null; K.nophone = true; K.mkt = false; K.step = 2; return draw(); }
+  if (t.id === 'notme') { K.phone = ''; K.r = null; K.step = 1; return draw(); }
+  if (t.dataset.b !== undefined) { K.barber = t.dataset.b; K.step = 4; return draw(); }
   if (t.dataset.s) { K.svcs = toggleService(K.svcs, t.dataset.s); document.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', K.svcs.includes(b.dataset.s))); return; }
-  if (t.id === 'back') { collect(); K.err=''; K.step--; return draw(); }
-  if (t.id === 'skip') { return submit(true); }
+  if (t.id === 'back') { collect(); K.err=''; if (K.step === 2) { K.nophone = false; } K.step--; return draw(); }
+  if (t.id === 'submit') return submit();
   if (t.id === 'next') {
     collect();
-    if (K.step === 1 && !K.name) { K.err = api.msg({code:'name_required'}); return draw(); }
-    K.err = '';
-    if (K.step === 4) return submit(false);
-    K.step++; return draw();
+    if (K.step === 1) { if (K.phone.length === 10) return lookup(); return; }
+    if (K.step === 2 && !known() && !K.name) { K.err = api.msg({code:'name_required'}); return draw(); }
+    K.err = ''; K.step++; return draw();
   }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && document.getElementById('next')) document.getElementById('next').click(); });
+document.addEventListener('change', e => { if (e.target.id === 'c2') K.mkt = e.target.checked; });
+document.addEventListener('keydown', e => {
+  if (K.step === 1 && /^[0-9]$/.test(e.key)) return key(e.key);
+  if (K.step === 1 && e.key === 'Backspace') return key('x');
+  if (e.key === 'Enter') { const b = document.getElementById('next') || document.getElementById('submit'); if (b) b.click(); }
+});
 document.addEventListener('langchange', () => { collect(); draw(); });
 refreshQueue().then(() => { if (K.step === 0) draw(); });
 setInterval(() => refreshQueue().then(() => { if (K.step === 0) draw(); }), 30000);

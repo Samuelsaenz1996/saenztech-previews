@@ -7,7 +7,7 @@
 <meta name="description" content="Book your haircut, beard or kids cut at Catrachos Barbershop, Denver. Pick your barber and time in under a minute.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1021faaf">
+<link rel="stylesheet" href="style.css?v=e642d6d7">
 <meta name="theme-color" content="#0a0c11">
 <link rel="manifest" href="manifest.webmanifest" id="mf">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -41,7 +41,7 @@
   </aside>
 </div></section>
 
-<script src="app.js?v=0cadcc53"></script>
+<script src="app.js?v=39084a1b"></script>
 
 <script>
 ready.then(() => {
@@ -103,14 +103,13 @@ function render(){
     stage.innerHTML = `<h2 style="font-size:32px">${L('Pick a day','Escoge el día')}</h2><div class="days">${days.map(d=>`<button type="button" class="opt" data-d="${key(d)}" aria-pressed="${S.date===key(d)}"><small>${d.toLocaleDateString(loc(),{weekday:'short'})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString(loc(),{month:'short'})}</small></button>`).join('')}</div>
     <h3 style="margin-top:24px">${L('Open times','Horarios libres')}</h3>${times}`;
   }
-  if (S.step===3 && !stage.querySelector('#info')) stage.innerHTML = `<h2 style="font-size:32px">${L('Almost done','Casi listo')}</h2><form id="info" novalidate>
-   <div class="field"><label for="fp">${L('Mobile number — we’ll find your rewards','Celular — buscamos tus recompensas')}</label><input id="fp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(303) 555-0123" value="${esc(store.get('cat-phone') || '')}"></div>
-   <div class="fstat" id="fstat" hidden></div>
-   <div class="field"><label for="fn">${L('Name','Nombre')}</label><input id="fn" autocomplete="name" maxlength="80" value="${esc(store.get('cat-name') || '')}"></div>
-   <div class="field"><label for="fe">${L('Email (optional)','Correo (opcional)')}</label><input id="fe" type="email" autocomplete="email"></div>
-   <label class="check"><input type="checkbox" id="c1" checked><span id="c1t">${L('Text me my confirmation and a reminder. Msg & data rates may apply. Reply STOP to opt out.','Envíenme la confirmación y un recordatorio por texto. Pueden aplicar tarifas. Responde STOP para cancelar.')}</span></label>
-   <label class="check"><input type="checkbox" id="c2"><span id="c2t">${L('Join Catrachos Rewards and get deals by text/email — <b class="gold">$5 off my first visit</b>.','Unirme a Recompensas Catrachos y recibir ofertas por texto/correo — <b class="gold">$5 de descuento en mi primera visita</b>.')}</span></label>
-   <p class="err" id="ferr" hidden></p></form>`;
+  if (S.step===3 && !stage.querySelector('#info')) { stage.innerHTML = `<h2 style="font-size:32px">${L('Almost done','Casi listo')}</h2><form id="info" novalidate>
+   <div class="field"><label for="fp">${L('Mobile number','Celular')}</label><input id="fp" class="sh-in" type="tel" inputmode="tel" autocomplete="tel" placeholder="(303) 555-0123" value="${esc(fmtTyping(digits10(store.get('cat-phone') || '')))}">
+   <p class="fine">${smsFine()}</p></div>
+   <div id="who"></div>
+   <div id="emw"><button type="button" class="sh-back" style="margin:4px 0 0" id="addEm">${L('+ Add email for a receipt (optional)','+ Agregar correo para recibo (opcional)')}</button></div>
+   <div id="rww"></div>
+   <p class="err" id="ferr" hidden></p></form>`; bindPhone(stage.querySelector('#fp')); drawWho(); }
   if (S.step===3) checkPhone();
   summary();
 }
@@ -141,17 +140,27 @@ stage.addEventListener('click', e => {
   render();
 });
 stage.addEventListener('change', e => { if (e.target.id==='c2') summary(); });
+stage.addEventListener('click', e => {
+  if (e.target.id === 'addEm') { stage.querySelector('#emw').innerHTML = `<div class="field"><label for="fe">${L('Email (optional)','Correo (opcional)')}</label><input id="fe" type="email" autocomplete="email"></div>`; stage.querySelector('#fe').focus(); }
+  if (e.target.id === 'notme') { store.del('cat-phone'); store.del('cat-name'); const fp = stage.querySelector('#fp'); fp.value = ''; S.rw = null; drawWho(); drawMine(); fp.focus(); }
+});
+const isKnown = () => S.rw && S.rw.member && S.rw.first_name;
+function drawWho(){
+  const who = stage.querySelector('#who'), rww = stage.querySelector('#rww'); if (!who) return;
+  const prev = stage.querySelector('#fn') ? stage.querySelector('#fn').value : (store.get('cat-name') || '').split(' ')[0];
+  const wasOn = !!(stage.querySelector('#c2') && stage.querySelector('#c2').checked);
+  who.innerHTML = isKnown() ? `${welcomeHTML(S.rw)}<button type="button" class="sh-back" style="margin:8px 0 0" id="notme">${L('Not you?','¿No eres tú?')}</button>`
+    : `<div class="field" style="margin-top:6px"><label for="fn">${L('First name','Nombre')}</label><input id="fn" autocomplete="given-name" maxlength="40" value="${esc(prev)}"></div>`;
+  rww.innerHTML = isKnown() && S.rw.rewards_on ? '' : switchHTML('c2', wasOn);
+  summary();
+}
 stage.addEventListener('input', e => { if (e.target.id==='fp') { clearTimeout(checkPhone.t); checkPhone.t = setTimeout(checkPhone, 350); } });
 async function checkPhone(){
-  const fp = stage.querySelector('#fp'), box = stage.querySelector('#fstat'); if (!fp || !box) return;
-  const d = fp.value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
-  if (d.length !== 10) { box.hidden = true; S.rw = null; summary(); return; }
-  try { S.rw = await lookupRewards(d); } catch(e) { box.hidden = true; return; }
-  box.hidden = false;
-  box.innerHTML = rewardsText(S.rw) + (S.rw.member && !S.rw.new ? `<div class="punch">${punchHTML(S.rw.stamps, S.rw.needed)}</div>` : '');
-  const c2t = stage.querySelector('#c2t');
-  if (c2t && S.rw.member && !S.rw.new) c2t.innerHTML = L('Keep me in Catrachos Rewards and send me deals by text/email.','Mantenerme en Recompensas Catrachos y enviarme ofertas por texto/correo.');
-  summary();
+  const fp = stage.querySelector('#fp'); if (!fp) return;
+  const d = digits10(fp.value);
+  if (d.length !== 10) { if (S.rw) { S.rw = null; drawWho(); } return; }
+  try { S.rw = await lookupRewards(d); } catch(e) { S.rw = null; }
+  drawWho();
 }
 async function drawMine(){
   const el = document.getElementById('myr'), ph = store.get('cat-phone');
@@ -173,12 +182,12 @@ document.getElementById('next').addEventListener('click', async () => {
     toSteps();
     return;
   }
-  const n = stage.querySelector('#fn').value.trim(), p = stage.querySelector('#fp').value.replace(/\D/g,''), em = stage.querySelector('#fe').value.trim(), er = stage.querySelector('#ferr');
+  const n = isKnown() ? S.rw.first_name : (stage.querySelector('#fn') ? stage.querySelector('#fn').value.trim() : ''), p = digits10(stage.querySelector('#fp').value), em = stage.querySelector('#fe') ? stage.querySelector('#fe').value.trim() : '', er = stage.querySelector('#ferr');
   const fail = m => { er.hidden=false; er.textContent = m; };
   if (!n) return fail(api.msg({code:'name_required'}));
-  if (p.length<10) return fail(api.msg({code:'phone_invalid'}));
+  if (p.length!==10) return fail(api.msg({code:'phone_invalid'}));
   er.hidden = true;
-  const c1 = stage.querySelector('#c1').checked, c2 = stage.querySelector('#c2').checked;
+  const c1 = true, c2 = !!(stage.querySelector('#c2') && stage.querySelector('#c2').checked);
   const nx = document.getElementById('next'); nx.disabled = true;
   let res;
   try {
@@ -186,8 +195,8 @@ document.getElementById('next').addEventListener('click', async () => {
       res = await api.rpc('book_appointment', {
         p_slug: CFG.shop, p_service_ids: S.svcs.map(id=>svc(id).uuid), p_start: S.time, p_name: n, p_phone: p,
         p_barber: S.barber!=='any' ? bar(S.barber).uuid : null, p_email: em || null, p_lang: lang(),
-        p_sms_consent: c1, p_sms_consent_text: c1 ? shownText(stage.querySelector('#c1t')) : null,
-        p_marketing_consent: c2, p_marketing_consent_text: c2 ? shownText(stage.querySelector('#c2t')) : null,
+        p_sms_consent: true, p_sms_consent_text: smsFine(),
+        p_marketing_consent: c2, p_marketing_consent_text: c2 ? rewardsCopy() : null,
         p_user_agent: navigator.userAgent });
     } else {
       res = { barber_name: S.barber!=='any' ? bar(S.barber).name : BARBERS[0].name, discount_cents: c2 ? 500 : 0, total_cents: S.svcs.reduce((a,id)=>a+svc(id).price*100,0) };
@@ -197,17 +206,18 @@ document.getElementById('next').addEventListener('click', async () => {
     if (err.code === 'slot_taken') { S.step = 2; S.time = null; await loadSlots(); stage.insertAdjacentHTML('afterbegin', `<p class="err">${esc(api.msg(err))}</p>`); return; }
     return fail(api.msg(err));
   }
-  store.set('cat-phone', p); store.set('cat-name', n);
+  store.set('cat-phone', p); if (!isKnown()) store.set('cat-name', n);
   S.done = true; render(); drawMine();
   const d = days.find(x=>key(x)===S.date);
   const due = Math.max(res.total_cents - res.discount_cents, 0)/100;
   stage.innerHTML = `<div class="card ok"><div class="big">✓</div><h2 style="font-size:34px">${es()?'¡Nos vemos, ':'See you soon, '}${esc(n.split(' ')[0])}!</h2>
    <p class="lead" style="margin:0 auto 6px">${d.toLocaleDateString(loc(),{weekday:'long',month:'long',day:'numeric'})} · ${tlabel(S.time)}</p>
+   ${(isKnown() && (S.rw.rewards_on || S.rw.stamps)) || c2 ? `<div class="punch" style="margin:4px auto 14px;max-width:360px;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px">${punchHTML(S.rw ? S.rw.stamps : 0, S.rw ? S.rw.needed : 10)}</div>` : ''}
    <p class="lead" style="margin:0 auto 18px">${L('with','con')} ${esc(res.barber_name)} · ${L('about','aprox.')} $${due}${S.svcs.some(id=>svc(id).from)?'+':''} ${L('cash','en efectivo')}${res.discount_cents?` (${L('$5 off applied','$5 de descuento aplicado')})`:''}</p>
    <p class="muted" style="margin:0 auto 20px">${c1 ? L('A confirmation text is on its way.','Te mandamos la confirmación por texto.') : L('Save this screen as your confirmation.','Guarda esta pantalla como confirmación.')}${api.live?'':' '+L('(Preview — not saved.)','(Vista previa — no se guardó.)')}</p>
    <div class="cta" style="justify-content:center"><a class="btn ghost" href="${SHOP.maps}">${L('Directions','Cómo llegar')}</a><a class="btn primary" href="index.html">${L('Back home','Volver al inicio')}</a></div></div>`;
 });
-document.addEventListener('langchange', () => { drawMine(); if (S.done) return; if (S.step===3) { summary(); checkPhone(); } else render(); });
+document.addEventListener('langchange', () => { drawMine(); if (S.done) return; if (S.step===3) { summary(); drawWho(); } else render(); });
 render(); drawMine();
 });
 </script>

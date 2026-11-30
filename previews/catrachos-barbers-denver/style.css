@@ -231,3 +231,43 @@ dialog .x{float:right;background:none;border:0;color:#fff;font-size:30px;min-wid
   body[data-page=book] #nav{position:sticky;bottom:0;z-index:30;margin:16px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(10,12,17,.96);border-top:3px solid var(--red)}
 }
 @media(max-width:600px){.stepbar{flex-wrap:nowrap;gap:4px;margin-bottom:14px}.stepbar>span{min-width:0;padding:8px 6px;font-size:12px;line-height:1.2;text-align:center}}
+
+/* ───── sign-up: sheet, switch, welcome ───── */
+dialog.sheet .in{max-width:460px}
+.sh-head{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:14px;color:var(--muted);margin-bottom:14px}
+.sh-dot{width:9px;height:9px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 4px rgba(46,204,113,.18)}
+.sh-t{font-size:32px;margin:0 0 4px}
+.sh-s{color:var(--muted);margin:0 0 18px}
+.sh-l{display:block;font-weight:700;font-size:14px;letter-spacing:.02em;margin:0 0 8px}
+.sh-in{font-size:24px!important;min-height:62px;letter-spacing:.02em}
+.sh-go{width:100%;min-height:58px;margin-top:16px;font-size:17px}
+.sh-back{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;font:600 14px "Space Grotesk",sans-serif;cursor:pointer}
+.sh-num{font:400 84px/1 "Archivo Black",sans-serif;color:var(--red);text-shadow:4px 4px 0 #000;margin-bottom:6px}
+.fine{font-size:12px;line-height:1.45;color:var(--muted);margin:10px 0 0}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.chip2{min-height:46px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:#fff;font:700 15px "Space Grotesk",sans-serif;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.chip2:active{transform:scale(.96)}
+.chip2[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.rswitch{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;margin-top:18px;padding:14px;border:2px solid var(--line);border-radius:14px;background:linear-gradient(135deg,rgba(200,16,46,.14),rgba(36,80,200,.12));cursor:pointer}
+.rswitch input{position:absolute;opacity:0;width:1px;height:1px}
+.rswitch .knob{width:52px;height:30px;border-radius:999px;background:#3a3f4b;position:relative;transition:background .2s}
+.rswitch .knob::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.rswitch input:checked + .knob{background:var(--red)}
+.rswitch input:checked + .knob::after{transform:translateX(22px)}
+.rswitch input:focus-visible + .knob{outline:3px solid var(--sky);outline-offset:2px}
+.rs-txt b{display:block;font-size:16px}
+.rs-txt small{display:block;font-size:12px;line-height:1.4;color:var(--muted);margin-top:3px}
+.rswitch.big{grid-template-columns:72px minmax(0,1fr);padding:20px}
+.rswitch.big .knob{width:72px;height:40px}.rswitch.big .knob::after{width:34px;height:34px}
+.rswitch.big input:checked + .knob::after{transform:translateX(32px)}
+.rswitch.big .rs-txt b{font-size:22px}.rswitch.big .rs-txt small{font-size:15px}
+.wb{border:2px solid var(--line);border-radius:14px;padding:16px;background:linear-gradient(160deg,#171b24,#0f1218);animation:wbIn .45s cubic-bezier(.2,.8,.2,1)}
+.wb-hi{font-size:22px;margin:0}
+.wb-hi b{color:#fff}
+.wb .punch{max-width:none;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:12px 0 6px}
+.wb .punch b{font-size:10px}
+.wb .punch b.free{font-size:8px}
+.wb-sub{margin:0;color:var(--muted);font-weight:600;font-size:14px}
+@keyframes wbIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+dialog.sheet .ok .punch{max-width:320px;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+dialog.sheet .ok .punch b{font-size:10px}
