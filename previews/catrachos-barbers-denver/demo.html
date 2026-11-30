@@ -55,7 +55,7 @@ body{padding:0!important}
 .step.price-step small{color:#555}
 .step.price-step b i{background:var(--red);color:#fff;border-color:var(--red)}
 /* pricing */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch;margin-top:28px}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:stretch;margin-top:28px}
 .plan{background:var(--panel);border:2px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column}
 .plan.best{border:3px solid #fff;box-shadow:10px 10px 0 var(--red);transform:translateY(-8px)}
 .plan .rec{align-self:flex-start;background:var(--red);font-weight:700;font-size:13px;padding:4px 10px;margin-bottom:12px}
@@ -72,6 +72,7 @@ body{padding:0!important}
 .terms b{display:block;font:400 17px "Archivo Black",sans-serif;text-transform:uppercase;margin-bottom:4px}
 .payback{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:30px;background:var(--red);padding:22px 26px}
 .payback b{font:400 52px/1 "Archivo Black",sans-serif}
+@media(max-width:1180px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plan.best{transform:none}}
 @media(max-width:900px){.plans,.terms{grid-template-columns:minmax(0,1fr)}.plan.best{transform:none}}
 .hint{max-width:1500px;margin:0 auto 18px;background:#f2efe6;color:#111;padding:12px 16px;font-weight:700;display:flex;gap:12px;align-items:center}
 .hint::before{content:"→";background:var(--red);color:#fff;width:30px;height:30px;flex:none;display:grid;place-items:center}
@@ -312,10 +313,13 @@ const STEPS = [
     hen:'The new website: real online booking (no more broken button), the live wait time, and “Join the line” so customers can wait anywhere. Customers can add it to their Home Screen like an app — see “Their phone, their app” below.',
     hes:'El sitio nuevo: reservas en línea que funcionan, la espera en vivo y “Únete a la fila” para que esperen donde quieran. Los clientes la pueden agregar a su pantalla de inicio como app — mira “Su celular, su app” abajo.' },
   { dev:null, price:true, en:['Options & pricing','Pick what fits the shop'], es:['Opciones y precios','Escoge lo que le queda'],
-    hen:'Three ways to start. Most shops pick the Shop System — it replaces Squire and runs everything you just saw.',
-    hes:'Tres formas de empezar. La mayoría escoge el Sistema completo — reemplaza Squire y hace todo lo que acabas de ver.' }
+    hen:'Four ways to start. Most shops pick the Shop System — it replaces Squire and runs everything you just saw.',
+    hes:'Cuatro formas de empezar. La mayoría escoge el Sistema completo — reemplaza Squire y hace todo lo que acabas de ver.' }
 ];
 const PLANS = [
+  { en:'iPad Check-in', es:'Registro en iPad', mo:79, setup:500, best:false,
+    fen:['iPad check-in with phone keypad','Lobby TV line display','Barber screen + owner overview','Rewards + first-visit discount','“You’re up next” texts','Setup counts toward Shop System if you upgrade within 6 months'],
+    fes:['Registro en iPad con teclado de teléfono','Pantalla de la fila en la TV','Pantalla de barberos + resumen del dueño','Recompensas + descuento de primera visita','Textos de “ya casi te toca”','El pago inicial cuenta para el Sistema completo si subes en 6 meses'] },
   { en:'Website', es:'Sitio web', mo:49, setup:900, best:false,
     fen:['New bilingual website','Your logo, photos and colors','Hosting, updates and support'],
     fes:['Sitio web nuevo y bilingüe','Tu logo, fotos y colores','Hospedaje, actualizaciones y soporte'] },
