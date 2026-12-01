@@ -1,3 +1,5 @@
+> **Before choosing today's post:** read `PLAYBOOK.md` in this folder, `../PLAYBOOK-COMMON.md` (includes the Buffer-metrics learning loop) and `../ANIMATION-LIBRARY.md` (stick-figure templates). Follow them.
+
 # Post log
 
 | Date | Pillar | Topic | Format |
