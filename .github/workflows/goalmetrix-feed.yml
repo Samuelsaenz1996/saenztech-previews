@@ -1,0 +1,37 @@
+name: GoalMetrix daily feed
+
+# Pulls tomorrow's biggest matches (with GoalMetrix projections) and the real
+# numbers for yesterday's posted matches from goalmetrix.app, and saves them to
+# goalmetrix/goalmetrix/data/<match-day>.json for the daily post task. Runs 4:40 PM Denver (MDT 3:40).
+on:
+  schedule:
+    - cron: "40 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch feed
+        run: |
+          set -euo pipefail
+          TOMORROW=$(TZ=America/Denver date -d tomorrow +%F)
+          YESTERDAY=$(TZ=America/Denver date -d yesterday +%F)
+          IDS=""
+          if [ -f "goalmetrix/data/$YESTERDAY.json" ]; then IDS=$(jq -r '[.matches[].id] | join(",")' "goalmetrix/data/$YESTERDAY.json"); fi
+          curl -fsS --retry 3 --retry-delay 10 --max-time 90 \
+            "https://goalmetrix.app/api/social/feed?day=$TOMORROW&results=$IDS" -o /tmp/feed.json
+          jq -e '.matches | type == "array"' /tmp/feed.json > /dev/null
+          cp /tmp/feed.json "goalmetrix/data/$TOMORROW.json"
+          if [ -n "$IDS" ]; then jq '{day: "'"$YESTERDAY"'", results}' /tmp/feed.json > "goalmetrix/data/results-$YESTERDAY.json"; fi
+      - name: Commit
+        run: |
+          git config user.name "goalmetrix-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add goalmetrix/data
+          git diff --cached --quiet || git commit -m "Feed $(TZ=America/Denver date +%F)"
+          git push

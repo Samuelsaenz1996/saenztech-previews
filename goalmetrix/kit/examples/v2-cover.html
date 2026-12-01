@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<style>
+:root{--home:#6CABDD;--home-ink:#0a0e16;--away:#DA291C;--away-ink:#ffffff}
+.half{position:absolute;top:0;bottom:0;width:100%;z-index:-3}
+.h{background:var(--home);clip-path:polygon(0 0,62% 0,38% 100%,0 100%)}
+.a{background:var(--away);clip-path:polygon(62% 0,100% 0,100% 100%,38% 100%)}
+.stripes{position:absolute;inset:0;z-index:-2;background:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 26px,transparent 26px 70px)}
+.shade{background:linear-gradient(180deg,rgba(10,14,22,.15) 0%,rgba(10,14,22,0) 30%,rgba(10,14,22,.55) 62%,rgba(10,14,22,.97) 82%)}
+.teams{position:relative;height:430px;margin-top:40px}
+.tn{position:absolute;font-family:Cond;font-weight:800;font-size:150px;line-height:.85;text-transform:uppercase;letter-spacing:-2px}
+.vsd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;background:#0a0e16;border:6px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:Cond;font-weight:800;font-size:64px;color:var(--gold)}
+.hook{font-family:Cond;font-weight:800;font-size:112px;line-height:.9;text-transform:uppercase}
+.hook em{font-style:normal;color:var(--gold)}
+.chips{display:flex;gap:12px;flex-wrap:wrap}
+.chip{padding:12px 22px;border-radius:14px;background:rgba(19,26,38,.9);border:1px solid var(--line);font-size:26px;font-weight:600}
+.chip b{font-family:Cond;font-size:32px;color:var(--gold);margin-right:6px}
+</style></head><body><div class="post">
+<div class="half h"></div><div class="half a"></div><div class="stripes"></div><div class="shade"></div>
+<div class="top"><img class="wm" src="../brand/wordmark-ball-dark.svg" style="filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))"><span class="tag">Free breakdown</span></div>
+<div class="teams">
+  <div class="tn" style="left:0;top:20px;color:var(--home-ink)">North<br>City</div>
+  <div class="tn" style="right:0;bottom:10px;text-align:right;color:var(--away-ink)">River<br>side</div>
+  <div class="vsd">VS</div>
+</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:22px">
+  <div class="kicker">Sample League · Sat 1:30 PM MT</div>
+  <div class="hook">24 shots <em>projected.</em><br>One side takes 15.</div>
+  <div class="chips"><span class="chip"><b>2–1</b>predicted</span><span class="chip"><b>10.1</b>corners</span><span class="chip"><b>71%</b>top lean</span></div>
+</div>
+<div class="foot" style="margin-top:0"><span style="font-family:Cond;font-weight:700;font-size:28px;letter-spacing:2px;color:var(--gold)">SWIPE FOR THE NUMBERS →</span><span class="age">21+</span></div>
+</div></body></html>

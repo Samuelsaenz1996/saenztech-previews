@@ -1,0 +1,29 @@
+/* GoalMetrix social — 1080x1350, "Midnight Gold" (matches goalmetrix.app dark theme) */
+@font-face{font-family:Barlow;font-weight:400;src:url(fonts/barlow-latin-400-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:500;src:url(fonts/barlow-latin-500-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-latin-600-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:700;src:url(fonts/barlow-latin-700-normal.woff2)}
+@font-face{font-family:Cond;font-weight:600;src:url(fonts/barlow-condensed-latin-600-normal.woff2)}
+@font-face{font-family:Cond;font-weight:700;src:url(fonts/barlow-condensed-latin-700-normal.woff2)}
+@font-face{font-family:Cond;font-weight:800;src:url(fonts/barlow-condensed-latin-800-normal.woff2)}
+:root{--chalk:#0a0e16;--paper:#131a26;--line:#243044;--ink:#eef2f8;--soft:#96a3b8;--gold:#f2b33d;--gold-soft:#2a2414;--green:#45d996;--sky:#5cc8ff;--loss:#ff8a76}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1350px;overflow:hidden}
+body{font-family:Barlow,sans-serif;background:var(--chalk);color:var(--ink)}
+.post{position:relative;width:1080px;height:1350px;padding:72px 80px;display:flex;flex-direction:column;gap:36px;overflow:hidden;isolation:isolate}
+.wm{height:44px;display:block}
+.top{display:flex;align-items:center;justify-content:space-between}
+.tag{padding:10px 20px;border-radius:999px;background:var(--gold);color:#0a0e16;font-family:Cond;font-weight:800;font-size:26px;letter-spacing:2px;text-transform:uppercase}
+.tag.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.kicker{font-family:Cond;font-weight:700;font-size:28px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+h1{margin:0;font-family:Cond;font-weight:800;font-size:120px;line-height:.92;letter-spacing:-1px;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--gold)}
+.meta{font-size:28px;color:var(--soft);font-weight:500}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:32px 36px}
+.num{font-family:Cond;font-weight:800;letter-spacing:-1px;line-height:1}
+.bar{height:14px;border-radius:7px;background:#1d2636;overflow:hidden;display:flex}
+.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:24px;color:var(--soft)}
+.foot b{color:var(--ink);font-family:Cond;font-size:34px;letter-spacing:1px}
+.age{padding:6px 12px;border:1.5px solid var(--soft);border-radius:8px;font-weight:700;font-size:20px;color:var(--soft)}
+.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.shade{position:absolute;inset:0;z-index:-1}

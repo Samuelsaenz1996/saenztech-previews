@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<style>
+html,body{width:1080px;height:1920px}
+:root{--home:#6CABDD;--home-ink:#0a0e16;--away:#DA291C;--away-ink:#ffffff}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0a0e16}
+.side{position:absolute;top:0;height:900px;width:1080px;display:flex;align-items:center;padding:0 90px;font-family:Cond;font-weight:800;font-size:170px;line-height:.85;text-transform:uppercase}
+#h{background:var(--home);color:var(--home-ink);clip-path:polygon(0 0,100% 0,100% 55%,0 100%)}
+#a{top:520px;background:var(--away);color:var(--away-ink);justify-content:flex-end;text-align:right;clip-path:polygon(0 45%,100% 0,100% 100%,0 100%);height:520px;padding-top:120px}
+#vs{position:absolute;left:465px;top:600px;width:150px;height:150px;border-radius:50%;background:#0a0e16;border:6px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:Cond;font-weight:800;font-size:64px}
+.wm{position:absolute;left:80px;top:90px;height:56px;z-index:5;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}
+#stats{position:absolute;left:80px;right:80px;top:1100px;display:flex;flex-direction:column;gap:40px}
+.st .lbl{display:flex;justify-content:space-between;align-items:flex-end;color:#eef2f8}
+.st b{font-family:Cond;font-weight:800;font-size:96px;line-height:.9}
+.st span{font-family:Cond;font-weight:700;font-size:38px;letter-spacing:5px;color:#96a3b8;padding-bottom:10px}
+.bars{display:flex;gap:8px;height:36px;margin-top:12px}.bars i{display:block;height:100%;border-radius:10px}
+#end{position:absolute;inset:0;background:#0a0e16;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;text-align:center}
+#end h1{font-size:150px}
+#ring{width:340px;height:340px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+#ring i{width:280px;height:280px;border-radius:50%;background:#0a0e16;display:flex;align-items:center;justify-content:center;font-family:Cond;font-weight:800;font-size:120px;font-style:normal;color:#eef2f8}
+.cap{font-family:Cond;font-weight:800;font-size:64px;text-transform:uppercase;color:#eef2f8}
+.sub2{font-size:40px;color:#96a3b8}
+</style></head><body><div class="stage">
+<img class="wm" src="../brand/wordmark-ball-dark.svg">
+<div class="side" id="h">North<br>City</div><div class="side" id="a">River<br>side</div><div id="vs">VS</div>
+<div id="stats">
+ <div class="st" data-h="15.2" data-a="8.9"><div class="lbl"><b class="nh">0</b><span>SHOTS</span><b class="na">0</b></div><div class="bars"><i style="background:var(--home)"></i><i style="background:var(--away)"></i></div></div>
+ <div class="st" data-h="5.4" data-a="3.0"><div class="lbl"><b class="nh">0</b><span>ON TARGET</span><b class="na">0</b></div><div class="bars"><i style="background:var(--home)"></i><i style="background:var(--away)"></i></div></div>
+ <div class="st" data-h="6.1" data-a="4.0"><div class="lbl"><b class="nh">0</b><span>CORNERS</span><b class="na">0</b></div><div class="bars"><i style="background:var(--home)"></i><i style="background:var(--away)"></i></div></div>
+</div>
+<div id="end"><div class="kicker" style="font-size:40px">Top stat lean</div><div id="ring"><i>0%</i></div><div class="cap">Over 8.5 total corners</div><div class="sub2">Full breakdown free today · goalmetrix.app · 21+</div></div>
+</div>
+<script>
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);
+const seg=(t,a,b)=>ease((t-a)/(b-a));
+function setT(t){ // seconds, 0..10
+  const h=document.getElementById('h'),a=document.getElementById('a'),vs=document.getElementById('vs');
+  h.style.transform=`translateX(${(1-seg(t,0,.6))*-1100}px)`;
+  a.style.transform=`translateX(${(1-seg(t,.2,.8))*1100}px)`;
+  const s=seg(t,.7,1.1);vs.style.transform=`scale(${s})`;vs.style.opacity=s;
+  document.querySelectorAll('.st').forEach((el,i)=>{
+    const p=seg(t,1.4+i*.9,2.6+i*.9);el.style.opacity=seg(t,1.2+i*.9,1.6+i*.9);
+    const H=+el.dataset.h,A=+el.dataset.a,d=String(H).includes('.')?1:0;
+    el.querySelector('.nh').textContent=(H*p).toFixed(1);el.querySelector('.na').textContent=(A*p).toFixed(1);
+    const [bh,ba]=el.querySelectorAll('.bars i');bh.style.width=(H/(H+A)*100*p)+'%';ba.style.width=(A/(H+A)*100*p)+'%';
+  });
+  const e=document.getElementById('end');const eo=seg(t,5.6,6.1);e.style.opacity=eo;e.style.display=eo>0?'flex':'none';
+  const r=seg(t,6.2,7.6)*71;document.getElementById('ring').style.background=`conic-gradient(#f2b33d ${r}%,#1d2636 0)`;
+  document.querySelector('#ring i').textContent=Math.round(r)+'%';
+}
+setT(0);
+</script></body></html>
