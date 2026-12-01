@@ -68,6 +68,47 @@ body{padding:0!important;overflow:hidden;height:100dvh;touch-action:manipulation
 .k .rswitch .rs-txt small{font:400 16px/1.45 "Space Grotesk",sans-serif;text-transform:none;letter-spacing:0}
 .linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;font:600 19px "Space Grotesk",sans-serif;cursor:pointer;padding:8px 0;justify-self:start}
 .progress{display:flex;gap:8px}.progress i{width:44px;height:8px;background:var(--line)}.progress i.on{background:var(--red)}
+@media(max-width:600px){
+.k-top{gap:10px;padding:10px 14px}
+.k-top img{height:40px}
+.k-top b{font-size:17px}
+.k-wait{font-size:13px;padding:6px 10px;gap:6px;white-space:nowrap}
+.k-top .lang button{min-height:40px;padding:0 10px;font-size:14px}
+.k-main{padding:18px 16px;align-content:start}
+.k-main h1{font-size:30px;margin-bottom:6px}
+.k-main .lead{font-size:17px;margin-bottom:16px}
+.k .btn{min-height:58px;font-size:17px;padding:0 18px}
+.k input{min-height:60px;font-size:22px}
+.k-bot{padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:10px}
+.k-bot .btn{flex:1}
+.k-bot>span:empty{display:none}
+.welcome{align-content:center}
+.welcome img{width:min(190px,52vw)}
+.welcome .btn{min-height:68px;font-size:22px;padding:0 24px;width:100%}
+.welcome h1{margin-top:12px!important}
+.k-bot .muted{font-size:13px}
+.k-bot.w{flex-direction:column;gap:4px;text-align:center}
+.pad{gap:8px;max-width:none}
+.pad button{min-height:58px;font-size:26px;border-radius:14px}
+.pad button.fn{font-size:15px}
+.phone-row{gap:14px}
+.pdisp{font-size:30px;margin:4px 0 8px}
+.k .fine{font-size:13px}
+.linkbtn{font-size:15px}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile-b{min-height:104px;padding:14px;font-size:14px}
+.tile-b b{font-size:18px}
+.k .wb{padding:18px}
+.k .wb-hi{font-size:28px}
+.k .wb-sub{font-size:16px}
+.k .rswitch .rs-txt b{font-size:17px}
+.k .rswitch .rs-txt small{font-size:13px}
+.done-num{font-size:96px}
+.progress i{width:32px;height:6px}
+.k .err{font-size:16px}
+}
+@media(max-width:600px){.k .wb .punch{gap:4px}.k .wb .punch b{font-size:12px}.k .wb .punch b.free{font-size:7px;letter-spacing:-.02em}.welcome .punch{max-width:300px!important;gap:8px}}
+@media(max-width:430px){.k-top b{display:none}.k-wait{margin-left:auto}}
 </style>
 
 <div class="k">
@@ -103,10 +144,10 @@ function draw(){
       <h1 style="margin-top:20px">${L('Walk-in? Check in here.','¿Sin cita? Regístrate aquí.')}</h1>
       <p class="lead">${q.open ? L(`<b>${q.waiting}</b> ahead · about <b>${q.est_wait_min} min</b>`,`<b>${q.waiting}</b> antes que tú · unos <b>${q.est_wait_min} min</b>`) : L("We're closed right now.",'Estamos cerrados ahora.')}</p>
       <button class="btn primary" id="go" ${q.open?'':'disabled style="opacity:.4"'}>${L('Tap to start','Toca para empezar')}</button>`;
-    bot.innerHTML = `<span class="muted">${L('Cash only · Se habla español','Solo efectivo · We speak English')}</span><span class="muted">${L('Have an appointment? Let your barber know you\'re here.','¿Tienes cita? Avísale a tu barbero que llegaste.')}</span>`;
+    bot.className = 'k-bot w'; bot.innerHTML = `<span class="muted">${L('Cash only · Se habla español','Solo efectivo · We speak English')}</span><span class="muted">${L('Have an appointment? Let your barber know you\'re here.','¿Tienes cita? Avísale a tu barbero que llegaste.')}</span>`;
     return;
   }
-  screen.className = 'k-main';
+  screen.className = 'k-main'; bot.className = 'k-bot';
   const back = `<button class="btn ghost" id="back">${L('← Back','← Atrás')}</button>`;
   const next = (label, id) => `<button class="btn primary" id="${id || 'next'}">${label || L('Next →','Siguiente →')}</button>`;
   const err = K.err ? `<p class="err">${esc(K.err)}</p>` : '';
