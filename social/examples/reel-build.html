@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<style>
+html,body{width:1080px;height:1920px}
+.stage{position:relative;width:1080px;height:1920px;background:#07111F;overflow:hidden;padding:110px 84px;display:flex;flex-direction:column;gap:46px}
+.hook{font-family:SG;font-weight:700;font-size:96px;line-height:1;letter-spacing:-3px}.hook em{font-style:normal;color:#F2B33D}
+.phone{position:relative;align-self:center;width:560px;height:1100px;border:16px solid #1B2433;border-radius:70px;background:#0D1726;overflow:hidden}
+.blk{position:absolute;left:28px;right:28px;border-radius:16px;background:#1A2638}
+.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.lbl{position:absolute;left:50%;transform:translateX(-50%);bottom:40px;padding:14px 26px;border-radius:999px;background:#F2B33D;color:#0B1626;font-weight:700;font-size:28px;white-space:nowrap}
+.end{position:absolute;inset:0;background:#F2B33D;color:#0B1626;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center;padding:80px}
+.end h2{margin:0;font-family:SG;font-size:120px;line-height:1;letter-spacing:-4px}
+.end p{margin:0;font-size:42px;font-weight:600}
+.end .u{padding:22px 44px;border-radius:999px;background:#07111F;color:#fff;font-weight:700;font-size:40px}
+</style></head><body><div class="stage">
+<div class="brand"><span>saenz<b>tech</b></span><i></i></div>
+<div class="hook">From blank page <em>to open for business.</em></div>
+<div class="phone" id="ph">
+ <div class="blk" id="b1" style="top:40px;height:70px"></div>
+ <div class="blk" id="b2" style="top:140px;height:420px"></div>
+ <div class="blk" id="b3" style="top:590px;height:60px;right:240px"></div>
+ <div class="blk" id="b4" style="top:670px;height:60px;right:120px"></div>
+ <div class="blk" id="b5" style="top:770px;height:90px;right:300px;background:#F2B33D"></div>
+ <img class="shot" id="shot" src="../assets/sabor-mobile.webp">
+ <div class="lbl" id="lbl">Live: Sabor de Mi Tierra</div>
+</div>
+<div class="end" id="end"><h2>Your site could be next.</h2><p>Custom websites · No templates · Hablamos español</p><div class="u">saenz-tech.com</div></div>
+</div>
+<script>
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);const seg=(t,a,b)=>ease((t-a)/(b-a));
+function setT(t){
+  ['b1','b2','b3','b4','b5'].forEach((id,i)=>{const p=seg(t,.6+i*.35,1.1+i*.35);const e=document.getElementById(id);e.style.opacity=p;e.style.transform=`translateY(${(1-p)*40}px)`});
+  const s=seg(t,3.2,4.2);const sh=document.getElementById('shot');sh.style.opacity=s;sh.style.transform=`scale(${1.08-.08*s})`;
+  const l=seg(t,4.4,4.8);document.getElementById('lbl').style.opacity=l;
+  const e=seg(t,7.0,7.5);const en=document.getElementById('end');en.style.opacity=e;en.style.display=e>0?'flex':'none';
+}
+setT(0);
+</script></body></html>
