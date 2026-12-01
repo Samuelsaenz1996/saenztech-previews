@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css"><script src="../../../shared/fig.js"></script>
+<!-- Matchday FC "Ref Cam": tonight's referee as a trading card (1080x1350 feed post or Story).
+     DATA from match.referee in data/<day>.json — real name + real per-game numbers vs league. Only post when match.referee exists.
+     The jokes are about the NUMBERS ("pockets: full"), never about the person. The stick ref is our archetype, not a likeness. -->
+<style>
+html,body{width:1080px;height:1350px;margin:0}
+.p{position:relative;width:1080px;height:1350px;overflow:hidden;background:radial-gradient(90% 60% at 50% 40%,#1b2b44 0,#0a0e16 75%)}
+.k{position:absolute;left:70px;top:64px;font-family:Cond;font-weight:700;font-size:30px;letter-spacing:8px;color:#f2b33d}
+h1{position:absolute;left:70px;top:100px;margin:0;font-family:Cond;font-weight:800;font-size:118px;line-height:.86;color:#eef2f8;text-transform:uppercase}
+.wm{position:absolute;right:70px;top:66px;height:38px}
+.card{position:absolute;left:190px;top:340px;width:700px;height:860px;border-radius:34px;background:linear-gradient(160deg,#f7d64a,#d9a514 55%,#f2b33d);padding:16px;transform:rotate(-2.5deg);box-shadow:0 40px 80px rgba(0,0,0,.55)}
+.in{position:relative;width:100%;height:100%;border-radius:22px;background:#0f1726;overflow:hidden}
+.art{height:280px;background:repeating-linear-gradient(90deg,#1f6b3a 0 60px,#1c6235 60px 120px);position:relative}
+.rar{position:absolute;left:18px;top:16px;background:#0a0e16;color:#f2b33d;font-family:Cond;font-weight:800;font-size:26px;letter-spacing:3px;padding:6px 14px;border-radius:10px}
+.nm{padding:18px 30px 6px;font-family:Cond;font-weight:800;font-size:62px;color:#eef2f8;text-transform:uppercase;line-height:.95}
+.sub{padding:0 30px;font-family:Barlow;font-size:24px;color:#96a3b8}
+.rows{padding:14px 30px 0}
+.r{display:grid;grid-template-columns:1fr 120px 120px;align-items:baseline;padding:11px 0;border-bottom:1px solid #22304a;font-family:Cond;text-transform:uppercase}
+.r .l{font-weight:700;font-size:30px;color:#cfd8e6;letter-spacing:1px}
+.r .h{font-weight:800;font-size:48px;color:#f2b33d;text-align:right}
+.r .g{font-weight:600;font-size:28px;color:#6f7d95;text-align:right}
+.r.hd{border:0;padding:0}.r.hd span{font-size:20px;color:#6f7d95;font-weight:700;letter-spacing:2px;text-align:right}
+.pw{position:absolute;left:30px;right:30px;bottom:22px;font-family:Barlow;font-weight:700;font-size:26px;color:#eef2f8}
+.pw b{color:#f2b33d}
+.ft{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-family:Cond;font-weight:700;font-size:28px;letter-spacing:3px;color:#96a3b8;text-transform:uppercase}
+</style></head><body><div class="p">
+<div class="k">MATCHDAY FC · REF CAM</div><h1>Tonight's<br>referee card</h1><img class="wm" src="../brand/wordmark-ball-dark.svg">
+<div class="card"><div class="in">
+ <div class="art"><svg id="art" width="668" height="280"></svg><div class="rar" id="rar">CARD COLLECTOR</div></div>
+ <div class="nm" id="nm">Referee Name</div><div class="sub" id="sub">North City vs Riverside · 31 games in our data</div>
+ <div class="rows" id="rows"></div>
+ <div class="pw" id="pw"></div>
+</div></div>
+<div class="ft">Real numbers · goalmetrix.app · 21+</div>
+</div><script>
+// DATA (sample) — replace with match.referee + match label from data/<day>.json
+const REF={name:"Referee Name",games:31,perGame:[{stat:"yellow_cards",here:5.2,league:4.3},{stat:"fouls",here:26.4,league:23.1},{stat:"penalties",here:.38,league:.27},{stat:"red_cards",here:.19,league:.12}],homeCardShare:{here:.44,league:.47}};
+const MATCH="North City vs Riverside";
+const LBL={yellow_cards:"Yellow cards",fouls:"Fouls",penalties:"Penalties",red_cards:"Red cards",goals:"Goals"};
+const fmt=(k,x)=>k==="fouls"||k==="yellow_cards"||k==="goals"?x.toFixed(1):x.toFixed(2);
+document.getElementById('nm').textContent=REF.name;
+document.getElementById('sub').textContent=`${MATCH} · ${REF.games} games in our data`;
+document.getElementById('rows').innerHTML=`<div class="r hd"><span></span><span>Theirs</span><span>League</span></div>`+REF.perGame.slice(0,3).map(r=>`<div class="r"><span class="l">${LBL[r.stat]}</span><span class="h">${fmt(r.stat,r.here)}</span><span class="g">${fmt(r.stat,r.league)}</span></div>`).join('');
+// Rarity + power line come from the numbers (playful, factual)
+const yc=REF.perGame.find(r=>r.stat==="yellow_cards");const d=yc?yc.here/yc.league:1;
+document.getElementById('rar').textContent=d>1.12?"CARD COLLECTOR":d<.88?"LETS IT FLOW":"BY THE BOOK";
+document.getElementById('pw').innerHTML=d>1.12?`Special move: <b>pockets full.</b> ${Math.round((d-1)*100)}% more yellows than the league average.`:d<.88?`Special move: <b>play on.</b> ${Math.round((1-d)*100)}% fewer yellows than the league average.`:`Special move: <b>exactly average.</b> Right on the league's card rate.`;
+// stick ref art: arm up with a fan of yellow cards
+let s=fig(420,268,'#10141B',{s:1.0,whistle:true,a1:170,a2:30,mouth:.3});
+for(let i=0;i<5;i++)s+=`<rect x="${432+i*16}" y="${4-i*4}" width="40" height="56" rx="6" fill="#f5d000" stroke="#0a0e16" stroke-width="2" transform="rotate(${-20+i*12} ${452+i*16} 56)"/>`;
+document.getElementById('art').innerHTML=s;
+</script></body></html>

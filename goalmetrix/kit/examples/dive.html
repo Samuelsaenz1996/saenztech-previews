@@ -19,7 +19,7 @@ svg#w{position:absolute;left:0;top:0;width:1080px;height:1920px}
 .yc{position:absolute;top:0;width:120px;height:170px;border-radius:14px;background:#f5d000;box-shadow:0 10px 24px rgba(0,0,0,.45);opacity:0}
 #big{position:absolute;left:80px;top:1000px;font-family:Cond;font-weight:800;font-size:200px;line-height:.8;color:#f5d000}
 #big small{font-size:56px;color:#eef2f8;letter-spacing:2px;margin-left:16px}
-#ask{position:absolute;left:80px;right:80px;top:1180px;font-family:Barlow;font-weight:800;font-size:46px;color:#eef2f8}
+#ask{position:absolute;left:80px;right:80px;top:1200px;font-family:Barlow;font-weight:800;font-size:46px;color:#eef2f8}
 #end{position:absolute;inset:0;background:#0a0e16;display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center}
 #end .k{font-family:Cond;font-weight:700;font-size:40px;letter-spacing:8px;color:var(--gold)}
 #end h1{font-family:Cond;font-weight:800;font-size:130px;line-height:.9;color:#eef2f8;text-transform:uppercase;margin:0}
@@ -32,12 +32,12 @@ svg#w{position:absolute;left:0;top:0;width:1080px;height:1920px}
 <div id="hud">Contact detected: <b id="ct">0.0%</b></div>
 <div class="bub" id="b1" style="left:60px;top:820px">REF!!! ARE YOU SERIOUS?! 🧣</div>
 <div class="bub" id="b2" style="right:30px;top:840px">I didn't even touch him 🤷</div>
-<div id="stats"><div class="t"><span>Tonight's projected cards</span>The ref is going<br>to be busy.</div><div id="cards"></div><div id="big"><b id="cv">0.0</b><small>CARDS</small></div><div id="ask">Who gets booked first? 👇</div></div>
+<div id="stats"><div class="t"><span>Tonight's projected cards</span>The ref is going<br>to be busy.</div><div id="cards"></div><div id="big"><b id="cv">0.0</b><small>CARDS</small></div><div id="fl" style="position:absolute;left:80px;top:1120px;font-family:Cond;font-weight:800;font-size:54px;color:#eef2f8;text-transform:uppercase"><b id="fv" style="color:#f2b33d">0.0</b> fouls projected</div><div id="ask">Who gets booked first? 👇</div></div>
 <div id="end"><img src="../brand/wordmark-ball-dark.svg" style="height:56px"><div class="k">Matchday FC · Starring Dramático</div><h1>Real numbers.<br>Fake tears.</h1><div class="s">Shots, corners, cards for every big match. Free.</div><div class="cta">Follow for Saturday's episode</div><div class="s" style="font-size:28px">goalmetrix.app · Stats, not advice · 21+</div></div>
 </div>
 <script>
 // DATA — fill from goalmetrix/data/<day>.json (cards = projected total yellow cards for the match)
-const HOME='#F4F4F4', HOME_INK='#C9A227', AWAY='#6A2C91', CARDS=4.6;
+const HOME='#F4F4F4', HOME_INK='#C9A227', AWAY='#6A2C91', CARDS=4.6, FOULS=24.3; // FOULS = match.fouls.total (omit line if missing)
 const G=1180, ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3), lin=t=>t<0?0:t>1?1:t;
 const seg=(t,a,b)=>ease((t-a)/(b-a)), lseg=(t,a,b)=>lin((t-a)/(b-a)), L=(a,b,p)=>a+(b-a)*p, $=id=>document.getElementById(id);
 const CAP=[[0,'Starring:<br><em>Dramático</em>'],[2.0,'Gravity:<br><em>optional</em>'],[4.6,'The ref<br><em>bought it.</em>']];
@@ -76,7 +76,8 @@ function setT(t){
   const so=seg(t,6.6,6.9);$('stats').style.opacity=so;
   let ch='';const n=Math.ceil(CARDS);for(let i=0;i<n;i++){const a=7.0+i*.35,p=seg(t,a,a+.3),part=(i===n-1&&CARDS%1)?CARDS%1:1;ch+=`<div class="yc" style="left:${i*150}px;opacity:${p};transform:translateY(${(1-p)*-200}px) rotate(${(i%2?6:-6)+(1-p)*40}deg);clip-path:inset(0 ${(1-part)*100}% 0 0)"></div>`}
   $('cards').innerHTML=ch;$('cv').textContent=(CARDS*seg(t,7.0,7.0+n*.35)).toFixed(1);
-  $('ask').style.opacity=seg(t,9.0,9.3);
+  $('fl').style.display=typeof FOULS==='number'?'block':'none';$('fl').style.opacity=seg(t,8.6,8.9);$('fv').textContent=(FOULS*seg(t,8.6,9.4)).toFixed(1);
+  $('ask').style.opacity=seg(t,9.4,9.7);
   const e=$('end'),eo=seg(t,10.2,10.6);e.style.opacity=eo;e.style.display=eo>0?'flex':'none';
 }
 setT(0);

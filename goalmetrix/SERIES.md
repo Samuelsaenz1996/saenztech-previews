@@ -19,14 +19,14 @@ Fans already argue about these every weekend, so the bit hooks them and the stat
 
 | Bit | Triggered by (data) | Animation |
 |---|---|---|
-| **The Dive** (examples/dive.html) | high projected cards / fouls | Dramático's triple spin and tears, the ref books the innocent defender, then the cards count up |
+| **The Dive** (examples/dive.html) | high `match.cards` / `match.fouls.total` | Dramático's triple spin and tears, the ref books the innocent defender, then the cards count up |
 | **Parking the Bus** | a team projected for very low shots | A literal bus drives onto the pitch and parks in front of the goal; the shots bar barely moves |
 | **Corner Machine** | high projected corners | Nico takes corner after corner, each flag ticks up, Gus gets dizzy |
 | **VAR Checking…** | a tight predicted score | A loading bar takes forever, Uncle Ray ages, then the predicted score appears |
 | **Group Chat** | any big derby | A fake group chat of stick fans arguing (fake names), then the model's numbers end the argument |
 | **Shooting Gallery** | very high projected shots on one side | A carnival duck-shooting game where the keeper is the duck; the shots counter runs |
 | **Bottle It?** | a heavy favorite whose stats are closer than expected | A cork pops; "the numbers say it's tighter than you think" |
-| **Ref Cam** | referee stats (cards per game vs league), once the data has them | The ref's "season stats" trading card flips over |
+| **Ref Cam** (examples/refcam.html) | `match.referee` in the data (only when the ref is named and has enough games) | Tonight's referee as a trading card: real name and real per-game numbers vs the league. Its rarity (Card Collector / Lets It Flow / By the Book) and its "special move" line are computed from the numbers. Jokes stay on the numbers, never the person |
 | **Ray's Gut vs The Model** | weekly | Ray's wild score vs the model's; the season scoreboard uses honest receipts |
 
 ## Recurring segments (rotate)
@@ -46,3 +46,6 @@ Fans already argue about these every weekend, so the bit hooks them and the stat
 |---|---|---|---|---|---|
 | 1 | (template) | sample: white vs purple | The Dive | — | examples/dive.html |
 | 0 | (template) | North City vs Riverside (sample) | Shot / corner / save | — | examples/stick-reel.html |
+
+## Data fields for bits (data/<day>.json)
+Each match has `shots`, `shotsOnTarget`, `corners` and `fouls` (each with home/away/total), `cards`, `predicted`, `xg`, `win`, `btts`, `over25`, `leans`, and `referee` (name, games, perGame[{stat, here, league}], penaltyGames, homeCardShare). Results include real `fouls`.
