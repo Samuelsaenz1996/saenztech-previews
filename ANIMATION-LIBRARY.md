@@ -3,6 +3,8 @@
 Every animated post is an HTML page that defines `setT(seconds)`; `reel.py` turns it into a 1080x1920 MP4.
 Why these work: a skit wins when the viewer sees their own problem in it ("painfully accurate"). A Reel that loops makes the viewer watch it twice, and both watches count as signals.
 Rules:
+- **Realism (TradeDeck):** phone screens must copy the real app (repo Samuelsaenz1996/TradeDeck: index.html #formCard and #quoteDoc, api/q/[token].js for the customer page). Never invent features: no deposits or push notifications unless the app has them.
+- **Humor:** one relatable joke per skit (11:47 PM texts, "the roof", the hat flying off, the keeper face-plant). Laugh at the situation, never at a customer, club or player.
 - 8–13 s.
 - Hook text in the first second.
 - Something moves every 1–2 s.
@@ -17,14 +19,15 @@ Both templates use one `fig(x, color, {run, kick, jump, rot, face, hat, phone, l
 ## GoalMetrix (`goalmetrix/kit/examples/`)
 | Template | Story | Data it shows |
 |---|---|---|
-| **stick-reel.html** | Striker shoots and scores → corner kick headed in → shot saved by a diving keeper → predicted score end card | Projected shots, corners and shots on target per team, using real team colors |
+| **stick-reel.html** | "Keeper guessed. The model didn't." Striker scores, keeper face-plants 🤦, the crowd (team colors) jumps, knee slide. Corner headed in 🤯. Shot saved, striker grabs his head 😤. Ends on the predicted score. Caption numbers must come from the day's data | Projected shots, corners and shots on target per team, using real team colors |
 | v2-reel.html | Team-color split screen, stat bars race | Shots, on target, corners, top lean ring |
 | *Ideas to build next* | "Stat duel": two stick strikers take turns shooting; each goal adds a shot to their bar. "Corner machine": the corner count ticks up flag by flag. "Card count": the ref shows yellow cards that stack up. "Penalty shootout poll": 5 kicks, viewers guess the winner in comments. "Receipts replay": yesterday's leans tick ✓ or ✗ one by one (real results only). | |
 
 ## MyTradeDeck (`tradedeck/examples/`)
 | Template | Story |
 |---|---|
-| **stick-story.html** | Homeowner asks for a quote → Contractor A texts a messy notes-app quote → "NO THANKS" stamp → Contractor B sends a clean MyTradeDeck quote → "ACCEPTED ✓" → end card |
+| **napkin-skit.html** (preferred) | "Don't send the napkin." Mike texts at 11:47 PM ("roof = 12k ish", a napkin photo, "What's included?" → "the roof"), Maria 🙅‍♀️, his hat flies off. Contractor B uses the REAL app screens: the What's the job? card, Roofing chip, Job description, Generate quote → Drafting…, the quote with Email/Text/Share link, the share sheet, the real share text, then the customer quote page → type name → Accept quote → ✓ Accepted, and the My Quotes "Accepted" status. Mike peeks: "wait… what app is that? 👀" (16.5 s) |
+| stick-story.html (older) | Homeowner asks for a quote → Contractor A texts a messy notes-app quote → "NO THANKS" stamp → Contractor B sends a clean MyTradeDeck quote → "ACCEPTED ✓" → end card |
 | reel-quote.html | A quote builds itself line by line, then the total counts up |
 | *Ideas to build next* | "The 10 PM quote": a tired contractor writing quotes at night vs one done on site. "Ghosted": the follow-up text never sent vs an automatic follow-up that gets a reply. "Deposit chase": "I'll pay you Friday…" vs a card deposit paid instantly. "Spanish customer": a homeowner who speaks Spanish gets a quote in Spanish → handshake. "Change order": the customer adds work, and the quote updates on the spot. |
 

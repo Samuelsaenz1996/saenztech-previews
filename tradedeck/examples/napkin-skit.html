@@ -1,0 +1,247 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<!-- "The Napkin Quote" — MyTradeDeck skit Reel (16 s, 1080x1920).
+     Phone screens copy the REAL app: the "What's the job?" card (trade chips, Job description, Generate quote),
+     the quote document action bar (Email · Text · Share link), and the customer link page (api/q: colour rule,
+     "What's included", Total, "Accept this quote" panel -> "✓ Accepted").
+     Swap trade / names / items / language per post. Prices: plausible, labelled "Example job". Text in y 280–1250. -->
+<style>
+html,body{width:1080px;height:1920px}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+.brand{position:absolute;left:84px;top:290px;z-index:5}
+#cap{position:absolute;left:84px;right:84px;top:356px;font-weight:700;font-size:56px;line-height:1.04;letter-spacing:-.03em;z-index:5}
+#cap em{font-style:normal;color:var(--accent)}
+svg#world{position:absolute;inset:0;width:1080px;height:1920px}
+.emo{position:absolute;font-size:64px;opacity:0;transform-origin:center bottom}
+.bub{position:absolute;background:#fff;border:3px solid var(--ink);border-radius:26px;padding:14px 22px;font-weight:600;font-size:30px;line-height:1.2;opacity:0;max-width:330px;z-index:6}
+/* phone */
+#phone{position:absolute;left:255px;top:520px;width:570px;height:730px;border-radius:64px;background:#10141B;padding:16px;box-shadow:0 40px 90px rgba(16,20,27,.28);opacity:0;z-index:4}
+#phone .notch{position:absolute;left:50%;top:26px;width:120px;height:30px;margin-left:-60px;border-radius:20px;background:#10141B;z-index:3}
+#screen{position:relative;width:538px;height:698px;border-radius:50px;overflow:hidden;background:#fff}
+.scr{position:absolute;left:0;top:0;width:300px;height:389px;transform:scale(1.7933);transform-origin:0 0;opacity:0;overflow:hidden;font-family:Inter,sans-serif;background:#fff}
+#owner{position:absolute;top:488px;left:0;right:0;text-align:center;font-weight:700;font-size:22px;letter-spacing:3px;text-transform:uppercase;color:var(--soft);opacity:0;z-index:5}
+/* iMessage-ish */
+.mhd{height:58px;padding-top:20px;text-align:center;border-bottom:1px solid #eee;background:#f7f7f8}
+.mhd .av{width:22px;height:22px;border-radius:50%;margin:0 auto 2px;background:#a7adb8;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.mhd .nm{font-size:10px;font-weight:600}
+.thread{padding:8px 10px;display:flex;flex-direction:column;gap:5px}
+.ts{font-size:8px;color:#8e8e93;text-align:center;margin:3px 0}
+.m{max-width:200px;padding:6px 10px;border-radius:15px;font-size:11.5px;line-height:1.3;opacity:0}
+.in{background:#e9e9eb;color:#111;align-self:flex-start}
+.out{background:#0a84ff;color:#fff;align-self:flex-end}
+.napkin{width:150px;height:105px;background:#fbf8ef;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.2);transform:rotate(-4deg);padding:8px;font-family:Mono;font-size:9px;color:#36302a;line-height:1.35;position:relative}
+.napkin:after{content:'';position:absolute;right:10px;bottom:8px;width:34px;height:34px;border-radius:50%;border:4px solid rgba(120,80,30,.18)}
+.read{font-size:8px;color:#8e8e93;align-self:flex-end;opacity:0}
+/* app */
+.app{background:#F6F7F9;height:100%;padding:34px 12px 12px}
+.card{background:#fff;border:1px solid #E2E6EC;border-radius:10px;padding:12px}
+.ct{display:flex;gap:6px;align-items:center;font-weight:600;font-size:12.5px}
+.ct .n{width:17px;height:17px;border-radius:50%;background:#10141B;color:#fff;font-size:9px;display:grid;place-items:center}
+.cs{font-size:9px;color:#838B99;margin:4px 0 10px}
+.lbl{font-size:8.5px;font-weight:600;color:#454C58;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.chip{font-size:8.5px;padding:4px 7px;border:1px solid #E2E6EC;border-radius:6px;color:#454C58;background:#fff}
+.chip.on{border-color:#2A5BD7;background:#E9EFFC;color:#1B3E9B;font-weight:600}
+.ta{border:1px solid #E2E6EC;border-radius:6px;min-height:62px;padding:7px;font-size:9.5px;line-height:1.45;color:#10141B}
+.caret{display:inline-block;width:1px;height:10px;background:#2A5BD7;vertical-align:-1px}
+.tog{display:flex;border:1px solid #E2E6EC;border-radius:6px;overflow:hidden;margin-top:10px}
+.tog span{flex:1;text-align:center;font-size:8.5px;padding:5px 0;color:#454C58}.tog .on{background:#10141B;color:#fff}
+.gen{margin-top:12px;background:#2A5BD7;color:#fff;border-radius:7px;text-align:center;font-weight:600;font-size:11px;padding:9px}
+.spin{display:inline-block;width:9px;height:9px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;vertical-align:-1px;margin-right:5px}
+/* quote doc in app */
+.bar{display:flex;gap:5px;margin-bottom:8px}.bar span{flex:1;text-align:center;font-size:8.5px;font-weight:600;border:1px solid #E2E6EC;background:#fff;border-radius:6px;padding:5px 0}
+.bar .hl{border-color:#2A5BD7;color:#2A5BD7}
+.doc{background:#fff;border:1px solid #E2E6EC;border-radius:10px;padding:12px;position:relative;overflow:hidden}
+.doc:before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:#2A5BD7}
+.dh{display:flex;justify-content:space-between;border-bottom:1px solid #EDF0F4;padding-bottom:8px;margin-bottom:8px}
+.dco{font-weight:600;font-size:12px;letter-spacing:-.02em}.dtag{font-size:7.5px;color:#838B99;font-style:italic}
+.ml{font-size:6.5px;text-transform:uppercase;letter-spacing:.06em;color:#838B99;font-weight:600;text-align:right}.mv{font-family:Mono;font-size:7.5px;text-align:right}
+.st{font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin:6px 0 4px}
+.lr{display:flex;justify-content:space-between;font-size:8px;padding:4px 0;border-bottom:1px solid #EDF0F4}.lr b{font-weight:600}.lr span:last-child{font-family:Mono}
+.gt{display:flex;justify-content:space-between;border-top:2px solid #10141B;margin-top:6px;padding-top:5px;font-weight:600;font-size:9px;text-transform:uppercase}.gt span:last-child{font-size:12px;text-transform:none}
+/* share sheet */
+.sheetx{position:absolute;left:0;right:0;bottom:0;background:#f2f2f7;border-radius:14px 14px 0 0;padding:10px 12px 18px;transform:translateY(100%)}
+.apps{display:flex;gap:14px;justify-content:center;margin-top:8px}.apps div{text-align:center;font-size:7.5px}.apps i{display:block;width:34px;height:34px;border-radius:9px;margin:0 auto 3px}
+/* customer page (api/q) */
+.cust{background:#F4F5F7;height:100%}
+.cwrap{padding:30px 0 0}
+.sheet{background:#fff;border-top:1px solid #E3E6EB}
+.rule{height:3px;background:#2A5BD7}
+.pad{padding:12px 13px}
+.chd{display:flex;justify-content:space-between}
+.cco{font-size:11.5px;font-weight:700;letter-spacing:-.015em}.cmeta{font-size:7.5px;color:#848B99}
+.cml{font-size:6.5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#848B99;text-align:right}.cmv{font-size:8.5px;font-weight:600;text-align:right;margin-bottom:4px}
+.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:7.5px;font-weight:600;background:#E8F5EE;color:#1E7F4F;opacity:0}
+.h2{font-size:7px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#848B99;margin:11px 0 5px;padding-bottom:4px;border-bottom:1px solid #EFF1F4}
+.scope{font-size:8.5px;color:#4A5160;line-height:1.5}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #EFF1F4}
+.row .nm{font-weight:600;font-size:8.5px}.row .ds{font-size:7.3px;color:#848B99;margin-top:1px}.row .a{font-weight:600;font-size:8.5px;white-space:nowrap;padding-left:8px}
+.tt{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 0 auto;max-width:170px;padding-top:6px;border-top:2px solid #161A23}
+.tt .l{font-size:7px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}.tt .v{font-size:15px;font-weight:700;letter-spacing:-.02em}
+.fine{font-size:7.5px;color:#4A5160;line-height:1.5}
+.acc{background:#F8F9FB;border-top:1px solid #E3E6EB;padding:12px 13px 16px}
+.acc h3{margin:0 0 2px;font-size:10.5px}.acc p{margin:0 0 8px;font-size:7.8px;color:#4A5160}
+.acc .il{font-size:7px;font-weight:600;color:#4A5160;margin-bottom:3px}
+.inp{border:1px solid #E3E6EB;border-radius:6px;background:#fff;padding:7px;font-size:9.5px;min-height:24px}
+.abtn{margin-top:7px;background:#2A5BD7;color:#fff;border-radius:6px;text-align:center;padding:8px;font-weight:600;font-size:9.5px}
+.done{background:#F4FBF7;border-top:1px solid #E3E6EB;padding:12px 13px 16px;display:none}
+.done h3{margin:0 0 2px;font-size:10.5px;color:#1E7F4F}.done p{margin:0;font-size:7.8px;color:#4A5160}
+.foot{text-align:center;font-size:7px;color:#848B99;padding:10px}
+.tap{position:absolute;width:40px;height:40px;border-radius:50%;background:rgba(42,91,215,.25);border:2px solid rgba(42,91,215,.6);opacity:0;z-index:9;pointer-events:none}
+.notif{position:absolute;left:8px;right:8px;top:-80px;background:rgba(255,255,255,.96);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.18);padding:8px 10px;display:flex;gap:8px;align-items:center;z-index:8}
+.notif i{width:22px;height:22px;border-radius:6px;background:#10141B;color:#fff;font-style:normal;font-weight:700;font-size:11px;display:grid;place-items:center;flex-shrink:0}
+.notif b{display:block;font-size:9px}.notif span{font-size:8.5px;color:#454C58}
+/* end */
+#end{position:absolute;inset:0;background:var(--ink);display:none;flex-direction:column;align-items:center;justify-content:center;gap:30px;text-align:center;color:#fff;padding:0 90px;z-index:20}
+#end>*{margin:0!important}
+#end h1{font-size:104px;line-height:.98;letter-spacing:-.045em}
+#end h1 em{font-style:normal;color:#7da2ff}
+#end p{font-size:36px;color:#c2c9d6;line-height:1.35}
+#end .go{background:var(--accent);border-radius:999px;padding:24px 50px;font-weight:700;font-size:40px}
+</style></head><body><div class="stage">
+<svg id="world" viewBox="0 0 1080 1920">
+ <rect x="0" y="1235" width="1080" height="30" fill="#E2E6EC"/>
+ <g transform="translate(-60 1015)"><path d="M0 95 L100 12 L200 95" fill="none" stroke="#10141B" stroke-width="10" stroke-linejoin="round"/><rect x="22" y="93" width="156" height="127" fill="none" stroke="#10141B" stroke-width="10"/><rect x="82" y="148" width="38" height="72" fill="#10141B"/></g>
+ <g id="figs"></g>
+</svg>
+<div class="brand"><span class="mk">M</span><span>My<em>TradeDeck</em></span></div>
+<div id="cap"></div>
+<div id="owner"></div>
+<div class="emo" id="eH" style="left:118px;top:780px"></div>
+<div class="emo" id="eA" style="left:900px;top:780px"></div>
+<div class="bub" id="b1" style="left:40px;top:560px">Can I get a quote for the roof?</div>
+<div class="bub" id="b2" style="right:40px;top:640px;text-align:right">Yeah yeah, I'll text you tonight</div>
+<div class="bub" id="b3" style="right:30px;top:600px;text-align:right">wait… what app is that? 👀</div>
+<div class="bub" id="b4" style="right:24px;top:560px;padding:12px 16px;border-color:#17795A"><div style="font-size:18px;color:#838B99;font-weight:600;letter-spacing:1px">MY QUOTES</div><div style="font-size:26px">Maria Garcia · Q-1042</div><span style="display:inline-block;margin-top:6px;padding:4px 14px;border-radius:999px;background:rgba(23,121,90,.12);color:#17795A;font-size:24px">Accepted</span></div>
+
+<div id="phone"><div class="notch"></div><div id="screen">
+ <!-- S1: napkin thread on Maria's phone -->
+ <div class="scr" id="s1"><div class="mhd"><div class="av">M</div><div class="nm">Mike (roofer)</div></div><div class="thread">
+  <div class="ts">Today 11:47 PM</div>
+  <div class="m in">roof = 12k ish</div>
+  <div class="m in">maybe 13</div>
+  <div class="m in"><div class="napkin">ROOF<br>shingles ✓<br><s>2 days</s> 3?<br>dumpster ??<br>≈ 12-13K</div></div>
+  <div class="m in">*plus dumpster forgot</div>
+  <div class="m out">What's included?</div>
+  <div class="m in">the roof</div>
+  <div class="read" id="rd">Read 11:53 PM</div>
+ </div></div>
+ <!-- S2: contractor B in MyTradeDeck -->
+ <div class="scr" id="s2"><div class="app"><div class="card">
+  <div class="ct"><span class="n">1</span>What's the job?</div>
+  <div class="cs">Pick one or more trades, describe the work, and we'll draft a professional quote.</div>
+  <div class="lbl">Trade</div>
+  <div class="chips"><span class="chip">Plumbing</span><span class="chip">Electrical</span><span class="chip">HVAC</span><span class="chip" id="rf">Roofing</span><span class="chip">General</span><span class="chip">Painting</span><span class="chip">Gutters</span><span class="chip">Siding</span></div>
+  <div class="lbl">Job description</div>
+  <div class="ta"><span id="typed"></span><span class="caret" id="caret"></span></div>
+  <div class="lbl" style="margin-top:10px">What you're charging</div>
+  <div class="tog"><span class="on">Per area</span><span>Hourly</span><span>Flat rate</span></div>
+  <div class="gen" id="gen">Generate quote</div>
+ </div></div></div>
+ <!-- S3: generated quote in the app, send via Share link -->
+ <div class="scr" id="s3"><div class="app" style="padding-top:30px">
+  <div class="bar"><span>Email</span><span>Text</span><span id="sl">Share link</span></div>
+  <div class="doc"><div class="dh"><div><div class="dco">Peak Line Roofing</div><div class="dtag">Licensed · Insured · Family-owned</div></div><div><div class="ml">Quote</div><div class="mv">#Q-1042</div></div></div>
+   <div class="st">Line items</div>
+   <div class="lr"><b>Tear-off &amp; disposal</b><span>$2,640</span></div>
+   <div class="lr"><b>Underlayment &amp; ice shield</b><span>$1,980</span></div>
+   <div class="lr"><b>Architectural shingles</b><span>$8,160</span></div>
+   <div class="lr"><b>Drip edge, vents, flashing</b><span>$1,100</span></div>
+   <div class="lr"><b>Cleanup &amp; nail sweep</b><span>Included</span></div>
+   <div class="gt"><span>Total</span><span>$13,880.00</span></div></div>
+  <div class="sheetx" id="sh"><div style="font-size:9px;font-weight:600;text-align:center">Share quote link</div><div class="apps"><div><i style="background:#34c759"></i>Messages</div><div><i style="background:#25d366"></i>WhatsApp</div><div><i style="background:#0a84ff"></i>Mail</div><div><i style="background:#c7c7cc"></i>Copy</div></div></div>
+ </div></div>
+ <!-- S4: Maria's phone — the customer quote page -->
+ <div class="scr" id="s4"><div class="cust"><div class="notif" id="nt"><i>✉︎</i><div><b>Peak Line Roofing</b><span>Here's your quote. You can read it and accept it from this link: mytradedeck.com/q/…</span></div></div>
+  <div class="cwrap" id="cw"><div class="sheet"><div class="rule"></div><div class="pad">
+   <div class="chd"><div><div class="cco">Peak Line Roofing</div><div class="cmeta">Denver, CO · Lic. 14-2231</div></div><div><div class="cml">Quote</div><div class="cmv">Q-1042</div><div class="cml">Valid until</div><div class="cmv">Jan 15</div><div class="badge" id="bdg">✓ Accepted</div></div></div>
+   <div class="h2">Scope of work</div><div class="scope">Remove existing shingles down to the deck, replace damaged decking as needed, install synthetic underlayment with ice &amp; water shield at eaves, and new architectural shingles with ridge vent.</div>
+   <div class="h2">What's included</div>
+   <div class="row"><div><div class="nm">Tear-off &amp; disposal</div><div class="ds">24 squares, dumpster included</div></div><div class="a">$2,640.00</div></div>
+   <div class="row"><div><div class="nm">Underlayment &amp; ice shield</div><div class="ds">Synthetic, full deck</div></div><div class="a">$1,980.00</div></div>
+   <div class="row"><div><div class="nm">Architectural shingles</div><div class="ds">Installed, 30-yr manufacturer warranty</div></div><div class="a">$8,160.00</div></div>
+   <div class="row"><div><div class="nm">Drip edge, vents &amp; flashing</div></div><div class="a">$1,100.00</div></div>
+   <div class="row"><div><div class="nm">Cleanup &amp; magnetic nail sweep</div></div><div class="a">Included</div></div>
+   <div class="tt"><span class="l">Total</span><span class="v">$13,880.00</span></div>
+   <div class="h2">Payment terms</div><div class="fine">30% deposit to schedule, balance on completion.</div>
+  </div>
+  <div class="acc" id="acc"><h3>Accept this quote</h3><p>Type your name to accept. We'll let your contractor know right away.</p><div class="il">Your full name</div><div class="inp"><span id="nm"></span></div><div class="abtn" id="ab">Accept quote</div></div>
+  <div class="done" id="dn"><h3>✓ Accepted</h3><p>You accepted this quote on Dec 2, 2026 — Maria Garcia.</p></div>
+  </div><div class="foot">Quote sent with MyTradeDeck · Example job</div></div>
+ </div></div>
+ <div class="tap" id="tap"></div>
+</div></div>
+
+<div id="end"><h1>Don't send<br>the <em>napkin.</em></h1><p>Describe the job in plain words.<br>MyTradeDeck drafts the quote.<br>Your customer accepts from a link.</p><div class="go">Try a free quote</div><p style="font-size:30px">mytradedeck.com · English &amp; Español</p></div>
+</div>
+<script>
+const G=1235, ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3), lin=t=>t<0?0:t>1?1:t;
+const seg=(t,a,b)=>ease((t-a)/(b-a)), lseg=(t,a,b)=>lin((t-a)/(b-a)), R=d=>d*Math.PI/180, L=(a,b,p)=>a+(b-a)*p, $=id=>document.getElementById(id);
+const back=t=>{const c=1.7;t=t<0?0:t>1?1:t;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+function fig(x,col,o={}){
+  const f=o.face||1,s=1.35,hipY=G-92*s-(o.jump||0);
+  const run=o.run!=null?Math.sin(o.run)*30:12;
+  const l1=o.l1??run,l2=o.l2??-run,a1=o.a1??(o.run!=null?-run:-25),a2=o.a2??(o.run!=null?run:25),lean=o.lean||0;
+  const sh=[x+Math.sin(R(lean))*78*s*f,hipY-Math.cos(R(lean))*78*s];
+  const limb=(p,ang,len)=>`<line x1="${p[0]}" y1="${p[1]}" x2="${p[0]+Math.sin(R(ang))*len*f}" y2="${p[1]+Math.cos(R(ang))*len}"/>`;
+  const hx=sh[0]+Math.sin(R(lean))*30*f, hy=sh[1]-32;
+  let g=`<g stroke="${col}" stroke-width="14" stroke-linecap="round" fill="none">`+limb([x,hipY],l1,92*s)+limb([x,hipY],l2,92*s)+
+    `<line x1="${x}" y1="${hipY}" x2="${sh[0]}" y2="${sh[1]}"/>`+limb(sh,a1,60*s)+limb(sh,a2,60*s)+`</g><circle cx="${hx}" cy="${hy}" r="28" fill="${col}"/>`;
+  if(o.hat){const hp=o.hatOff?[hx+o.hatOff[0],hy+o.hatOff[1]]:[hx,hy];g+=`<path transform="rotate(${o.hatRot||0} ${hp[0]} ${hp[1]-8})" d="M${hp[0]-33} ${hp[1]-6} a33 28 0 0 1 66 0 h10 v8 h-86 v-8z" fill="${o.hat}"/>`}
+  return g;
+}
+function showEmo(id,txt,t,a,b){const e=$(id);const on=t>=a&&t<b;e.textContent=txt;const p=on?Math.min(back((t-a)/.35),1.1):0;e.style.opacity=on?Math.min(1,(t-a)/.15,(b-t)/.15):0;e.style.transform=`scale(${p}) translateY(${on?Math.sin((t-a)*6)*4:0}px)`}
+const bub=(id,t,a,b)=>{const e=$(id),o=Math.min(seg(t,a,a+.25),1-seg(t,b-.2,b));e.style.opacity=o;e.style.transform=`scale(${L(.8,1,back(Math.min(1,(t-a)/.3)))})`};
+function tapAt(t,a,x,y){const e=$('tap');if(t>=a&&t<a+.45){const p=(t-a)/.45;e.style.left=(x-20)+'px';e.style.top=(y-20)+'px';e.style.opacity=1-p;e.style.transform=`scale(${L(.4,1.6,p)})`;return true}return false}
+const CAP=[[0,'Same roof.<br>Two contractors.'],[2.2,'Contractor A,<br><em>11:47 PM:</em>'],[6.2,'Contractor B,<br><em>on site:</em>'],[10.3,'What Maria gets:']];
+const JOB="Tear off 24 squares, new synthetic underlayment + ice shield, architectural shingles, ridge vent, haul away.";
+function setT(t){
+  // caption
+  let ci=0;CAP.forEach((c,i)=>{if(t>=c[0])ci=i});$('cap').innerHTML=CAP[ci][1];$('cap').style.opacity=seg(t,CAP[ci][0],CAP[ci][0]+.3)*(1-seg(t,15.1,15.3));
+  // phone visibility + which screen
+  const ph=$('phone'),po=Math.min(seg(t,2.3,2.7),1-seg(t,15.0,15.3));ph.style.opacity=po;ph.style.transform=`translateY(${(1-po)*120}px)`;
+  const scr=t<6.2?'s1':t<8.6?'s2':t<10.3?'s3':'s4';['s1','s2','s3','s4'].forEach(s=>$(s).style.opacity=s===scr?1:0);
+  $('owner').textContent=scr==='s1'||scr==='s4'?"Maria's phone":"Contractor B's phone";$('owner').style.opacity=po;
+  $('tap').style.opacity=0;
+  // S1 napkin thread: messages drop in
+  [2.8,3.3,3.8,4.5,4.9,5.4].forEach((a,i)=>{const m=$('s1').querySelectorAll('.m')[i];const o=seg(t,a,a+.2);m.style.opacity=o;m.style.transform=`translateY(${(1-o)*10}px)`});
+  $('rd').style.opacity=seg(t,5.7,5.9);
+  // S2 typing in the real "What's the job?" card
+  $('rf').className='chip'+(t>6.7?' on':'');
+  const n=Math.floor(JOB.length*lseg(t,7.0,8.0));$('typed').textContent=JOB.slice(0,n);$('caret').style.opacity=(Math.floor(t*3)%2||t<8)?1:0;
+  const g=$('gen');if(t>8.15&&t<8.6){g.innerHTML='<span class="spin" style="transform:rotate('+(t*900)+'deg)"></span>Drafting…'}else g.textContent='Generate quote';
+  // S3 quote doc + share sheet
+  $('sl').className=t>9.0?'hl':'';$('sh').style.transform=`translateY(${(1-seg(t,9.25,9.6))*100}%)`;
+  // S4 customer page: notification, scroll, name, accept
+  $('nt').style.top=(t<10.3?-80:L(-80,8,seg(t,10.3,10.6))-L(0,110,seg(t,10.95,11.2)))+'px';
+  $('cw').style.opacity=seg(t,10.75,10.95);
+  $('cw').style.transform=`translateY(${-L(0,300,seg(t,11.2,12.4))}px)`;
+  const nm='Maria Garcia';$('nm').textContent=nm.slice(0,Math.floor(nm.length*lseg(t,12.4,12.9)));
+  const ok=t>13.25;$('acc').style.display=ok?'none':'block';$('dn').style.display=ok?'block':'none';$('bdg').style.opacity=ok?1:0;
+  $('ab').style.filter=t>13.0&&t<13.25?'brightness(.85)':'none';
+  // taps (in phone coords: screen at phone+16; css px * 1.7933)
+  const k=1.7933,P=(x,y)=>[16+x*k,16+y*k];
+  [[6.55,P(150,123)],[8.05,P(150,330)],[8.95,P(255,38)],[9.75,P(52,388)],[10.65,P(150,30)],[13.0,P(150,357)]].forEach(([a,[x,y]])=>tapAt(t,a,x,y));
+  // world: figures
+  const F=[];
+  const cheer=t>13.3&&t<15.0?Math.abs(Math.sin((t-13.3)*9))*40:0;
+  F.push(fig(130,'#5B6474',{a1:t>13.3?160:t>5.4&&t<6.2?L(-25,-160,seg(t,5.4,5.6)):-25,a2:t>13.3?150:25,jump:cheer}));
+  // Contractor A: walks in, waits, rejected: hat flies, shuffles off; peeks back at 13.6
+  let ax=t<0.9?1200:t<1.7?L(1200,950,seg(t,.9,1.7)):t<6.0?950:t<7.0?L(950,1250,lseg(t,6.0,7.0)):t<14.0?1250:L(1250,1040,seg(t,14.0,14.4));
+  const hatP=seg(t,5.75,6.3);
+  F.push(fig(ax,'#9A8F7A',{face:-1,hat:'#C9B98C',run:(t>.9&&t<1.7)||(t>6&&t<7)?t*12:undefined,lean:t>6&&t<7?-12:0,
+     hatOff:t>5.75?[L(0,260,hatP),-L(0,520,hatP)]:null,hatRot:t>5.75?L(0,540,hatP):0,
+     a1:t>14.3?-150:undefined}));
+  // Contractor B walks in at 6.2, pumps fist at 13.4
+  const bx=t<6.2?1250:L(1250,950,seg(t,6.2,6.9));
+  const pump=t>13.4?Math.abs(Math.sin((t-13.4)*8)):0;
+  F.push(fig(bx,'#2A5BD7',{face:-1,hat:'#A8811F',run:t>6.2&&t<6.9?t*12:undefined,a1:t>13.4?L(120,175,pump):undefined}));
+  $('figs').innerHTML=F.join('');
+  // B steps aside so A can peek: shift B right
+  bub('b1',t,0.3,2.2); bub('b2',t,1.5,2.5); bub('b3',t,14.3,15.1); bub('b4',t,13.45,14.25);
+  const EH=[['🤔',3.9,5.4],['🙅‍♀️',5.45,6.3],['🙌',13.3,15.0]].find(x=>t>=x[1]&&t<x[2])||['',0,0];showEmo('eH',EH[0],t,EH[1],EH[2]);
+  const EA=[['😬',5.8,6.9]].find(x=>t>=x[1]&&t<x[2])||['',0,0];showEmo('eA',EA[0],t,EA[1],EA[2]);
+  // end
+  const e=$('end'),eo=seg(t,15.2,15.6);e.style.opacity=eo;e.style.display=eo>0?'flex':'none';
+}
+setT(0);
+</script></body></html>
