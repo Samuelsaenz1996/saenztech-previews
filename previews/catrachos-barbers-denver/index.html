@@ -7,7 +7,7 @@
 <meta name="description" content="Catrachos Barbers on South Federal Blvd, Denver. Fades, designs, beards and kids cuts. Book online or join the walk-in line from your phone.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=61e5653f">
+<link rel="stylesheet" href="style.css?v=363da3cd">
 <meta name="theme-color" content="#0a0c11">
 <link rel="manifest" href="manifest.webmanifest" id="mf">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -38,7 +38,10 @@
 </style>
 
 <section class="hero">
-  <div class="hero-bg" role="img" aria-label="Greek-key hair design cut at Catrachos"></div>
+  <div class="hero-bg" role="img" aria-label="Fades, designs and the shop at Catrachos">
+    <div class="hero-reel"><i style="--img:url(img/design-cut.jpg);--p:50% 35%"></i><i style="--img:url(img/fade-hexlights.jpg);--p:50% 30%"></i><i style="--img:url(img/design-closeup.jpg);--p:50% 40%"></i><i style="--img:url(img/shop-chairs.jpg);--p:50% 50%"></i></div>
+    <div class="hero-grain"></div>
+  </div>
   <div class="hero-in">
     <div>
       <span class="tape red"><span lang="en">333 S Federal · Denver</span><span lang="es">333 S Federal · Denver</span></span>
@@ -159,12 +162,12 @@
 <script src="app.js?v=45ddc1e1"></script>
 
 <script>
+(() => { const words = ['Fades','Designs','Beards','Kids cuts','Lineups','Facemasks','Walk-ins welcome','Cash only','Se habla español'];
+  document.getElementById('tick').innerHTML = [...words,...words].map(w=>`<span>${w}</span>`).join(''); })();
 ready.then(() => {
 document.getElementById('svcGrid').innerHTML = SERVICES.map(s => `<article class="card"><div class="svc"><h3>${L(s.en,s.es)}</h3><span class="price">${money(s)}</span></div><p class="muted" style="margin:12px 0 0">${L(s.den,s.des)}</p></article>`).join('');
 document.getElementById('punch').innerHTML = Array.from({length:10},(_,i)=> i<6 ? `<b class="on">✂</b>` : i===9 ? `<b class="free">${L('FREE','GRATIS')}</b>` : `<b>${i+1}</b>`).join('');
 document.getElementById('hrs').innerHTML = hoursRows();
-const words = ['Fades','Designs','Beards','Kids cuts','Lineups','Facemasks','Walk-ins welcome','Cash only','Se habla español'];
-document.getElementById('tick').innerHTML = [...words,...words].map(w=>`<span>${w}</span>`).join('');
 });
 </script>
 
