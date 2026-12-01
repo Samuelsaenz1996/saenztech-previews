@@ -31,3 +31,10 @@ Mon trade quote example · Tue Reel · Wed carousel (tips/scripts) · Thu pain-v
 
 ## Learnings
 (The daily task adds dated, data-backed bullets here on Sundays.)
+
+## Marketing strategy beyond posting (research Dec 2026)
+- **Referral loop = cheapest growth.** In construction tech, referrals cost about $150 per customer vs $600–1,200 from paid channels. Two-sided rewards (both people get something) get about 4x the participation of referrer-only rewards. Ask for the referral only AFTER the user has had a quote accepted. Post "Invite a contractor, you both get a free month" (only once the program exists in the app).
+- **Facebook groups for contractors** (Spanish-speaking trades groups, roofing and painting groups): answer quoting questions with value, and share the app only when asked.
+- **Click-to-WhatsApp ads in Spanish** when paid ads start. Latino contractors live in WhatsApp.
+- **Skits:** the stick-figure "Contractor A vs Contractor B" story format (ANIMATION-LIBRARY.md). Rotate the trade and the language. These are built to be sent to a buddy.
+- **Comment-to-DM:** "Comment QUOTE and we'll send you a free quote template / follow-up scripts" (once a DM tool is connected).

@@ -31,3 +31,10 @@ Mon Reel · Tue tip image · Wed educational carousel · Thu Reel · Fri proof/r
 
 ## Learnings
 (The daily task adds dated, data-backed bullets here on Sundays.)
+
+## Marketing strategy beyond posting (research Dec 2026)
+- **Referrals are the strongest channel:** 88% of consumers trust recommendations. After every launch, ask the client for a Google review and an intro, and post their site as a case study (with permission).
+- **Comment-to-DM lead magnets:** educational carousels end with "Comment WEBSITE and we'll DM you the free checklist". Needs a DM tool (ManyChat or Metricool Flows). Until one is connected, write "DM us WEBSITE".
+- **Click-to-WhatsApp ads (when we run paid ads):** an ad opens a WhatsApp chat straight from Facebook or Instagram. Movistar Mexico tripled monthly sales from Meta-reached customers this way. Run Spanish and English ad sets, targeted by ZIP or radius around Denver.
+- **Local Facebook groups:** answer "who builds websites?" questions in Denver business and Latino business groups (Samuel does this manually; never spam).
+- **Relatable skits** (see ANIMATION-LIBRARY.md): the stick-figure "customer who left" story.

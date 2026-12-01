@@ -1,0 +1,111 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<!-- MyTradeDeck stick-figure story Reel (13 s, 1080x1920): customer asks for a quote -> messy quote gets a "no" -> TradeDeck quote gets accepted.
+     Swap trade, line items and lines of dialogue each time (roofing, painting, drywall, landscaping...). EN or ES. Prices are labelled "Example job".
+     Text stays between y=280 and y=1250 (Reel safe zone). -->
+<style>
+html,body{width:1080px;height:1920px}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+.brand{position:absolute;left:84px;top:290px}
+#cap{position:absolute;left:84px;right:84px;top:370px;font-weight:700;font-size:72px;line-height:1.02;letter-spacing:-.03em}
+#cap em{font-style:normal;color:var(--accent)}
+svg#scene{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.card{position:absolute;left:300px;top:520px;width:480px;border-radius:22px;opacity:0}
+#ugly{background:#fffbea;border:2px solid #e8dfb8;padding:34px 36px;font-family:Mono;font-size:26px;line-height:1.5;color:#3d3a33;box-shadow:0 20px 50px rgba(16,20,27,.15)}
+#ugly s{opacity:.6} #ugly .stain{position:absolute;right:30px;bottom:26px;width:110px;height:110px;border-radius:50%;border:10px solid rgba(140,100,40,.18)}
+#pro{background:#fff;border:1px solid var(--line);box-shadow:0 30px 70px rgba(16,20,27,.18);overflow:hidden}
+#pro .hd{background:var(--ink);color:#fff;padding:24px 30px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:26px}
+#pro .hd small{font-weight:500;font-size:19px;color:#aab3c2}
+#pro .bd{padding:22px 30px 26px}
+#pro .li{display:flex;justify-content:space-between;font-size:23px;padding:11px 0;border-bottom:1px solid var(--line);opacity:0}
+#pro .li span:last-child{font-family:Mono}
+#pro .tot{display:flex;justify-content:space-between;font-weight:700;font-size:30px;padding-top:16px;opacity:0}
+#pro .btn{margin-top:18px;background:var(--accent);color:#fff;text-align:center;border-radius:14px;padding:16px;font-weight:700;font-size:24px;opacity:0}
+#pro .ex{font-size:16px;color:var(--soft);margin-top:10px;text-align:center}
+.stamp{position:absolute;font-weight:800;font-size:54px;letter-spacing:2px;border:8px solid;border-radius:16px;padding:6px 22px;opacity:0;transform-origin:center}
+#no{left:470px;top:640px;color:var(--bad);border-color:var(--bad)}
+#yes{left:410px;top:620px;color:var(--good);border-color:var(--good);background:rgba(255,255,255,.85)}
+.bub{position:absolute;max-width:430px;background:#fff;border:3px solid var(--ink);border-radius:28px;padding:18px 26px;font-weight:600;font-size:32px;line-height:1.2;opacity:0}
+.bub.l{left:60px}.bub.r{right:60px;text-align:right}
+.tag{position:absolute;top:1150px;font-weight:700;font-size:22px;letter-spacing:3px;text-transform:uppercase;color:var(--soft);opacity:0}
+#end{position:absolute;inset:0;background:var(--ink);display:none;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center;color:#fff;padding:0 90px}
+#end>*{margin:0!important;position:static!important} #end h1{font-size:96px;line-height:1;letter-spacing:-.04em;margin:0}
+#end h1 em{font-style:normal;color:#7da2ff}
+#end p{font-size:38px;color:#c2c9d6;margin:0}
+#end .cta{background:var(--accent);border-radius:999px;padding:24px 48px;font-weight:700;font-size:40px}
+</style></head><body><div class="stage">
+<svg id="scene" viewBox="0 0 1080 1920">
+ <rect x="0" y="1210" width="1080" height="40" fill="#E2E6EC"/>
+ <g id="house" transform="translate(-80 1000)"><path d="M0 90 L95 10 L190 90" fill="none" stroke="#10141B" stroke-width="10" stroke-linejoin="round"/><rect x="22" y="88" width="146" height="122" fill="none" stroke="#10141B" stroke-width="10"/><rect x="78" y="140" width="36" height="70" fill="#10141B"/></g>
+ <g id="figs"></g>
+</svg>
+<div class="brand"><span class="mk">M</span><span>My<em>TradeDeck</em></span></div>
+<div id="cap"></div>
+<div class="bub l" id="b1" style="top:770px">Can you send me a quote for the roof?</div>
+<div class="bub r" id="b2" style="top:770px">Yeah, I'll text you tonight 👍</div>
+<div class="card" id="ugly">roof fix - tear off<br>+ new shingles, <s>3 days</s> 4 days?<br>materials extra maybe<br><br>TOTAL ≈ $4,800 ish<br>call me<div class="stain"></div></div>
+<div class="stamp" id="no">NO THANKS</div>
+<div class="bub l" id="b3" style="top:770px">Hmm… what's included? 🤔</div>
+<div class="card" id="pro"><div class="hd">Roof replacement<small>Quote #1042</small></div><div class="bd">
+ <div class="li"><span>Tear-off &amp; disposal</span><span>$1,850</span></div>
+ <div class="li"><span>Synthetic underlayment</span><span>$620</span></div>
+ <div class="li"><span>Architectural shingles, installed</span><span>$2,400</span></div>
+ <div class="li"><span>Cleanup &amp; magnetic sweep</span><span>Included</span></div>
+ <div class="tot"><span>Total</span><span>$4,870</span></div>
+ <div class="btn">Accept &amp; pay deposit</div><div class="ex">Example job</div></div></div>
+<div class="stamp" id="yes">ACCEPTED ✓</div>
+<div class="bub l" id="b4" style="top:600px;left:30px">Let's do it! ✅</div>
+<div class="tag" id="tA" style="left:790px">Contractor A</div>
+<div class="tag" id="tB" style="left:790px">Contractor B</div>
+<div id="end"><h1>Same job.<br>Better quote.<br><em>Booked.</em></h1><p>One sentence in. A pro quote out. English or Spanish.</p><div class="cta">Try a free quote</div><p style="font-size:30px">mytradedeck.com</p></div>
+</div>
+<script>
+const G=1210, ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3), lin=t=>t<0?0:t>1?1:t;
+const seg=(t,a,b)=>ease((t-a)/(b-a)), R=d=>d*Math.PI/180, L=(a,b,p)=>a+(b-a)*p;
+function fig(x,col,o={}){
+  const f=o.face||1,s=1.45,hipY=G-92*s-(o.jump||0);
+  const run=o.run!=null?Math.sin(o.run)*30:12;
+  const l1=o.l1??run,l2=o.l2??-run,a1=o.a1??(o.run!=null?-run:-25),a2=o.a2??(o.run!=null?run:25);
+  const sh=[x,hipY-78*s];
+  const limb=(p,ang,len)=>`<line x1="${p[0]}" y1="${p[1]}" x2="${p[0]+Math.sin(R(ang))*len*f}" y2="${p[1]+Math.cos(R(ang))*len}"/>`;
+  let g=`<g stroke="${col}" stroke-width="14" stroke-linecap="round" fill="none">`+limb([x,hipY],l1,92*s)+limb([x,hipY],l2,92*s)+
+    `<line x1="${x}" y1="${hipY}" x2="${sh[0]}" y2="${sh[1]}"/>`+limb(sh,a1,60*s)+limb(sh,a2,60*s)+`</g><circle cx="${x}" cy="${sh[1]-34}" r="30" fill="${col}"/>`;
+  if(o.hat) g+=`<path d="M${x-36} ${sh[1]-42} a36 30 0 0 1 72 0 h10 v8 h-92 v-8z" fill="${o.hat}"/>`;
+  if(o.phone) g+=`<rect x="${sh[0]+f*40-10}" y="${sh[1]+8}" width="22" height="36" rx="5" fill="#10141B"/>`;
+  return g;
+}
+const show=(id,o,dy=0)=>{const e=document.getElementById(id);e.style.opacity=o;e.style.transform=`translateY(${(1-o)*dy}px)`};
+const pop=(id,p)=>{const e=document.getElementById(id);e.style.opacity=p>0?1:0;e.style.transform=`rotate(-12deg) scale(${L(2.2,1,p)})`};
+const CAP=['Same job.<br>Two contractors.','Contractor A sends <em>this</em>…','Contractor B sends <em>this</em>.'];
+function setT(t){
+  const sc=t<2.6?0:t<6.4?1:2, cap=document.getElementById('cap');
+  cap.innerHTML=CAP[sc]; cap.style.opacity=seg(t,[0,2.6,6.4][sc],[0,2.6,6.4][sc]+.3);
+  const F=[];
+  // homeowner (left, by the house)
+  const nod=t>10&&t<10.8?Math.sin((t-10)*16)*6:0;
+  F.push(fig(170,'#5B6474',{face:1,a1:t>9.6?L(-25,150,seg(t,9.6,9.9)):-25,a2:25,jump:nod>0?nod:0}));
+  // contractor A walks in at 1.2s, walks off when rejected
+  const ax=t<1.2?1180:t<2.0?L(1180,910,seg(t,1.2,2.0)):t<5.6?910:L(910,1200,seg(t,5.6,6.3));
+  const aMove=(t>1.2&&t<2.0)||(t>5.6&&t<6.3);
+  F.push(fig(ax,'#9A8F7A',{face:-1,hat:'#C9B98C',run:aMove?t*14:undefined,phone:t>2.6&&t<3.6}));
+  // contractor B walks in at 6.3s
+  const bx=t<6.3?1200:L(1200,910,seg(t,6.3,7.1));
+  F.push(fig(bx,'#2A5BD7',{face:-1,hat:'#A8811F',run:t>6.3&&t<7.1?t*14:undefined,phone:t>7.1&&t<8.2}));
+  document.getElementById('figs').innerHTML=F.join('');
+  // dialogue
+  show('b1',seg(t,.4,.7)-seg(t,2.2,2.4),20);
+  show('b2',seg(t,1.9,2.2)-seg(t,2.8,3.0),20);
+  show('ugly',seg(t,3.0,3.4)-seg(t,5.9,6.2),60);
+  show('b3',seg(t,3.9,4.2)-seg(t,5.9,6.1),20);
+  pop('no',seg(t,4.8,5.1)*(t<6.0?1:0));
+  show('tA',seg(t,2.6,3.0)-seg(t,5.9,6.2)); show('tB',seg(t,7.0,7.3)-seg(t,11.2,11.4));
+  show('pro',seg(t,7.6,8.0)-seg(t,11.2,11.4),60);
+  document.querySelectorAll('#pro .li').forEach((e,i)=>{const o=seg(t,8.0+i*.3,8.3+i*.3);e.style.opacity=o;e.style.transform=`translateX(${(1-o)*-30}px)`});
+  document.querySelector('#pro .tot').style.opacity=seg(t,9.2,9.5);
+  document.querySelector('#pro .tot span:last-child').textContent='$'+Math.round(4870*seg(t,9.2,9.9)).toLocaleString();
+  document.querySelector('#pro .btn').style.opacity=seg(t,9.5,9.8);
+  show('b4',seg(t,10.0,10.3)-seg(t,11.2,11.4),20);
+  pop('yes',seg(t,10.4,10.7)*(t<11.3?1:0));
+  const e=document.getElementById('end'),eo=seg(t,11.3,11.7);e.style.opacity=eo;e.style.display=eo>0?'flex':'none';
+}
+setT(0);
+</script></body></html>

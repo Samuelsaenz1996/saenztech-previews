@@ -1,0 +1,113 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<!-- GoalMetrix stick-figure Reel template (12 s, 1080x1920).
+     Fill DATA from goalmetrix/data/<day>.json: team names, team colors, projected shots / on target / corners, predicted score.
+     Text stays between y=280 and y=1250 (Reel safe zone). -->
+<style>
+html,body{width:1080px;height:1920px;margin:0}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 60% at 50% 35%,#16304a 0,#0a0e16 70%)}
+.wm{position:absolute;left:80px;top:290px;height:50px}
+#cap{position:absolute;left:80px;right:80px;top:370px;font-family:Cond;font-weight:800;font-size:96px;line-height:.92;text-transform:uppercase;color:#eef2f8}
+#cap em{font-style:normal;color:var(--gold)}
+svg#pitch{position:absolute;left:0;top:520px;width:1080px;height:520px}
+#strip{position:absolute;left:80px;right:80px;top:1050px;display:flex;flex-direction:column;gap:14px}
+.row{display:grid;grid-template-columns:140px 1fr 140px;align-items:center;gap:20px;opacity:0}
+.row b{font-family:Cond;font-weight:800;font-size:64px;color:#eef2f8;line-height:1}
+.row b.r{text-align:right}
+.mid{display:flex;flex-direction:column;gap:6px}
+.mid span{font-family:Cond;font-weight:700;font-size:28px;letter-spacing:5px;color:#96a3b8;text-align:center}
+.bars{display:flex;gap:6px;height:16px}.bars i{display:block;height:100%;border-radius:8px}
+#end{position:absolute;inset:0;background:#0a0e16;display:none;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center}
+#end .k{font-family:Cond;font-weight:700;font-size:40px;letter-spacing:8px;color:var(--gold);text-transform:uppercase}
+#end .sc{font-family:Cond;font-weight:800;font-size:220px;line-height:.85;color:#eef2f8}
+#end .tm{font-family:Cond;font-weight:800;font-size:54px;text-transform:uppercase;color:#eef2f8}
+#end .s{font-size:38px;color:#96a3b8;max-width:820px}
+#end .cta{margin-top:10px;padding:22px 44px;border-radius:999px;background:var(--gold);color:#0a0e16;font-family:Cond;font-weight:800;font-size:44px;text-transform:uppercase}
+</style></head><body><div class="stage">
+<img class="wm" src="../brand/wordmark-ball-dark.svg">
+<div id="cap"></div>
+<svg id="pitch" viewBox="0 0 1080 520">
+ <defs><pattern id="mow" width="120" height="520" patternUnits="userSpaceOnUse"><rect width="60" height="520" fill="#1f6b3a"/><rect x="60" width="60" height="520" fill="#1c6235"/></pattern></defs>
+ <rect x="0" y="430" width="1080" height="90" fill="url(#mow)"/>
+ <line x1="0" y1="430" x2="1080" y2="430" stroke="#e9f2ea" stroke-width="4" opacity=".7"/>
+ <g id="goal"><g id="net" stroke="#cfd8e3" stroke-width="2" opacity=".45"></g>
+  <path d="M800 430 V200 H920 V430" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/></g>
+ <g id="flag"><line x1="1050" y1="430" x2="1050" y2="330" stroke="#fff" stroke-width="5"/><path d="M1050 330 l-40 14 l40 14z" fill="#f2b33d"/></g>
+ <g id="figs"></g>
+ <g id="ball"><circle r="16" fill="#fff"/><path d="M0-7 l6.6 4.8 -2.5 7.8h-8.2l-2.5-7.8z" fill="#0a0e16"/></g>
+ <text id="tag" x="540" y="120" text-anchor="middle" font-family="Cond" font-weight="800" font-size="70" fill="#f2b33d" opacity="0"></text>
+</svg>
+<div id="strip">
+ <div class="row" data-h="15.2" data-a="8.9"><b class="nh">0</b><div class="mid"><span>PROJECTED SHOTS</span><div class="bars"><i class="bh"></i><i class="ba"></i></div></div><b class="r na">0</b></div>
+ <div class="row" data-h="6.1" data-a="4.0"><b class="nh">0</b><div class="mid"><span>CORNERS</span><div class="bars"><i class="bh"></i><i class="ba"></i></div></div><b class="r na">0</b></div>
+ <div class="row" data-h="5.4" data-a="3.0"><b class="nh">0</b><div class="mid"><span>SHOTS ON TARGET</span><div class="bars"><i class="bh"></i><i class="ba"></i></div></div><b class="r na">0</b></div>
+</div>
+<div id="end"><img src="../brand/wordmark-ball-dark.svg" style="height:60px;margin-bottom:20px"><div class="k">Model's predicted score</div><div class="sc">2–1</div><div class="tm">North City vs Riverside</div><div class="s">Shots, corners and the full stat breakdown for today's matches. Free.</div><div class="cta">Follow for tomorrow's numbers</div><div class="s" style="font-size:30px">goalmetrix.app · Stats, not advice · 21+</div></div>
+</div>
+<script>
+const HOME='#6CABDD', AWAY='#DA291C', G=430;          // team colors + ground line
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3), lin=t=>t<0?0:t>1?1:t;
+const seg=(t,a,b)=>ease((t-a)/(b-a)), lseg=(t,a,b)=>lin((t-a)/(b-a));
+const R=d=>d*Math.PI/180, L=(a,b,p)=>a+(b-a)*p;
+// net
+document.getElementById('net').innerHTML=[...Array(7)].map((_,i)=>`<line x1="${810+i*16}" y1="205" x2="${810+i*16}" y2="430"/>`).join('')+[...Array(8)].map((_,i)=>`<line x1="805" y1="${215+i*30}" x2="915" y2="${215+i*30}"/>`).join('');
+document.querySelectorAll('.row').forEach(r=>{r.querySelector('.bh').style.background=HOME;r.querySelector('.ba').style.background=AWAY});
+
+// stick figure. legs/arms are angles from straight down (deg, + = toward facing direction)
+function fig(x,col,o={}){
+  const f=o.face||1, s=1.15, lift=o.jump||0, hipY=G-92*s-lift;
+  const run=o.run!=null?Math.sin(o.run)*34:14;
+  let l1=o.l1!=null?o.l1:run, l2=o.l2!=null?o.l2:-run;
+  let a1=o.a1!=null?o.a1:(o.run!=null?-run*.9:-28), a2=o.a2!=null?o.a2:(o.run!=null?run*.9:28);
+  const lean=o.lean||0, sh=[x+Math.sin(R(lean))*78*s*f, hipY-Math.cos(R(lean))*78*s];
+  const limb=(p,ang,len)=>`<line x1="${p[0]}" y1="${p[1]}" x2="${p[0]+Math.sin(R(ang))*len*f}" y2="${p[1]+Math.cos(R(ang))*len}"/>`;
+  const g=`<g stroke="${col}" stroke-width="15" stroke-linecap="round" fill="none">`+
+    limb([x,hipY],l1,92*s)+limb([x,hipY],l2,92*s)+`<line x1="${x}" y1="${hipY}" x2="${sh[0]}" y2="${sh[1]}"/>`+
+    limb(sh,a1,62*s)+limb(sh,a2,62*s)+`</g><circle cx="${sh[0]+Math.sin(R(lean))*30*f}" cy="${sh[1]-30}" r="25" fill="${col}"/>`;
+  return o.rot?`<g transform="rotate(${o.rot} ${x} ${hipY})">${g}</g>`:g;
+}
+const arc=(p,a,b,h)=>[L(a[0],b[0],p),L(a[1],b[1],p)-Math.sin(Math.PI*p)*h];
+function count(row,p){const H=+row.dataset.h,A=+row.dataset.a;row.querySelector('.nh').textContent=(H*p).toFixed(1);row.querySelector('.na').textContent=(A*p).toFixed(1);
+  row.querySelector('.bh').style.width=(H/(H+A)*100*p)+'%';row.querySelector('.ba').style.width=(A/(H+A)*100*p)+'%';}
+const CAP=['Who takes <em>more shots</em>?','Watch the <em>corners</em>.','How many <em>hit the target</em>?'];
+
+function setT(t){
+  const figs=[],rows=document.querySelectorAll('.row'),cap=document.getElementById('cap'),tag=document.getElementById('tag');
+  let ball=[-100,-100],spin=0,tagTxt='',tagO=0,flag=0;
+  const scene=t<3.2?0:t<6.6?1:2;
+  cap.innerHTML=CAP[scene]; cap.style.opacity=t<9?Math.min(1,seg(t,[0,3.2,6.6][scene],[0,3.2,6.6][scene]+.3)):0;
+  if(scene===0){                                       // SHOT -> GOAL
+    const runP=lseg(t,0,1.0), x=L(100,440,ease(runP)), k=seg(t,1.0,1.25);
+    figs.push(fig(x,HOME,k>0?{l1:L(-40,75,k),l2:-8,a1:-50,a2:40,lean:-8}:{run:t*14}));
+    const dv=seg(t,1.3,1.7); figs.push(fig(770,AWAY,{rot:-75*dv,a1:150*dv,a2:150*dv,jump:40*Math.sin(Math.PI*dv),face:-1}));
+    const bp=lseg(t,1.15,1.7); ball=t<1.15?[x+40,G-16]:bp<1?arc(bp,[480,G-16],[875,250],120):[875,L(250,G-16,seg(t,1.7,2.2))];
+    spin=t*900; if(t>1.7){tagTxt='GOAL';tagO=1-seg(t,2.6,3.1);}
+    flag=0;
+  } else if(scene===1){                                // CORNER -> HEADER
+    const k=seg(t,3.6,3.85);
+    figs.push(fig(1005,HOME,k>0?{l1:L(-40,70,k),l2:-6,a1:-60,a2:40,face:-1}:{face:-1,l1:-30,l2:10}));
+    const jp=Math.sin(Math.PI*lseg(t,4.2,4.9)); figs.push(fig(640,HOME,{jump:130*jp,a1:L(-28,140,jp),a2:L(28,140,jp),l1:L(14,-20,jp),l2:L(-14,20,jp)}));
+    const kd=seg(t,4.6,5.0); figs.push(fig(770,AWAY,{jump:60*Math.sin(Math.PI*kd),a1:160*kd,a2:120*kd,face:-1}));
+    const b1=lseg(t,3.75,4.55), b2=lseg(t,4.55,4.95);
+    ball=t<3.75?[1000,G-16]:b1<1?arc(b1,[990,G-16],[665,70],300):b2<1?arc(b2,[665,70],[870,300],-20):[870,L(300,G-16,seg(t,4.95,5.4))];
+    spin=t*700; if(t>4.95){tagTxt='CORNER → GOAL';tagO=1-seg(t,6.0,6.5);} flag=1;
+  } else {                                             // SHOT ON TARGET -> SAVE
+    const x=L(160,420,seg(t,6.6,7.5)), k=seg(t,7.5,7.75);
+    figs.push(fig(x,HOME,k>0?{l1:L(-40,75,k),l2:-8,a1:-50,a2:40}:{run:t*14}));
+    const dv=seg(t,7.8,8.15); figs.push(fig(770,AWAY,{rot:-60*dv,a1:L(10,170,dv),a2:L(-10,150,dv),face:-1}));
+    const bp=lseg(t,7.65,8.15); ball=t<7.65?[x+40,G-16]:bp<1?arc(bp,[460,G-16],[632,G-158],90):[632,G-158];
+    spin=t*900; if(t>8.15){tagTxt='SAVED';tagO=1-seg(t,8.8,9.0);} flag=0;
+  }
+  document.getElementById('figs').innerHTML=figs.join('');
+  document.getElementById('ball').setAttribute('transform',`translate(${ball[0]} ${ball[1]}) rotate(${spin%360})`);
+  document.getElementById('flag').style.opacity=flag;
+  tag.textContent=tagTxt; tag.setAttribute('opacity',tagO);
+  // net ripple
+  const rip=t>1.7&&t<2.4?Math.sin((t-1.7)*30)*6*(1-(t-1.7)/.7):t>4.95&&t<5.6?Math.sin((t-4.95)*30)*6*(1-(t-4.95)/.65):0;
+  document.getElementById('net').setAttribute('transform',`translate(${rip} 0)`);
+  // stat strip: each row appears and counts up with its scene
+  [[1.2,2.9],[4.0,6.2],[8.1,8.9]].forEach(([a,b],i)=>{rows[i].style.opacity=seg(t,a-.3,a);count(rows[i],seg(t,a,b));});
+  const e=document.getElementById('end'),eo=seg(t,9.1,9.5);e.style.opacity=eo;e.style.display=eo>0?'flex':'none';
+  e.querySelector('.sc').style.transform=`scale(${L(.6,1,seg(t,9.3,9.9))})`;
+}
+setT(0);
+</script></body></html>

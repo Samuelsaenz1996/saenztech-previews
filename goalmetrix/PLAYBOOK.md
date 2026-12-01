@@ -26,3 +26,9 @@
 
 ## Learnings
 (The daily task adds dated, data-backed bullets here on Sundays.)
+
+## Marketing strategy beyond posting (research Dec 2026)
+- **Community-first growth.** Reddit sports engagement grew 22% in 2025, with 16B+ monthly views on sports posts. Samuel (manually, following each subreddit's rules) can share stat breakdowns as a contributor, not as ads. Build value first.
+- **Stick-figure animations** (ANIMATION-LIBRARY.md) make the numbers fun to watch: a shot scene, a corner scene and a save scene, each counting up the real projections. Make the ending loop back so it rewatches.
+- **Comment prompts:** "Drop your score" every post. "Comment BOARD for Friday's full board in DMs" once a DM tool is connected.
+- **Never** paid ads or sportsbook links (Meta gambling rules). Grow organic only.
