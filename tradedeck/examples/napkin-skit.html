@@ -171,7 +171,7 @@ svg#world{position:absolute;inset:0;width:1080px;height:1920px}
  <div class="tap" id="tap"></div>
 </div></div>
 
-<div id="end"><h1>Don't send<br>the <em>napkin.</em></h1><p>Describe the job in plain words.<br>MyTradeDeck drafts the quote.<br>Your customer accepts from a link.</p><div class="go">Try a free quote</div><p style="font-size:30px">mytradedeck.com · English &amp; Español</p></div>
+<div id="end"><h1>Don't send<br>the <em>napkin.</em></h1><p>Describe the job in plain words.<br>MyTradeDeck drafts the quote.<br>Your customer accepts from a link.</p><div class="go">Try a free quote</div><p style="font-size:30px">mytradedeck.com · English &amp; Español</p><p style="font-size:26px;letter-spacing:4px;color:#F2B33D;font-weight:700">JOB SITE DIARIES · EP. 1 · NEW EPISODE EVERY TUESDAY</p></div>
 </div>
 <script>
 const G=1235, ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3), lin=t=>t<0?0:t>1?1:t;
@@ -192,7 +192,7 @@ function fig(x,col,o={}){
 function showEmo(id,txt,t,a,b){const e=$(id);const on=t>=a&&t<b;e.textContent=txt;const p=on?Math.min(back((t-a)/.35),1.1):0;e.style.opacity=on?Math.min(1,(t-a)/.15,(b-t)/.15):0;e.style.transform=`scale(${p}) translateY(${on?Math.sin((t-a)*6)*4:0}px)`}
 const bub=(id,t,a,b)=>{const e=$(id),o=Math.min(seg(t,a,a+.25),1-seg(t,b-.2,b));e.style.opacity=o;e.style.transform=`scale(${L(.8,1,back(Math.min(1,(t-a)/.3)))})`};
 function tapAt(t,a,x,y){const e=$('tap');if(t>=a&&t<a+.45){const p=(t-a)/.45;e.style.left=(x-20)+'px';e.style.top=(y-20)+'px';e.style.opacity=1-p;e.style.transform=`scale(${L(.4,1.6,p)})`;return true}return false}
-const CAP=[[0,'Same roof.<br>Two contractors.'],[2.2,'Contractor A,<br><em>11:47 PM:</em>'],[6.2,'Contractor B,<br><em>on site:</em>'],[10.3,'What Maria gets:']];
+const CAP=[[0,'Same roof.<br>Two contractors.'],[2.2,'Napkin Mike,<br><em>11:47 PM:</em>'],[6.2,'Rosa,<br><em>on site:</em>'],[10.3,'What Maria gets:']];
 const JOB="Tear off 24 squares, new synthetic underlayment + ice shield, architectural shingles, ridge vent, haul away.";
 function setT(t){
   // caption
@@ -200,7 +200,7 @@ function setT(t){
   // phone visibility + which screen
   const ph=$('phone'),po=Math.min(seg(t,2.3,2.7),1-seg(t,15.0,15.3));ph.style.opacity=po;ph.style.transform=`translateY(${(1-po)*120}px)`;
   const scr=t<6.2?'s1':t<8.6?'s2':t<10.3?'s3':'s4';['s1','s2','s3','s4'].forEach(s=>$(s).style.opacity=s===scr?1:0);
-  $('owner').textContent=scr==='s1'||scr==='s4'?"Maria's phone":"Contractor B's phone";$('owner').style.opacity=po;
+  $('owner').textContent=scr==='s1'||scr==='s4'?"Maria's phone":"Rosa's phone";$('owner').style.opacity=po;
   $('tap').style.opacity=0;
   // S1 napkin thread: messages drop in
   [2.8,3.3,3.8,4.5,4.9,5.4].forEach((a,i)=>{const m=$('s1').querySelectorAll('.m')[i];const o=seg(t,a,a+.2);m.style.opacity=o;m.style.transform=`translateY(${(1-o)*10}px)`});

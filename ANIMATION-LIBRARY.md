@@ -38,3 +38,29 @@ Rotate trades (roofing, painting, drywall, landscaping, cleaning, remodel). Use 
 |---|---|
 | reel-build.html | A website assembles itself, then a real client screenshot |
 | *Ideas to build next* | "The customer who left": a stick customer searches Google, finds an old site, walks away to a competitor; then the same search finds the new site and they walk in the door. "Phone tag": an owner juggles calls and paper, then a Power App handles the requests. "3-second test": a stick visitor lands on a site and a timer counts; the bad site loses them, the good site gets the call. "Menu in two languages": an EN/ES toggle and two customers both smile. |
+
+## Series (recurring characters)
+Each brand has a `SERIES.md` with its cast, looks, running gags, season arc and episode log:
+- TradeDeck "Job Site Diaries" (Tue)
+- Matchday FC (Sat)
+- Saenztech "Open for Business" (Thu)
+
+Before making an episode:
+1. Read SERIES.md.
+2. Continue the arc.
+3. Reuse at least one running gag.
+4. Log the episode.
+
+Characters must look identical every time: same colors, hat and accessory.
+
+## Improvement backlog (each new episode adds ONE, then tick it here)
+- [ ] Faces: blinking eyes, and mouths that open when a character talks
+- [ ] Squash and stretch on jumps, and anticipation before a kick
+- [ ] Camera moves: a quick zoom-in on the punchline, a small shake on goals
+- [ ] Motion trail behind the ball, and its shadow on the grass
+- [ ] Speech-bubble typing ("…") before a text appears
+- [ ] Backgrounds per trade or setting (a roof with ladder, a kitchen, a taco truck, a stadium at night)
+- [ ] A "Previously on…" 1-second cold open showing the last episode's gag
+- [ ] A seamless loop: the last frame matches the first
+- [ ] Sound-ready: an optional SFX track (whistle, cash, crowd) mixed with ffmpeg. The video must still work muted
+- [ ] A season scoreboard and episode counter as a lower-third

@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css"><script src="../../shared/fig.js"></script>
+<style>
+body{background:#EDE6D8}
+.p{position:relative;width:1080px;height:1350px;overflow:hidden;background:repeating-linear-gradient(90deg,#efe8da 0 120px,#e9e1d1 120px 240px)}
+.sign{position:absolute;left:70px;right:70px;top:60px;background:#F2B33D;border:8px solid #10141B;border-radius:10px;padding:26px 34px;transform:rotate(-1.2deg);box-shadow:8px 10px 0 #10141B}
+.sign small{display:block;font-weight:700;font-size:24px;letter-spacing:6px}
+.sign h1{margin:4px 0 0;font-size:96px;line-height:.9;letter-spacing:-.04em}
+.sign .bolt{position:absolute;width:18px;height:18px;border-radius:50%;background:#10141B}
+.tape{position:absolute;background:rgba(255,255,255,.88);padding:10px 16px;font-family:Mono;font-size:21px;line-height:1.25;color:#10141B;box-shadow:0 2px 0 rgba(0,0,0,.08);width:190px;text-align:center}
+.tape b{display:block;font-family:Inter;font-size:27px;letter-spacing:-.02em}
+.say{position:absolute;background:#fff;border:3px solid #10141B;border-radius:22px;padding:10px 16px;font-weight:600;font-size:23px;line-height:1.2;max-width:200px}
+.foot{position:absolute;left:0;right:0;bottom:46px;text-align:center;font-weight:700;font-size:30px}
+.foot span{color:#2A5BD7}
+.brand{position:absolute;left:70px;bottom:110px}
+</style></head><body><div class="p">
+<div class="sign"><i class="bolt" style="left:14px;top:14px"></i><i class="bolt" style="right:14px;top:14px"></i><small>MYTRADEDECK PRESENTS · SEASON 1</small><h1>Job Site<br>Diaries</h1></div>
+<svg id="w" width="1080" height="1350" style="position:absolute;inset:0"></svg>
+<div class="say" style="left:20px;top:560px">I'll text you tonight 👍</div>
+<div class="say" style="left:215px;top:400px;border-color:#2A5BD7">Sent. She already accepted.</div>
+<div class="say" style="left:440px;top:560px">What's included? 🤔</div>
+<div class="say" style="left:640px;top:400px">¿Y la cotización, mija?</div>
+<div class="say" style="left:850px;top:560px">Itemize it. ALL of it.</div>
+<div class="tape" style="left:20px;top:1010px;transform:rotate(-3deg)"><b>Napkin Mike</b>roofer · texts at 11:47 PM</div>
+<div class="tape" style="left:225px;top:1030px;transform:rotate(2deg)"><b>Rosa</b>remodeler · quotes in 2 languages</div>
+<div class="tape" style="left:440px;top:1010px;transform:rotate(-1deg)"><b>Maria</b>homeowner · reads every line</div>
+<div class="tape" style="left:655px;top:1035px;transform:rotate(3deg)"><b>Don Chuy</b>crew lead · old school</div>
+<div class="tape" style="left:865px;top:1010px;transform:rotate(-2deg);width:200px"><b>Mr. Henderson</b>wants it in writing</div>
+<div class="brand"><span class="mk">M</span><span>My<em>TradeDeck</em></span></div>
+<div class="foot">New episode every <span>Tuesday</span> · Ep. 1: "Don't send the napkin"</div>
+</div><script>
+const G=960,w=document.getElementById('w');
+let s=`<rect x="0" y="${G}" width="1080" height="390" fill="#cfc5b3"/><line x1="0" y1="${G}" x2="1080" y2="${G}" stroke="#10141B" stroke-width="6"/>`;
+// Mike: napkin in hand, hat floating off
+s+=fig(120,G,'#9A8F7A',{a1:70,a2:20});s+=`<rect x="170" y="${G-245}" width="46" height="34" rx="4" fill="#fbf8ef" stroke="#10141B" stroke-width="2" transform="rotate(-12 190 ${G-230})"/>`;
+s+=`<path transform="rotate(-25 120 ${G-370})" d="M94 ${G-358} a28 24 0 0 1 56 0 h9 v7 h-74 v-7z" fill="#C9B98C"/><text x="160" y="${G-380}" font-size="30">💨</text>`;
+// Rosa with phone + Accepted pill
+s+=fig(330,G,'#2A5BD7',{hat:'#A8811F',a1:120,a2:20,face:1});s+=`<rect x="378" y="${G-300}" width="34" height="56" rx="7" fill="#10141B"/><rect x="384" y="${G-292}" width="22" height="40" rx="3" fill="#E8F5EE"/><text x="395" y="${G-266}" font-size="18" text-anchor="middle" fill="#17795A" font-weight="700">✓</text>`;
+// Maria arms crossed-ish
+s+=fig(545,G,'#5B6474',{a1:60,a2:-60});
+// Don Chuy with white hat, hands on hips
+s+=fig(760,G,'#17795A',{hat:'#FFFFFF',a1:35,a2:-35,face:-1});
+// Henderson with glasses + magnifying glass
+s+=fig(960,G,'#7A5BA8',{glasses:true,a1:120,face:-1});s+=`<circle cx="905" cy="${G-290}" r="26" fill="rgba(200,230,255,.5)" stroke="#10141B" stroke-width="6"/><line x1="923" y1="${G-270}" x2="945" y2="${G-245}" stroke="#10141B" stroke-width="8" stroke-linecap="round"/>`;
+w.innerHTML=s;
+</script></body></html>
