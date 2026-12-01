@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<style>
+html,body{width:1080px;height:1920px}
+.stage{position:relative;width:1080px;height:1920px;background:linear-gradient(180deg,#10141B 0%,#1B2333 100%);overflow:hidden;color:#fff;padding:110px 80px;display:flex;flex-direction:column;gap:40px}
+.brand{color:#fff}.brand .mk{background:#fff;color:#10141B}
+.hook{font-weight:700;font-size:84px;line-height:1.04;letter-spacing:-2px}.hook em{font-style:normal;color:#7FA3FF}
+.input{position:relative;background:#fff;color:#10141B;border-radius:26px;padding:32px 36px;font-size:34px;line-height:1.4;min-height:220px}
+.input small{display:block;font-size:20px;font-weight:700;letter-spacing:2px;color:#5B6474;margin-bottom:10px}
+.caret{display:inline-block;width:3px;height:38px;background:#2A5BD7;vertical-align:-6px;margin-left:2px}
+.btn{position:relative;align-self:flex-start;padding:24px 40px;border-radius:999px;background:#2A5BD7;font-weight:700;font-size:34px}
+.doc{position:relative;background:#fff;color:#10141B;border-radius:26px;padding:34px 38px;display:flex;flex-direction:column}
+.li{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid #E2E6EC;font-size:30px;font-weight:600}
+.li b{font-family:Mono}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:22px;font-size:30px}
+.tot b{font-family:Mono;font-size:64px}
+.sent{position:relative;align-self:center;padding:22px 40px;border-radius:999px;background:#17795A;font-weight:800;font-size:38px}
+.end{position:absolute;inset:0;background:#2A5BD7;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:36px;text-align:center;padding:80px}
+.end h2{margin:0;font-size:110px;line-height:1;letter-spacing:-3px}
+.end p{margin:0;font-size:42px;opacity:.9}
+.end .u{padding:22px 44px;border-radius:999px;background:#fff;color:#1B3E9B;font-weight:800;font-size:40px}
+</style></head><body><div class="stage">
+<img src="../photos/roofer.webp" style="position:absolute;left:0;bottom:0;width:100%;height:760px;object-fit:cover;opacity:.55;-webkit-mask-image:linear-gradient(180deg,transparent,#000 45%);mask-image:linear-gradient(180deg,transparent,#000 45%)">
+<div class="brand" style="position:relative"><span class="mk">M</span><span>My<em style="color:#7FA3FF">TradeDeck</em></span></div>
+<div class="hook" id="hook">Watch a quote <em>build itself.</em></div>
+<div class="input" id="inp"><small>DESCRIBE THE JOB</small><span id="typed"></span><span class="caret" id="caret"></span></div>
+<div class="btn" id="btn">Generate quote</div>
+<div class="doc" id="doc">
+ <div class="li"><span>Tear-off &amp; disposal</span><b data-v="2150">$0</b></div>
+ <div class="li"><span>Architectural shingles · 24 sq</span><b data-v="9600">$0</b></div>
+ <div class="li"><span>Underlayment &amp; flashing</span><b data-v="1850">$0</b></div>
+ <div class="li"><span>Ridge vents · 2</span><b data-v="640">$0</b></div>
+ <div class="tot"><span>Total</span><b id="total">$0</b></div>
+</div>
+<div class="sent" id="sent">✓ Sent to client</div>
+<div class="end" id="end"><h2>Quotes that win jobs.</h2><p>English &amp; Español · 3 quotes free</p><div class="u">mytradedeck.com</div></div>
+</div>
+<script>
+const TXT="Replace roof on 2-story house, 24 squares, architectural shingles, haul away old roof.";
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);const seg=(t,a,b)=>ease((t-a)/(b-a));
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+function setT(t){
+  const n=Math.floor(Math.max(0,Math.min(1,(t-.6)/2.6))*TXT.length);
+  document.getElementById('typed').textContent=TXT.slice(0,n);
+  document.getElementById('caret').style.opacity=(t<3.4&&Math.floor(t*3)%2===0)||t<3.2?1:0;
+  const b=document.getElementById('btn');const press=t>3.5&&t<3.8;b.style.transform=`scale(${press?.94:1})`;b.style.background=press?'#1B3E9B':'#2A5BD7';
+  const d=document.getElementById('doc');const dd=seg(t,3.9,4.4);d.style.opacity=dd;d.style.transform=`translateY(${(1-dd)*60}px)`;
+  let tot=0;document.querySelectorAll('.li').forEach((li,i)=>{const p=seg(t,4.3+i*.45,4.9+i*.45);li.style.opacity=p;const v=+li.querySelector('b').dataset.v*p;tot+=v;li.querySelector('b').textContent=fmt(v)});
+  document.getElementById('total').textContent=fmt(tot);
+  const s=seg(t,6.6,7.0);const se=document.getElementById('sent');se.style.opacity=s;se.style.transform=`scale(${.6+.4*s})`;
+  const e=seg(t,8.0,8.5);const en=document.getElementById('end');en.style.opacity=e;en.style.display=e>0?'flex':'none';
+}
+setT(0);
+</script></body></html>
