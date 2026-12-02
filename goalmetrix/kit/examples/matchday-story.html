@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<!-- Matchday Story (1080x1920 still): "Today's numbers", posted 60-90 min before the first kickoff.
+     DATA: up to 4 matches from data/<day>.json for that day (free game first). Kickoff shown in Denver time.
+     Text stays in y 250-1620 (Story safe zone). -->
+<style>
+html,body{width:1080px;height:1920px;margin:0}
+.p{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 50% at 50% 20%,#1b2b44 0,#0a0e16 70%)}
+.wm{position:absolute;left:80px;top:270px;height:46px}
+.k{position:absolute;left:80px;top:350px;font-family:Cond;font-weight:700;font-size:34px;letter-spacing:8px;color:#f2b33d}
+h1{position:absolute;left:80px;top:396px;margin:0;font-family:Cond;font-weight:800;font-size:150px;line-height:.84;color:#eef2f8;text-transform:uppercase}
+#list{position:absolute;left:60px;right:60px;top:690px;display:flex;flex-direction:column;gap:22px}
+.m{position:relative;border-radius:28px;background:#131a26;overflow:hidden}
+.m .tb{position:absolute;left:0;top:0;bottom:0;width:16px;background:linear-gradient(var(--h) 0 50%,var(--a) 50% 100%)}
+.m .in{padding:22px 28px 22px 44px}
+.top{display:flex;justify-content:space-between;align-items:baseline;font-family:Cond;text-transform:uppercase}
+.top b{font-weight:800;font-size:46px;color:#eef2f8}
+.top span{font-weight:700;font-size:28px;color:#96a3b8;letter-spacing:2px;white-space:nowrap;padding-left:14px}
+.st{display:flex;gap:26px;margin-top:10px;font-family:Cond;text-transform:uppercase}
+.st div{font-size:24px;color:#96a3b8;font-weight:700;letter-spacing:2px}
+.st div b{display:block;font-size:48px;color:#f2b33d;letter-spacing:0;line-height:1}
+.top .free{color:#0a0e16;padding-left:10px;display:inline-block;margin-left:10px;background:#f2b33d;color:#0a0e16;border-radius:8px;padding:2px 10px;font-size:22px;letter-spacing:2px;vertical-align:middle}
+.ft{position:absolute;left:0;right:0;top:1560px;text-align:center;font-family:Cond;font-weight:700;font-size:30px;letter-spacing:3px;color:#96a3b8;text-transform:uppercase}
+</style></head><body><div class="p">
+<img class="wm" src="../brand/wordmark-ball-dark.svg">
+<div class="k">MATCHDAY · KICKOFF SOON</div>
+<h1>Today's<br>numbers</h1>
+<div id="list"></div>
+<div class="ft">Full breakdowns free · tap the link · 21+</div>
+</div><script>
+// DATA (sample) — replace from data/<day>.json. ko = kickoff in Denver time.
+const M=[
+ {h:"Chelsea",a:"Crystal Palace",hc:"#034694",ac:"#1B458F",ac2:"#C4122E",ko:"12:30 PM",score:"2–1",shots:26.8,corners:10.3,cards:5.1,free:true},
+ {h:"Liverpool",a:"Sunderland",hc:"#C8102E",ac:"#EB172B",ac2:"#211E1E",ko:"12:30 PM",score:"2–1",shots:29.4,corners:9.6,cards:4.3},
+ {h:"Man City",a:"Leeds",hc:"#6CABDD",ac:"#FFCD00",ko:"12:30 PM",score:"2–1",shots:25.8,corners:9.1,cards:4.1},
+ {h:"Aston Villa",a:"Everton",hc:"#670E36",ac:"#003399",ko:"1:15 PM",score:"2–1",shots:29.9,corners:9.6,cards:4.3}];
+document.getElementById('list').innerHTML=M.slice(0,4).map(m=>`<div class="m" style="--h:${m.hc};--a:${m.ac}"><div class="tb"></div><div class="in">
+<div class="top"><b>${m.h} v ${m.a}${m.free?'<span class="free">FREE</span>':''}</b><span>${m.ko}</span></div>
+<div class="st"><div><b>${m.score}</b>Predicted</div><div><b>${m.shots.toFixed(1)}</b>Shots</div><div><b>${m.corners.toFixed(1)}</b>Corners</div><div><b>${m.cards.toFixed(1)}</b>Cards</div></div></div></div>`).join('');
+</script></body></html>
