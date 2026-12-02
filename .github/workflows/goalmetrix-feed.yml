@@ -7,6 +7,10 @@ on:
   schedule:
     - cron: "40 23 * * *"
   workflow_dispatch:
+    inputs:
+      day:
+        description: "Day to fetch (YYYY-MM-DD). Empty = tomorrow."
+        required: false
 
 permissions:
   contents: write
@@ -19,12 +23,13 @@ jobs:
       - name: Fetch feed
         run: |
           set -euo pipefail
-          TOMORROW=$(TZ=America/Denver date -d tomorrow +%F)
+          TOMORROW="${{ inputs.day }}"
+          [ -n "$TOMORROW" ] || TOMORROW=$(TZ=America/Denver date -d tomorrow +%F)
           YESTERDAY=$(TZ=America/Denver date -d yesterday +%F)
           IDS=""
           if [ -f "goalmetrix/data/$YESTERDAY.json" ]; then IDS=$(jq -r '[.matches[].id] | join(",")' "goalmetrix/data/$YESTERDAY.json"); fi
-          curl -fsS --retry 3 --retry-delay 10 --max-time 90 -D /tmp/h.txt \
-            "https://goalmetrix.app/api/social/feed?day=$TOMORROW&results=$IDS" -o /tmp/feed.json
+          curl -fsSL --retry 3 --retry-delay 10 --max-time 90 -D /tmp/h.txt \
+            "https://www.goalmetrix.app/api/social/feed?day=$TOMORROW&results=$IDS" -o /tmp/feed.json
           if ! jq -e '.matches | type == "array"' /tmp/feed.json > /dev/null; then echo "Feed did not return JSON."; cat /tmp/h.txt; head -c 300 /tmp/feed.json; exit 1; fi
           cp /tmp/feed.json "goalmetrix/data/$TOMORROW.json"
           if [ -n "$IDS" ]; then jq '{day: "'"$YESTERDAY"'", results}' /tmp/feed.json > "goalmetrix/data/results-$YESTERDAY.json"; fi
