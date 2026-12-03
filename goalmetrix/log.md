@@ -6,6 +6,8 @@
 
 | Post date | Type | Match(es) | Files |
 |---|---|---|---|
+| 2026-12-03 | Free Match Breakdown carousel (4) + Story + Matchday Story | Tottenham v Fulham (feature); Monterrey v Guadalajara Chivas (matchday story) | 2026-12-03-1..4.jpg, 2026-12-03-story.jpg, 2026-12-03-matchday.jpg |
 
 ## Performance notes
 (The daily task updates this from Buffer metrics.)
+- 2026-12-02: 9 sent posts in the last 21 days on IG+FB; reach/engagement all 0–1, too little data to rank yet. Defaulting to the core breakdown carousel.
