@@ -20,3 +20,4 @@ Ep 1 Dave can't find Lupe on Google → Google profile fixed, Dave arrives → E
 ## Episode log
 | Ep | Date | Title | File | Result |
 |---|---|---|---|---|
+| 1 | 2026-12-03 | The Invisible Taco Shop (Google Business Profile) | src/2026-12-03.html | upgrade: blinking eyes + talking mouths |

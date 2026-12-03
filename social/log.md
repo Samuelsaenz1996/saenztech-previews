@@ -7,6 +7,8 @@
 | 2026-12-02 | Real work | Sabor de Mi Tierra — built from scratch, not a template |
 | 2026-12-01 | F (tip) | 3 things customers look for on your website | Full-bleed photo + numbered tips (shop-checkout) |
 | 2026-12-02 | A (real work) | Built from scratch, not a template: Sabor de Mi Tierra | Device mockup (laptop + phone) + story |
+| 2026-12-03 | E (marketing: Google Business Profile) | Open for Business Ep. 1: Dave can't find Lupe's Tacos on Google, the crew builds her profile, Dave walks in | Stick-figure skit REEL 13 s (search card -> profile checklist -> top result), story = same MP4 |
 
 ## Performance notes
 (The daily task updates this from Buffer metrics.)
+- 2026-12-03: Only 2 days of data, reach 0-6 per post, no engagement yet. Too early to rank; best reach so far is the 3-site concept carousel (6).
