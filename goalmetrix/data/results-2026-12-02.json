@@ -1,0 +1,167 @@
+{
+  "day": "2026-12-02",
+  "results": [
+    {
+      "id": "af-1557490",
+      "status": "finished",
+      "home": "Chelsea",
+      "away": "Crystal Palace",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "shots": {
+        "home": 24,
+        "away": 9
+      },
+      "shotsOnTarget": {
+        "home": 10,
+        "away": 2
+      },
+      "corners": {
+        "home": 12,
+        "away": 1
+      },
+      "fouls": {
+        "home": 4,
+        "away": 12
+      },
+      "cards": 5
+    },
+    {
+      "id": "af-1557492",
+      "status": "finished",
+      "home": "Hull City",
+      "away": "Nottingham Forest",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "shots": {
+        "home": 17,
+        "away": 12
+      },
+      "shotsOnTarget": {
+        "home": 6,
+        "away": 4
+      },
+      "corners": {
+        "home": 8,
+        "away": 2
+      },
+      "fouls": {
+        "home": 11,
+        "away": 13
+      },
+      "cards": 4
+    },
+    {
+      "id": "af-1557493",
+      "status": "finished",
+      "home": "Liverpool",
+      "away": "Sunderland",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "shots": {
+        "home": 27,
+        "away": 10
+      },
+      "shotsOnTarget": {
+        "home": 7,
+        "away": 2
+      },
+      "corners": {
+        "home": 10,
+        "away": 2
+      },
+      "fouls": {
+        "home": 6,
+        "away": 8
+      },
+      "cards": 2
+    },
+    {
+      "id": "af-1557494",
+      "status": "finished",
+      "home": "Manchester City",
+      "away": "Leeds",
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "shots": {
+        "home": 11,
+        "away": 9
+      },
+      "shotsOnTarget": {
+        "home": 3,
+        "away": 1
+      },
+      "corners": {
+        "home": 5,
+        "away": 5
+      },
+      "fouls": {
+        "home": 9,
+        "away": 13
+      },
+      "cards": 0
+    },
+    {
+      "id": "af-1557487",
+      "status": "finished",
+      "home": "Aston Villa",
+      "away": "Everton",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "shots": {
+        "home": 14,
+        "away": 14
+      },
+      "shotsOnTarget": {
+        "home": 4,
+        "away": 3
+      },
+      "corners": {
+        "home": 9,
+        "away": 6
+      },
+      "fouls": {
+        "home": 9,
+        "away": 9
+      },
+      "cards": 7
+    },
+    {
+      "id": "af-1557488",
+      "status": "finished",
+      "home": "Bournemouth",
+      "away": "Brighton",
+      "score": {
+        "home": 0,
+        "away": 0
+      },
+      "shots": {
+        "home": 13,
+        "away": 15
+      },
+      "shotsOnTarget": {
+        "home": 4,
+        "away": 3
+      },
+      "corners": {
+        "home": 1,
+        "away": 7
+      },
+      "fouls": {
+        "home": 13,
+        "away": 19
+      },
+      "cards": 3
+    }
+  ]
+}
