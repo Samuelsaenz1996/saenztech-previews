@@ -8,6 +8,7 @@
 | 2026-12-01 | F (tip) | 3 things customers look for on your website | Full-bleed photo + numbered tips (shop-checkout) |
 | 2026-12-02 | A (real work) | Built from scratch, not a template: Sabor de Mi Tierra | Device mockup (laptop + phone) + story |
 | 2026-12-03 | E (marketing: Google Business Profile) | Open for Business Ep. 1: Dave can't find Lupe's Tacos on Google, the crew builds her profile, Dave walks in | Stick-figure skit REEL 13 s (search card -> profile checklist -> top result), story = same MP4 |
+| 2026-12-04 | D (Power Platform: inventory) | Inventory on a clipboard? Scan it instead (Power Apps stock count + Power Automate low-stock alert, CONCEPT) | Split light: warehouse photo top + tablet app mockup + alert card; dedicated "This or that" story. NOT SCHEDULED: Saenztech channels missing from Buffer; captions in captions/2026-12-04.md |
 
 ## Performance notes
 (The daily task updates this from Buffer metrics.)

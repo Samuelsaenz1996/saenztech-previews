@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<style>
+.post{background:var(--light);color:var(--ink);padding:0;gap:0}
+.hero{position:relative;height:560px;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;filter:saturate(.9)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,17,31,.72) 0%,rgba(7,17,31,.25) 45%,rgba(7,17,31,.55) 100%)}
+.hero .brand{position:absolute;left:88px;top:72px;color:#fff}
+.tag{position:absolute;right:88px;top:74px;padding:10px 20px;border:2px solid rgba(255,255,255,.7);border-radius:999px;color:#fff;font-weight:700;font-size:20px;letter-spacing:3px}
+.copy{position:absolute;left:88px;top:600px;width:470px;display:flex;flex-direction:column;gap:22px}
+.copy .eyebrow{color:#9A6A12}
+.copy h1{font-size:66px;letter-spacing:-2.5px;color:var(--ink)}
+.copy h1 em{color:#B7791F}
+.copy .sub{font-size:28px;color:#46556A}
+/* tablet app */
+.tab{position:absolute;left:600px;top:330px;width:400px;height:650px;border:12px solid #0B1626;border-radius:38px;background:#fff;overflow:hidden;box-shadow:0 50px 90px rgba(7,17,31,.45);font-family:Inter}
+.tab .top{background:#742774;color:#fff;padding:22px 22px 16px;font-weight:700;font-size:23px}
+.tab .top small{display:block;font-weight:400;font-size:15px;opacity:.85;margin-top:4px}
+.search{margin:14px 18px 6px;padding:11px 14px;border-radius:10px;background:#F1F3F7;color:#7A8699;font-size:15px}
+.it{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #E9EDF3}
+.sw{flex:0 0 46px;height:46px;border-radius:10px;background:#EEE6F2;display:flex;align-items:center;justify-content:center;color:#742774;font-weight:700;font-size:15px}
+.it div{flex:1;font-size:17px;font-weight:600;color:#1B2433}
+.it div span{display:block;font-size:13px;font-weight:400;color:#6A778A;margin-top:2px}
+.qty{font-family:SG;font-weight:700;font-size:22px;color:#1B2433}
+.qty.low{color:#C2410C}
+.bar{height:6px;border-radius:3px;background:#E9EDF3;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#742774}
+.bar.low i{background:#EA580C}
+.scan{position:absolute;left:18px;right:18px;bottom:18px;padding:15px;border-radius:12px;background:#742774;color:#fff;text-align:center;font-weight:700;font-size:17px}
+/* teams alert */
+.alert{position:absolute;left:88px;top:1030px;width:640px;padding:20px 24px;border-radius:20px;background:#fff;border:1px solid #DCE2EE;box-shadow:0 24px 50px rgba(7,17,31,.18);display:flex;gap:16px;align-items:flex-start}
+.alert .ic{flex:0 0 48px;height:48px;border-radius:12px;background:var(--ink);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:SG;font-weight:700;font-size:24px}
+.alert b{display:block;font-size:20px;color:#1B2433}
+.alert p{margin:4px 0 0;font-size:17px;line-height:1.35;color:#46556A}
+.alert small{font-size:14px;color:#8794A7;font-weight:500}
+.steps{position:absolute;left:88px;top:1020px;display:flex;flex-direction:column;gap:12px}
+.steps div{font-size:22px;font-weight:600;color:#1B2433;display:flex;gap:12px;align-items:center}
+.steps div i{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--gold);font-style:normal;font-family:SG;font-size:16px;display:flex;align-items:center;justify-content:center}
+.cta{position:absolute;left:88px;right:88px;bottom:72px;margin:0}
+.cta .url{color:var(--ink)}
+</style></head>
+<body><div class="post">
+  <div class="hero"><img src="../photos/warehouse.webp"><div class="shade"></div>
+    <div class="brand"><span>saenz<b>tech</b></span><i></i></div>
+    <div class="tag">CONCEPT</div>
+  </div>
+  <div class="copy">
+    <div class="eyebrow">Microsoft Power Apps</div>
+    <h1>Inventory on a clipboard? <em>Scan it instead.</em></h1>
+    <p class="sub">Count and reorder from any phone. No more retyping into Excel.</p>
+  </div>
+  <div class="tab">
+    <div class="top">Stock Count<small>Main warehouse · Aisle B</small></div>
+    <div class="search">Search or scan an item</div>
+    <div class="it"><span class="sw">BX</span><div>Shipping boxes, L<span>Bin B-04</span><p class="bar"><i style="width:82%"></i></p></div><b class="qty">164</b></div>
+    <div class="it"><span class="sw">TP</span><div>Packing tape<span>Bin B-07</span><p class="bar low"><i style="width:14%"></i></p></div><b class="qty low">12</b></div>
+    <div class="it"><span class="sw">LB</span><div>Thermal labels<span>Bin B-09</span><p class="bar"><i style="width:56%"></i></p></div><b class="qty">48</b></div>
+    <div class="it"><span class="sw">GL</span><div>Work gloves, M<span>Bin B-12</span><p class="bar low"><i style="width:10%"></i></p></div><b class="qty low">6</b></div>
+    <div class="scan">Scan barcode</div>
+  </div>
+  <div class="alert"><span class="ic">!</span><div><b>2 items below reorder point</b><p>Packing tape, work gloves. Approve the reorder?</p><small>Power Automate · just now</small></div></div>
+  <div class="cta"><div class="url">saenz-tech.com</div><div class="pill">DM “APPS”</div></div>
+</div></body></html>
