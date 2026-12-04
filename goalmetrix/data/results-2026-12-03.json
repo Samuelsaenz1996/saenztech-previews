@@ -1,0 +1,59 @@
+{
+  "day": "2026-12-03",
+  "results": [
+    {
+      "id": "af-1557496",
+      "status": "live",
+      "home": "Tottenham",
+      "away": "Fulham",
+      "score": {
+        "home": 0,
+        "away": 1
+      },
+      "shots": {
+        "home": 12,
+        "away": 9
+      },
+      "shotsOnTarget": {
+        "home": 1,
+        "away": 4
+      },
+      "corners": {
+        "home": 5,
+        "away": 1
+      },
+      "fouls": {
+        "home": 15,
+        "away": 8
+      },
+      "cards": 3
+    },
+    {
+      "id": "af-1653453",
+      "status": "live",
+      "home": "Monterrey",
+      "away": "Guadalajara Chivas",
+      "score": {
+        "home": 0,
+        "away": 0
+      },
+      "shots": {
+        "home": 17,
+        "away": 17
+      },
+      "shotsOnTarget": {
+        "home": 5,
+        "away": 5
+      },
+      "corners": {
+        "home": 6,
+        "away": 5
+      },
+      "fouls": {
+        "home": 14,
+        "away": 13
+      },
+      "cards": 5
+    }
+  ]
+}
