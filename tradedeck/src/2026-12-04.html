@@ -1,0 +1,100 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<style>
+html,body{width:1080px;height:1920px}
+.stage{position:relative;width:1080px;height:1920px;background:linear-gradient(180deg,#10141B 0%,#1A2131 100%);overflow:hidden;color:#fff}
+.brand{position:absolute;left:80px;top:120px;color:#fff}.brand .mk{background:#fff;color:#10141B}
+.hook{position:absolute;left:80px;right:80px;top:290px;font-weight:700;font-size:82px;line-height:1.04;letter-spacing:-2.5px}
+.hook em{font-style:normal;color:#7FA3FF}
+.label{position:absolute;top:490px;left:80px;padding:12px 24px;border-radius:999px;font-weight:800;font-size:26px;letter-spacing:3px}
+.lb{background:#C0392B}.la{background:#17795A}
+/* frame that holds both cards */
+.frame{position:absolute;left:80px;right:80px;top:575px;height:690px}
+/* napkin / notebook */
+.paper{position:absolute;inset:0;background:#FBF7EC;border-radius:10px;transform:rotate(-1.6deg);box-shadow:0 30px 60px rgba(0,0,0,.45);
+ background-image:repeating-linear-gradient(180deg,transparent 0 69px,#B9CBE4 69px 71px);background-position:0 40px;overflow:hidden}
+.paper:before{content:"";position:absolute;top:0;bottom:0;left:92px;width:2px;background:#E6A3A3}
+.ring{position:absolute;right:70px;top:420px;width:220px;height:220px;border-radius:50%;border:14px solid rgba(140,96,50,.16);filter:blur(1px)}
+.hw{position:absolute;left:120px;font-family:"Comic Relief",cursive;color:#2B3A67;font-size:50px;white-space:nowrap}
+.strike{position:relative}.strike:after{content:"";position:absolute;left:-6px;right:-6px;top:52%;height:5px;background:#2B3A67;transform:rotate(-4deg)}
+/* clean quote */
+.wipe{position:absolute;inset:-30px;overflow:hidden}
+.doc{position:absolute;left:30px;right:30px;top:30px;bottom:30px;background:#fff;color:#10141B;border-radius:26px;padding:30px 40px;display:flex;flex-direction:column;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:16px;border-bottom:2px solid #10141B}
+.dh .biz{font-weight:700;font-size:34px;letter-spacing:-.5px}
+.dh .meta{font-size:22px;color:#5B6474;margin-top:6px}
+.ex{padding:8px 16px;border-radius:999px;background:#E9EFFC;color:#1B3E9B;font-weight:800;font-size:19px;letter-spacing:2px}
+.li{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid #E2E6EC;font-size:29px;font-weight:600}
+.li span small{display:block;font-size:21px;font-weight:500;color:#5B6474;margin-top:3px}
+.li b{font-family:Mono;font-weight:500}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;font-size:30px;font-weight:600}
+.tot b{font-family:Mono;font-size:62px;font-weight:500}
+.dep{margin-top:auto;display:flex;justify-content:space-between;align-items:center;background:#F6F7F9;border-radius:14px;padding:16px 20px;font-size:24px;color:#5B6474;font-weight:600}
+.dep b{color:#10141B}
+.seam{position:absolute;top:-30px;bottom:-30px;width:8px;background:#7FA3FF;box-shadow:0 0 40px 10px rgba(127,163,255,.6)}
+.sent{position:absolute;right:80px;top:482px;transform-origin:right center;padding:12px 26px;border-radius:999px;background:#fff;color:#17795A;font-weight:800;font-size:28px;white-space:nowrap}
+.photo{position:absolute;left:0;bottom:0;width:100%;height:640px;object-fit:cover;opacity:.4;-webkit-mask-image:linear-gradient(180deg,transparent,#000 60%);mask-image:linear-gradient(180deg,transparent,#000 60%)}
+.end{position:absolute;inset:0;background:#2A5BD7;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:40px;text-align:center;padding:330px 80px 0}
+.end .brand{position:static;font-size:40px}.end .brand .mk{width:62px;height:62px;font-size:34px}
+.end .brand em{color:#fff;opacity:.85}
+.end h2{margin:0;font-size:116px;line-height:1;letter-spacing:-3.5px}
+.end p{margin:0;font-size:42px;line-height:1.35;opacity:.92}
+.end .u{padding:24px 48px;border-radius:999px;background:#fff;color:#1B3E9B;font-weight:800;font-size:44px}
+.end .f{font-size:30px;font-weight:600;opacity:.85}
+</style></head><body><div class="stage">
+<img class="photo" src="../photos/paint-roller.webp">
+<div class="brand"><span class="mk">M</span><span>My<em style="color:#7FA3FF">TradeDeck</em></span></div>
+<div class="hook">Same job, same price.<br><em>Which quote wins?</em></div>
+<div class="label lb" id="lb">BEFORE</div>
+<div class="label la" id="la">AFTER</div>
+<div class="frame">
+ <div class="paper" id="paper">
+  <div class="ring"></div>
+  <div class="hw" style="top:58px;transform:rotate(-2deg)" data-s="0.4">Paint liv rm + hallway</div>
+  <div class="hw" style="top:198px;transform:rotate(1deg)" data-s="0.9">walls - 2 coats</div>
+  <div class="hw" style="top:268px;transform:rotate(-1deg)" data-s="1.3">trim <span class="strike">?</span> maybe</div>
+  <div class="hw" style="top:408px;transform:rotate(1.5deg)" data-s="1.7">paint $$ - I'll get it</div>
+  <div class="hw" style="top:548px;font-size:66px;transform:rotate(-3deg)" data-s="2.1"><span class="strike">2400</span>&nbsp; $2800-ish??</div>
+ </div>
+ <div class="wipe" id="wipe">
+  <div class="doc">
+   <div class="dh"><div><div class="biz">Brightline Painting Co.</div><div class="meta">Quote #1042 · Interior repaint · Valid 30 days</div></div><div class="ex">EXAMPLE</div></div>
+   <div class="li"><span>Prep, patch &amp; sand<small>Living room + hallway</small></span><b data-v="380">$0</b></div>
+   <div class="li"><span>Walls · 2 coats<small>approx. 1,150 sq ft</small></span><b data-v="1610">$0</b></div>
+   <div class="li"><span>Trim &amp; doors<small>Semi-gloss, 6 doors</small></span><b data-v="340">$0</b></div>
+   <div class="li"><span>Paint &amp; materials<small>Included, no surprises</small></span><b data-v="470">$0</b></div>
+   <div class="tot"><span>Total</span><b id="total">$0</b></div>
+   <div class="dep" id="dep"><span>Deposit 30% · <b>$840</b></span><span>Pay by card</span></div>
+  </div>
+ </div>
+ <div class="seam" id="seam"></div>
+</div>
+<div class="sent" id="sent">✓ Sent to client</div>
+<div class="end" id="end">
+ <div class="brand"><span class="mk" style="background:#fff;color:#2A5BD7">M</span><span>My<em>TradeDeck</em></span></div>
+ <h2>Look like the pro you are.</h2>
+ <p>Describe the job.<br>Get a clean quote in seconds.</p>
+ <div class="u">mytradedeck.com</div>
+ <div class="f">3 quotes free · English &amp; Español</div>
+</div>
+</div>
+<script>
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);const seg=(t,a,b)=>ease((t-a)/(b-a));
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const $=id=>document.getElementById(id);
+function setT(t){
+  // handwriting lines appear
+  document.querySelectorAll('.hw').forEach(h=>{const s=+h.dataset.s;const p=Math.max(0,Math.min(1,(t-s)/.45));h.style.clipPath=`inset(-20px ${100-p*100}% -20px -20px)`;});
+  // wipe 3.2 -> 4.6
+  const w=seg(t,3.2,4.6); const W=920+60;
+  $('wipe').style.clipPath=`inset(0 ${100-w*100}% 0 0)`;
+  $('seam').style.left=(w*920-4-30+30)+'px'; $('seam').style.opacity=(w>0&&w<1)?1:0;
+  $('lb').style.opacity=1-seg(t,3.2,3.6); $('la').style.opacity=seg(t,4.2,4.6);
+  // line items count up
+  let tot=0;document.querySelectorAll('.li').forEach((li,i)=>{const p=seg(t,4.5+i*.4,5.1+i*.4);const b=li.querySelector('b');const v=+b.dataset.v*p;tot+=v;b.textContent=fmt(v);});
+  $('total').textContent=fmt(tot);
+  const dp=seg(t,6.6,7.0);$('dep').style.opacity=dp;
+  const s=seg(t,7.2,7.6);$('sent').style.opacity=s;$('sent').style.transform=`scale(${.6+.4*s})`;
+  const e=seg(t,8.4,8.9);$('end').style.opacity=e;$('end').style.display=e>0?'flex':'none';
+}
+setT(0);
+</script></body></html>

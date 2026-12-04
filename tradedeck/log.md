@@ -7,7 +7,8 @@
 | 2026-12-01 | E (feature) | Watch a quote build itself (roofing) | Reel |
 | 2026-12-02 | B (follow-up) | Copy these 3 follow-up texts, EN + ES (drywall example) | Carousel (5) |
 | 2026-12-03 | C/G (pain vs solution, Spanish) | "Tú hablas español. Tu cliente, inglés." ES→EN gutter quote example; Story: 5 things every quote should include (EN tip) | Single image + dedicated Story |
+| 2026-12-04 | D (before/after) | "Same job, same price. Which quote wins?" Notebook estimate wipes into a clean painting quote (Example: Brightline Painting Co., $2,800) | Reel (Story = same MP4) |
 
 ## Performance notes
 (The daily task updates this from Buffer metrics.)
-- 2026-12-01 check: only 1 post sent (12-01 Reel), so no metrics to rank yet.
+- 2026-12-03 check: too little data to rank (reach 0-3 per post). Best so far: 12-01 roofing Reel (reach 3, 1 like, avg watch 13.7 s, i.e. rewatched). 12-02 carousel reach 2, 12-03 ES image reach 1. No shares/saves yet.
