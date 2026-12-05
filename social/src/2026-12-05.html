@@ -1,0 +1,74 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<style>
+.bg{position:absolute;left:0;top:0;width:100%;height:920px;object-fit:cover;object-position:50% 30%;filter:saturate(.95) brightness(.9)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,17,31,.75) 0%,rgba(7,17,31,.15) 22%,rgba(7,17,31,.4) 44%,rgba(7,17,31,.93) 62%,#07111F 68%,#07111F 100%)}
+.top{position:relative;display:flex;justify-content:space-between;align-items:center}
+.tag{padding:10px 20px;border:2px solid rgba(255,255,255,.75);border-radius:999px;color:#fff;font-weight:700;font-size:20px;letter-spacing:3px}
+.copy{position:absolute;left:88px;top:735px;width:520px;display:flex;flex-direction:column;gap:24px}
+.copy .eyebrow{text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.pts{margin:16px 22px 0;padding:12px 14px;border-radius:12px;background:rgba(242,179,61,.1);border:1px solid rgba(242,179,61,.35);font-size:13px;color:#E8EEF6}
+.pts b{color:var(--gold);font-family:SG;font-size:15px}
+.pts .bar{margin-top:8px;height:6px;border-radius:3px;background:#22324A;overflow:hidden}.pts .bar i{display:block;width:70%;height:100%;background:var(--gold)}
+.copy h1{font-size:70px;letter-spacing:-2.5px}
+.feats{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.feats li{display:flex;gap:18px;align-items:center;font-size:26px;font-weight:500;line-height:1.25}
+.feats b{flex:0 0 46px;height:46px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:SG;font-size:22px}
+/* phone app */
+.ph{position:absolute;left:652px;top:330px;width:350px;height:800px;border:11px solid #1B2433;border-radius:52px;background:#0F1A2A;overflow:hidden;box-shadow:0 50px 100px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06)}
+.ph .notch{position:absolute;left:50%;top:10px;width:96px;height:26px;margin-left:-48px;border-radius:20px;background:#000}
+.ah{padding:52px 22px 16px;background:linear-gradient(160deg,#1A2A42,#0F1A2A)}
+.ah small{display:block;color:var(--gold);font-size:12px;font-weight:700;letter-spacing:2.5px}
+.ah b{display:block;font-family:SG;font-size:26px;color:#fff;margin-top:6px}
+.ah span{display:block;font-size:13px;color:#93A4BA;margin-top:4px}
+.lbl{padding:14px 22px 8px;font-size:12px;font-weight:700;letter-spacing:2px;color:#93A4BA}
+.barbers{display:flex;gap:12px;padding:0 22px}
+.bb{flex:1;padding:10px 0;border-radius:14px;background:#16243A;text-align:center;font-size:13px;color:#C9D4E3}
+.bb i{display:block;width:40px;height:40px;margin:0 auto 6px;border-radius:50%;background:linear-gradient(135deg,#3A4A60,#22324A)}
+.bb.on{background:rgba(242,179,61,.14);outline:2px solid var(--gold);color:#fff;font-weight:600}
+.bb.on i{background:linear-gradient(135deg,#F2B33D,#B7791F)}
+.svc{margin:0 22px 8px;padding:12px 14px;border-radius:12px;background:#16243A;display:flex;justify-content:space-between;align-items:center;font-size:15px;color:#E8EEF6;font-weight:600}
+.svc span{font-size:12px;color:#93A4BA;font-weight:400}
+.svc.on{outline:2px solid var(--gold)}
+.svc em{font-style:normal;width:20px;height:20px;border-radius:50%;border:2px solid #3A4A60}
+.svc.on em{background:var(--gold);border-color:var(--gold)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 22px}
+.slots div{padding:10px 0;border-radius:10px;background:#16243A;text-align:center;font-size:14px;font-weight:600;color:#C9D4E3}
+.slots .off{color:#4A5A70;text-decoration:line-through}
+.slots .on{background:var(--gold);color:var(--ink)}
+.go{position:absolute;left:20px;right:20px;bottom:22px;padding:16px;border-radius:14px;background:var(--gold);color:var(--ink);text-align:center;font-weight:700;font-size:17px}
+/* toast */
+.toast{position:absolute;left:560px;top:238px;width:300px;padding:14px 16px;border-radius:18px;background:rgba(242,245,249,.96);color:#1B2433;display:flex;gap:12px;align-items:center;box-shadow:0 24px 50px rgba(0,0,0,.45);z-index:2}
+.toast i{flex:0 0 40px;height:40px;border-radius:11px;background:var(--ink);color:var(--gold);font-style:normal;font-family:SG;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center}
+.toast b{display:block;font-size:16px}
+.toast p{margin:2px 0 0;font-size:14px;color:#46556A}
+.cta{position:absolute;left:88px;right:88px;bottom:76px;margin:0}
+</style></head>
+<body><div class="post">
+  <img class="bg" src="../assets/barbershops.webp"><div class="shade"></div>
+  <div class="top"><div class="brand"><span>saenz<b>tech</b></span><i></i></div><div class="tag">CONCEPTO</div></div>
+
+  <div class="toast"><i>✓</i><div><b>Cita confirmada</b><p>Sáb · 11:30 AM con Toño</p></div></div>
+  <div class="ph"><div class="notch"></div>
+    <div class="ah"><small>RESERVA TU CITA</small><b>Barbería El Filo</b><span>Abierto hoy · 9 AM – 7 PM</span></div>
+    <div class="lbl">BARBERO</div>
+    <div class="barbers"><div class="bb on"><i></i>Toño</div><div class="bb"><i></i>Leo</div><div class="bb"><i></i>Rafa</div></div>
+    <div class="lbl">SERVICIO</div>
+    <div class="svc"><div>Corte clásico<br><span>30 min</span></div><em></em></div>
+    <div class="svc on"><div>Corte + barba<br><span>45 min</span></div><em></em></div>
+    <div class="lbl">SÁBADO</div>
+    <div class="slots"><div class="off">10:00</div><div>10:45</div><div class="on">11:30</div><div>12:15</div><div class="off">1:00</div><div>1:45</div></div>
+    <div class="pts"><b>Tus puntos</b> · 7 de 10 visitas<div class="bar"><i></i></div></div>
+    <div class="go">Confirmar cita</div>
+  </div>
+
+  <div class="copy">
+    <div class="eyebrow">App para barberías</div>
+    <h1>Que tus clientes <em>reserven solos.</em></h1>
+    <ul class="feats">
+      <li><b>1</b>Citas 24/7, sin contestar el teléfono</li>
+      <li><b>2</b>Recordatorios por texto</li>
+      <li><b>3</b>Puntos por cada visita</li>
+    </ul>
+  </div>
+  <div class="cta"><div class="url">saenz-tech.com</div><div class="pill">DM “APP”</div></div>
+</div></body></html>
