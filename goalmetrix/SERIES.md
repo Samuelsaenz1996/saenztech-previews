@@ -44,7 +44,8 @@ Fans already argue about these every weekend, so the bit hooks them and the stat
 ## Episode log
 | Ep | Date | Match | Segment | Ray vs Model | Result |
 |---|---|---|---|---|---|
-| 1 | (template) | sample: white vs purple | The Dive | — | examples/dive.html |
+| 1 | 2026-12-05 | Chelsea v Liverpool (Premier League) | The Dive (25.6 fouls: Liverpool 18.2 / Chelsea 7.3; 5.6 cards) + camera zoom/shake upgrade | Ray: Chelsea 4–0 · Model: Chelsea 1–2 Liverpool (season 0–0) | posts/2026-12-05-ep1.mp4 (built; not yet scheduled: GoalMetrix channels missing from Buffer) |
+| – | (template) | sample: white vs purple | The Dive | — | examples/dive.html |
 | 0 | (template) | North City vs Riverside (sample) | Shot / corner / save | — | examples/stick-reel.html |
 
 ## Data fields for bits (data/<day>.json)

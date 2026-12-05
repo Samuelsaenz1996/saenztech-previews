@@ -56,7 +56,7 @@ Characters must look identical every time: same colors, hat and accessory.
 ## Improvement backlog (each new episode adds ONE, then tick it here)
 - [x] Faces: blinking eyes, and mouths that open when a character talks (Saenztech Ep. 1, 2026-12-03)
 - [ ] Squash and stretch on jumps, and anticipation before a kick
-- [ ] Camera moves: a quick zoom-in on the punchline, a small shake on goals
+- [x] Camera moves: a quick zoom-in on the punchline, a small shake on goals (Matchday FC Ep. 1, 2026-12-05: zoom + shake when the ref books the defender)
 - [ ] Motion trail behind the ball, and its shadow on the grass
 - [ ] Speech-bubble typing ("…") before a text appears
 - [ ] Backgrounds per trade or setting (a roof with ladder, a kitchen, a taco truck, a stadium at night)
