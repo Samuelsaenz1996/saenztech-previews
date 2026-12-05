@@ -8,6 +8,7 @@
 | 2026-12-02 | B (follow-up) | Copy these 3 follow-up texts, EN + ES (drywall example) | Carousel (5) |
 | 2026-12-03 | C/G (pain vs solution, Spanish) | "Tú hablas español. Tu cliente, inglés." ES→EN gutter quote example; Story: 5 things every quote should include (EN tip) | Single image + dedicated Story |
 | 2026-12-04 | D (before/after) | "Same job, same price. Which quote wins?" Notebook estimate wipes into a clean painting quote (Example: Brightline Painting Co., $2,800) | Reel (Story = same MP4) |
+| 2026-12-05 | A/G (quote example, Spanish) | "Desglosa el trabajo. Gana la confianza." Landscaping quote example (Ejemplo: Jardines Paloma, $3,450), dark photo layout | Single image + Story (story.py "NUEVO") |
 
 ## Performance notes
 (The daily task updates this from Buffer metrics.)
