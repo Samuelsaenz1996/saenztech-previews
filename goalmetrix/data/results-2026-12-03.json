@@ -3,11 +3,11 @@
   "results": [
     {
       "id": "af-1557496",
-      "status": "live",
+      "status": "finished",
       "home": "Tottenham",
       "away": "Fulham",
       "score": {
-        "home": 0,
+        "home": 1,
         "away": 1
       },
       "shots": {
@@ -30,7 +30,7 @@
     },
     {
       "id": "af-1653453",
-      "status": "live",
+      "status": "finished",
       "home": "Monterrey",
       "away": "Guadalajara Chivas",
       "score": {
