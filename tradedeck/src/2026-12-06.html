@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<style>
+.post{padding:80px;gap:34px;background:radial-gradient(1200px 700px at 100% 0%,#E9EFFC 0%,rgba(233,239,252,0) 60%),#F6F7F9}
+.top{display:flex;justify-content:space-between;align-items:center}
+.tag{background:var(--ink);color:#fff;font-size:22px;padding:10px 20px;letter-spacing:2px}
+h1{font-size:96px;letter-spacing:-3.5px}
+.es{font-size:34px;color:var(--soft);margin:-6px 0 0;font-weight:500}
+.grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:24px;flex:1;min-height:0}
+.opt{position:relative;background:#fff;border:2px solid var(--line);border-radius:28px;padding:28px 30px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:0 14px 34px rgba(16,20,27,.06)}
+.opt .l{display:flex;align-items:center;gap:18px}
+.opt .k{flex:0 0 64px;height:64px;border-radius:18px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:36px}
+.opt b{font-size:38px;letter-spacing:-1px;line-height:1.1}
+.opt small{display:block;font-size:23px;color:var(--soft);font-weight:500;margin-top:4px}
+.opt.d{background:var(--ink);border-color:var(--ink);color:#fff}
+.opt.d .k{background:var(--accent);color:#fff}.opt.d small{color:#AEB6C4}
+.art{height:150px;position:relative}
+/* A: napkin */
+.paper{position:absolute;left:6px;top:8px;width:300px;height:150px;background:#FBF6EA;border-radius:6px;transform:rotate(-5deg);box-shadow:0 6px 16px rgba(0,0,0,.1);padding:18px 20px;font-family:"Comic Sans MS","Segoe Print",cursive;color:#5a4a2a;font-size:26px;line-height:1.3}
+.paper s{color:#9a7b4a}
+/* B: text bubbles */
+.bub{position:absolute;padding:14px 20px;border-radius:22px;font-size:22px;max-width:300px}
+.bub.in{left:0;top:6px;background:#EEF0F3;color:var(--ink);border-bottom-left-radius:6px}
+.bub.out{right:0;top:76px;background:#2A5BD7;color:#fff;border-bottom-right-radius:6px}
+/* C: email */
+.mail{position:absolute;left:0;right:0;top:6px;height:138px;border:2px solid var(--line);border-radius:16px;padding:16px 20px;font-size:20px;color:var(--soft)}
+.mail i{display:block;height:12px;border-radius:6px;background:#E2E6EC;margin-top:12px}
+.mail .att{position:absolute;right:16px;bottom:14px;padding:6px 12px;border-radius:8px;background:#FBE9E7;color:var(--bad);font-weight:800;font-size:18px}
+/* D: app quote */
+.qd{position:absolute;left:0;right:0;top:6px;height:140px;background:#fff;border-radius:16px;padding:16px 20px;color:var(--ink)}
+.qd .row{display:flex;justify-content:space-between;font-size:20px;color:var(--soft);margin-top:6px}
+.qd .row.t{color:var(--ink);font-weight:800;font-size:26px;border-top:2px solid var(--ink);padding-top:8px;margin-top:10px}
+.qd .ok{position:absolute;right:16px;top:14px;padding:5px 12px;border-radius:999px;background:#E3F3EC;color:var(--good);font-weight:800;font-size:16px;letter-spacing:1px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.foot .ask{font-size:36px;font-weight:700;letter-spacing:-.5px}
+.foot .ask em{font-style:normal;color:var(--accent)}
+.foot .url{font-size:26px;color:var(--soft);font-weight:600;text-align:right;line-height:1.35}
+</style></head><body><div class="post">
+<div class="top"><div class="brand"><span class="mk">M</span><span>My<em>TradeDeck</em></span></div><span class="tag">QUICK POLL</span></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<h1>How do you send <em>quotes</em> today?</h1>
+<p class="es">¿Cómo mandas tus cotizaciones hoy?</p></div>
+<div class="grid">
+  <div class="opt"><div class="art"><div class="paper">Roof - tear off<br>+ shingles <s>$9k?</s><br>~$9,500 ish</div></div>
+    <div class="l"><span class="k">A</span><div><b>Paper</b><small>Notepad or napkin</small></div></div></div>
+  <div class="opt"><div class="art"><div class="bub in">How much for the deck?</div><div class="bub out">around 4k, I'll confirm</div></div>
+    <div class="l"><span class="k">B</span><div><b>A text</b><small>A price in a message</small></div></div></div>
+  <div class="opt"><div class="art"><div class="mail"><b style="color:var(--ink)">Re: Estimate</b><i style="width:80%"></i><i style="width:55%"></i><span class="att">PDF</span></div></div>
+    <div class="l"><span class="k">C</span><div><b>Email + PDF</b><small>From a doc template</small></div></div></div>
+  <div class="opt d"><div class="art"><div class="qd"><b style="font-size:22px">Quote #1187</b><span class="ok">SENT</span><div class="row"><span>Labor</span><span>$2,400</span></div><div class="row t"><span>Total</span><span>$3,950</span></div></div></div>
+    <div class="l"><span class="k">D</span><div><b>An app</b><small>Sent from your phone</small></div></div></div>
+</div>
+<div class="foot"><div class="ask">Comment <em>A, B, C</em> or <em>D</em></div><div class="url">mytradedeck.com<br>English &amp; Español</div></div>
+</div></body></html>

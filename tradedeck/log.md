@@ -9,7 +9,9 @@
 | 2026-12-03 | C/G (pain vs solution, Spanish) | "Tú hablas español. Tu cliente, inglés." ES→EN gutter quote example; Story: 5 things every quote should include (EN tip) | Single image + dedicated Story |
 | 2026-12-04 | D (before/after) | "Same job, same price. Which quote wins?" Notebook estimate wipes into a clean painting quote (Example: Brightline Painting Co., $2,800) | Reel (Story = same MP4) |
 | 2026-12-05 | A/G (quote example, Spanish) | "Desglosa el trabajo. Gana la confianza." Landscaping quote example (Ejemplo: Jardines Paloma, $3,450), dark photo layout | Single image + Story (story.py "NUEVO") |
+| 2026-12-06 | I (poll) | "How do you send quotes today?" A paper / B text / C email+PDF / D app, EN with ES subline; Story: Spanish deposit tip "Cobra el depósito antes de empezar" (3 reglas) | Single image + dedicated Story |
 
 ## Performance notes
 (The daily task updates this from Buffer metrics.)
 - 2026-12-03 check: too little data to rank (reach 0-3 per post). Best so far: 12-01 roofing Reel (reach 3, 1 like, avg watch 13.7 s, i.e. rewatched). 12-02 carousel reach 2, 12-03 ES image reach 1. No shares/saves yet.
+- 2026-12-05 check: still too little data (reach 0-3 per new post). Top: 12-01 roofing Reel (reach 3, 1 like, avg watch 11.4 s), 12-04 painting Reel (reach 3, avg watch 5.5 s). Bottom: 12-03 and 12-05 Spanish images (reach 1, no engagement). Reels lead on reach so far.
