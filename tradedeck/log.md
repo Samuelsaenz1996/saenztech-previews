@@ -10,6 +10,7 @@
 | 2026-12-04 | D (before/after) | "Same job, same price. Which quote wins?" Notebook estimate wipes into a clean painting quote (Example: Brightline Painting Co., $2,800) | Reel (Story = same MP4) |
 | 2026-12-05 | A/G (quote example, Spanish) | "Desglosa el trabajo. Gana la confianza." Landscaping quote example (Ejemplo: Jardines Paloma, $3,450), dark photo layout | Single image + Story (story.py "NUEVO") |
 | 2026-12-06 | I (poll) | "How do you send quotes today?" A paper / B text / C email+PDF / D app, EN with ES subline; Story: Spanish deposit tip "Cobra el depósito antes de empezar" (3 reglas) | Single image + dedicated Story |
+| 2026-12-07 | F (contractor tip) | "Price the job. Don't guess it." 4 numbers: materials + labor + overhead + profit, concrete patio example ($3,340), light layout | Single image + Story (story.py "NEW POST") |
 
 ## Performance notes
 (The daily task updates this from Buffer metrics.)

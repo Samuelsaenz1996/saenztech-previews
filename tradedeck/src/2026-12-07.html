@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<style>
+.post{padding:80px;gap:30px;background:radial-gradient(1100px 650px at 0% 100%,#F3ECDC 0%,rgba(243,236,220,0) 60%),radial-gradient(1000px 600px at 100% 0%,#E9EFFC 0%,rgba(233,239,252,0) 60%),#F6F7F9}
+.top{display:flex;justify-content:space-between;align-items:center}
+.tag{background:var(--ink);color:#fff;font-size:22px;padding:10px 20px;letter-spacing:2px}
+h1{font-size:94px;letter-spacing:-3.5px}
+.sub{font-size:30px;margin-top:-4px}
+.card{background:#fff;border:1px solid var(--line);border-radius:30px;box-shadow:0 26px 60px rgba(16,20,27,.10);padding:30px 40px 0;display:flex;flex-direction:column;overflow:hidden}
+.ch{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.ch b{font-size:30px;letter-spacing:-.5px}.ch small{font-size:22px;color:var(--soft);font-weight:500}
+.ex{font-size:18px;font-weight:800;letter-spacing:2px;color:#fff;background:var(--gold);padding:6px 14px;border-radius:999px;margin-left:12px;vertical-align:4px}
+.row{display:grid;grid-template-columns:62px 1fr auto;gap:0 22px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line)}
+.row .n{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-weight:800;font-size:30px;color:#fff}
+.row b{font-size:34px;letter-spacing:-.5px;display:block}
+.row span{font-size:22px;color:var(--soft);display:block;margin-top:2px}
+.row .amt{font-family:Mono,monospace;font-weight:500;font-size:36px;color:var(--ink)}
+.row.skip b::after{content:"Don't skip";margin-left:14px;font-size:17px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);background:#F6EFDD;padding:5px 12px;border-radius:999px;vertical-align:6px}
+.bar{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:22px 0 4px;gap:4px}
+.tot{margin:20px -40px 0;background:var(--ink);color:#fff;padding:24px 40px;display:flex;justify-content:space-between;align-items:center}
+.tot .l{font-size:30px;font-weight:700}.tot .l small{display:block;font-size:20px;color:#AEB6C4;font-weight:500;margin-top:4px}
+.tot .v{font-family:Mono,monospace;font-size:64px;font-weight:500;letter-spacing:-1px}
+.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.foot .url{font-weight:700;font-size:32px}
+</style></head><body><div class="post">
+<div class="top"><div class="brand"><span class="mk">M</span><span>My<em>TradeDeck</em></span></div><span class="tag">CONTRACTOR TIP</span></div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<h1>Price the job.<br><em>Don't guess it.</em></h1>
+<p class="sub">Every price is four numbers. Guesses skip the last two.</p></div>
+<div class="card">
+  <div class="ch"><b>Concrete patio, 12 × 16 ft<span class="ex">EXAMPLE</span></b><small>Broom finish</small></div>
+  <div class="row"><span class="n" style="background:#2A5BD7">1</span><div><b>Materials</b><span>Concrete, gravel base, rebar, forms</span></div><span class="amt">$1,150</span></div>
+  <div class="row"><span class="n" style="background:#5B7FE0">2</span><div><b>Labor</b><span>Dig, form, pour, finish: crew hours</span></div><span class="amt">$1,400</span></div>
+  <div class="row skip"><span class="n" style="background:#A8811F">3</span><div><b>Overhead</b><span>Truck, fuel, insurance, tools</span></div><span class="amt">$350</span></div>
+  <div class="row skip" style="border:0"><span class="n" style="background:#10141B">4</span><div><b>Profit</b><span>What the business keeps to grow</span></div><span class="amt">$440</span></div>
+  <div class="bar"><i style="flex:1150;background:#2A5BD7"></i><i style="flex:1400;background:#5B7FE0"></i><i style="flex:350;background:#A8811F"></i><i style="flex:440;background:#10141B"></i></div>
+  <div class="tot"><div class="l">Your price<small>1 + 2 + 3 + 4, in writing</small></div><div class="v">$3,340</div></div>
+</div>
+<div class="foot"><div class="url">mytradedeck.com</div><div class="pill">Try 3 quotes free</div></div>
+</div></body></html>
