@@ -1,0 +1,154 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<style>
+html,body{width:1080px;height:1920px}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(90% 60% at 50% 42%,#13243C 0%,#07111F 62%)}
+.glow{left:90px;top:520px;opacity:.9}
+.top{position:absolute;left:84px;right:84px;top:96px;display:flex;justify-content:space-between;align-items:center}
+.tag{padding:10px 22px;border:2px solid rgba(242,179,61,.55);border-radius:999px;color:#F2B33D;font-weight:700;font-size:22px;letter-spacing:3px}
+.hooks{position:absolute;left:84px;right:84px;top:200px;height:230px}
+.hk{position:absolute;inset:0;font-family:SG;font-weight:700;font-size:94px;line-height:1.02;letter-spacing:-3px;color:#fff}
+.hk em{font-style:normal;color:#F2B33D}.hk s{text-decoration:none;color:#FF6B5E}
+/* device */
+#dev{position:absolute;border:14px solid #1B2433;background:#0D1726;box-shadow:0 50px 100px rgba(0,0,0,.65),0 0 0 2px #2A3A52;overflow:hidden}
+#base{position:absolute;height:26px;border-radius:0 0 26px 26px;background:linear-gradient(#2A3647,#141C28);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+#notch{position:absolute;width:130px;height:30px;border-radius:0 0 18px 18px;background:#1B2433;z-index:5;left:50%;transform:translateX(-50%);top:-1px}
+.scr{position:absolute;inset:0;overflow:hidden;background:#E9ECF1}
+/* desktop concept site 1280x800 */
+#desk{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;background:#fff;color:#1A1F27;font-family:Inter}
+#desk .nav{height:74px;display:flex;align-items:center;padding:0 48px;gap:34px;border-bottom:1px solid #E4E7EC;font-size:16px;color:#4A5568}
+#desk .logo{font-family:SG;font-weight:700;font-size:26px;color:#111;margin-right:auto;letter-spacing:1px}
+#desk .nav .j{padding:10px 20px;background:#111;color:#fff;border-radius:6px}
+#desk .hero{display:flex;height:430px}
+#desk .hero img{width:58%;height:100%;object-fit:cover}
+#desk .hero .t{flex:1;padding:50px 46px;display:flex;flex-direction:column;gap:18px}
+#desk .hero h2{margin:0;font-family:SG;font-size:50px;line-height:1.02;letter-spacing:-1.5px}
+#desk .hero p{margin:0;font-size:17px;line-height:1.55;color:#5A6472}
+#desk .hero .b{align-self:flex-start;padding:14px 26px;background:#E8501F;color:#fff;font-weight:700;border-radius:6px;font-size:16px}
+#desk .cols{display:flex;gap:30px;padding:40px 48px}
+#desk .cols div{flex:1;font-size:15px;line-height:1.5;color:#5A6472}
+#desk .cols b{display:block;font-size:20px;color:#111;margin-bottom:6px;font-family:SG}
+/* mobile-first site, 462 wide */
+#mob{position:absolute;left:0;top:0;width:462px;height:992px;background:#0E1116;color:#fff;font-family:Inter}
+#mob .mh{height:96px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 26px 18px}
+#mob .logo{font-family:SG;font-weight:700;font-size:26px;letter-spacing:1px}
+#mob .burg{width:34px;display:flex;flex-direction:column;gap:6px}#mob .burg i{height:4px;border-radius:2px;background:#fff}
+#mob .hero{position:relative;height:330px;margin:0 16px;border-radius:24px;overflow:hidden}
+#mob .hero img{width:100%;height:100%;object-fit:cover}
+#mob .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.85))}
+#mob .hero h3{position:absolute;left:24px;right:24px;bottom:22px;margin:0;z-index:2;font-family:SG;font-size:46px;line-height:1;letter-spacing:-1.5px}
+#mob .bk{position:relative;margin:22px 16px 0;height:88px;border-radius:20px;background:#F2B33D;color:#0B1626;font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#rip{position:absolute;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.7);left:50%;top:50%;transform:translate(-50%,-50%) scale(0)}
+#mob .open{margin:22px 16px 0;padding:20px 22px;border-radius:20px;background:#1A1F27;display:flex;align-items:center;gap:14px;font-size:23px;font-weight:600}
+#mob .open i{width:14px;height:14px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 5px rgba(34,197,94,.2)}
+#mob .open span{color:#9AA4B2;font-weight:500;margin-left:auto;font-size:21px}
+#mob .cls{margin:16px 16px 0;display:flex;gap:12px}
+#mob .cls div{flex:1;padding:18px;border-radius:18px;background:#1A1F27;font-size:19px;color:#9AA4B2}
+#mob .cls b{display:block;color:#fff;font-size:22px;margin-bottom:4px}
+#mob .bar{position:absolute;left:0;right:0;bottom:0;height:104px;background:#fff;display:flex;color:#0B1626;font-weight:700;font-size:22px}
+#mob .bar div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+#mob .bar div+div{border-left:1px solid #E4E7EC}
+#mob .bar svg{width:30px;height:30px}
+#wipe{position:absolute;left:0;right:0;height:6px;background:#F2B33D;box-shadow:0 0 30px 6px rgba(242,179,61,.7);z-index:4}
+/* callouts */
+.bad{position:absolute;padding:16px 26px;border-radius:16px;background:#FF6B5E;color:#fff;font-weight:700;font-size:30px;box-shadow:0 20px 40px rgba(0,0,0,.45);white-space:nowrap;z-index:6}
+.zoom{position:absolute;width:150px;height:150px;border-radius:50%;border:6px solid #FF6B5E;z-index:6}
+.checks{position:absolute;left:84px;right:84px;top:1450px;display:flex;flex-direction:column;gap:26px}
+.ck{display:flex;align-items:center;gap:24px;font-size:38px;font-weight:600;color:#fff}
+.ck b{flex:0 0 58px;height:58px;border-radius:50%;border:3px solid #F2B33D;display:flex;align-items:center;justify-content:center}
+.ck b svg{width:30px;height:30px}
+/* end */
+.end{position:absolute;inset:0;background:#F2B33D;color:#0B1626;display:flex;flex-direction:column;justify-content:center;padding:0 90px;gap:40px;z-index:20}
+.end .brand{color:#0B1626}.end .brand b{color:#07111F}.end .brand i{background:#07111F}
+.end h2{margin:0;font-family:SG;font-weight:700;font-size:124px;line-height:.98;letter-spacing:-5px}
+.end p{margin:0;font-size:40px;font-weight:600;line-height:1.35;max-width:860px}
+.end .row{display:flex;gap:22px;align-items:center;margin-top:20px}
+.end .u{padding:26px 46px;border-radius:999px;background:#07111F;color:#fff;font-family:SG;font-weight:700;font-size:44px}
+.end .dm{padding:24px 34px;border-radius:999px;border:4px solid #07111F;font-weight:800;font-size:32px}
+</style></head><body><div class="stage">
+<div class="glow"></div>
+<div class="top"><div class="brand"><span>saenz<b>tech</b></span><i></i></div><div class="tag">CONCEPT SITE</div></div>
+<div class="hooks">
+ <div class="hk" id="h1">Looks great<br>on a <em>laptop.</em></div>
+ <div class="hk" id="h2">On a phone?<br><s>Pinch. Zoom. Leave.</s></div>
+ <div class="hk" id="h3">Now build it<br><em>mobile-first.</em></div>
+</div>
+
+<div id="base"></div>
+<div id="dev"><div id="notch"></div><div class="scr">
+ <div id="desk">
+  <div class="nav"><div class="logo">IRONLINE FITNESS</div><span>Home</span><span>About</span><span>Classes</span><span>Coaches</span><span>Pricing</span><span>Blog</span><span>Contact</span><span class="j">Join</span></div>
+  <div class="hero"><img src="../assets/fitness.webp"><div class="t"><h2>Stronger every single week.</h2><p>Strength training, group classes and personal coaching in a friendly neighborhood gym. Find a class that fits your schedule.</p><span class="b">View schedule</span></div></div>
+  <div class="cols"><div><b>Group classes</b>Small groups, big energy. Every level is welcome.</div><div><b>Personal coaching</b>One-on-one plans built around your goals.</div><div><b>Open gym</b>Racks, platforms and space to train your way.</div></div>
+ </div>
+ <div id="mob">
+  <div class="mh"><div class="logo">IRONLINE</div><div class="burg"><i></i><i></i><i></i></div></div>
+  <div class="hero"><img src="../assets/fitness.webp"><h3>Stronger every single week.</h3></div>
+  <div class="bk"><span id="rip"></span>Book a class</div>
+  <div class="open"><i></i>Open today<span>See hours</span></div>
+  <div class="cls"><div><b>Strength 101</b>Beginners welcome</div><div><b>HIIT 45</b>Group class</div></div>
+  <div class="bar">
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="#0B1626" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call</div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="#0B1626" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Directions</div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="#0B1626" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Book</div>
+  </div>
+ </div>
+ <div id="wipe"></div>
+</div></div>
+<div class="zoom" id="zm"></div>
+<div class="bad" id="bad1">Text too small to read</div>
+<div class="bad" id="bad2">Where's the call button?</div>
+
+<div class="checks">
+ <div class="ck" id="c1"><b><svg viewBox="0 0 24 24" fill="none" stroke="#F2B33D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b>Readable without zooming</div>
+ <div class="ck" id="c2"><b><svg viewBox="0 0 24 24" fill="none" stroke="#F2B33D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b>One tap to call, map or book</div>
+ <div class="ck" id="c3"><b><svg viewBox="0 0 24 24" fill="none" stroke="#F2B33D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b>Built for thumbs, not mice</div>
+</div>
+
+<div class="end" id="end">
+ <div class="brand"><span>saenz<b>tech</b></span><i></i></div>
+ <h2>Is your site built for phones?</h2>
+ <p>Custom, mobile-first websites for small businesses. Hablamos español.</p>
+ <div class="row"><div class="u">saenz-tech.com</div><div class="dm">DM "WEBSITE"</div></div>
+</div>
+</div>
+<script>
+const ease=t=>t<0?0:t>1?1:(t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2);
+const seg=(t,a,b)=>ease((t-a)/(b-a));const L=(a,b,p)=>a+(b-a)*p;
+const $=id=>document.getElementById(id);
+const LAP={w:912,h:600,r:26,cx:540,cy:900}, PH={w:490,h:1010,r:66,cx:540,cy:1010};
+function setT(t){
+  // hooks
+  const hA=seg(t,.1,.6)*(1-seg(t,2.2,2.6)), hB=seg(t,2.6,3.0)*(1-seg(t,4.8,5.2)), hC=seg(t,5.2,5.6);
+  [['h1',hA],['h2',hB],['h3',hC]].forEach(([id,o])=>{const e=$(id);e.style.opacity=o;e.style.transform=`translateY(${(1-o)*24}px)`});
+  // device morph laptop -> phone, and moves for checks later
+  const m=seg(t,2.4,3.5), up=seg(t,6.2,7.0);
+  let w=L(LAP.w,PH.w,m), h=L(LAP.h,PH.h,m), r=L(LAP.r,PH.r,m), cy=L(LAP.cy,PH.cy,m);
+  const sc=L(1,.86,up); cy=L(cy,940,up);
+  const intro=seg(t,.2,.9);
+  const d=$('dev');d.style.width=w+'px';d.style.height=h+'px';d.style.borderRadius=r+'px';
+  d.style.left=(540-w/2)+'px';d.style.top=(cy-h/2)+'px';
+  d.style.transform=`translateY(${(1-intro)*60}px) scale(${sc})`;d.style.opacity=intro;
+  const bs=$('base');const bw=w*1.12;bs.style.width=bw+'px';bs.style.left=(540-bw/2)+'px';bs.style.top=(cy+h/2)+'px';
+  bs.style.opacity=intro*(1-seg(t,2.4,2.9));bs.style.transform=`translateY(${(1-intro)*60}px)`;
+  $('notch').style.opacity=seg(t,3.1,3.5);
+  const iw=w-28; const s=iw/1280; $('desk').style.transform=`scale(${s})`;
+  // mobile reveal (wipe top->bottom)
+  const wp=seg(t,5.0,6.1); const ih=h-28;
+  $('mob').style.clipPath=`inset(0 0 ${(1-wp)*100}% 0)`;$('mob').style.display=wp>0?'block':'none';
+  const wi=$('wipe');wi.style.top=(wp*ih-3)+'px';wi.style.opacity=(wp>0&&wp<1)?1:0;
+  // bad callouts
+  const b1=seg(t,3.6,3.9)*(1-seg(t,4.8,5.0)), b2=seg(t,4.0,4.3)*(1-seg(t,4.8,5.0));
+  const top=PH.cy-PH.h/2;
+  const z=$('zm');z.style.left='410px';z.style.top=(top+150)+'px';z.style.opacity=b1;z.style.transform=`scale(${.6+.4*b1})`;
+  const e1=$('bad1');e1.style.left='520px';e1.style.top=(top+120)+'px';e1.style.opacity=b1;e1.style.transform=`translateX(${(1-b1)*30}px) rotate(-2deg)`;
+  const e2=$('bad2');e2.style.left='160px';e2.style.top=(top+560)+'px';e2.style.opacity=b2;e2.style.transform=`translateX(${(b2-1)*30}px) rotate(2deg)`;
+  // tap ripple on Book
+  const rp=seg(t,8.3,8.9);const rr=$('rip');rr.style.transform=`translate(-50%,-50%) scale(${rp*9})`;rr.style.opacity=rp>0?1-rp:0;
+  // checks
+  ['c1','c2','c3'].forEach((id,i)=>{const p=seg(t,6.8+i*.45,7.3+i*.45);const e=$(id);e.style.opacity=p;e.style.transform=`translateX(${(1-p)*-40}px)`;
+    e.querySelector('b').style.background=p>.9?'rgba(242,179,61,.15)':'transparent'});
+  // end
+  const en=seg(t,9.0,9.5);const E=$('end');E.style.opacity=en;E.style.display=en>0?'flex':'none';E.style.transform=`scale(${1.04-.04*en})`;
+}
+setT(0);
+</script></body></html>
