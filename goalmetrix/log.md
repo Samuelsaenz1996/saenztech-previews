@@ -8,6 +8,7 @@
 |---|---|---|---|
 | 2026-12-03 | Free Match Breakdown carousel (4) + Story + Matchday Story | Tottenham v Fulham (feature); Monterrey v Guadalajara Chivas (matchday story) | 2026-12-03-1..4.jpg, 2026-12-03-story.jpg, 2026-12-03-matchday.jpg |
 | 2026-12-06 | Free Match Breakdown carousel (4) + Story + Receipts Story (Dec 4: 17/20) + Matchday Story | Everton v Fulham (feature); Everton v Fulham, Newcastle v Sunderland, Athletic Club v Real Madrid, Tottenham v Arsenal (matchday story) | 2026-12-06-1..4.jpg, 2026-12-06-story.jpg, 2026-12-05-receipts.jpg, 2026-12-06-matchday.jpg (built; not scheduled: Buffer says GoalMetrix channels not found; captions in 2026-12-06-captions.md) |
+| 2026-12-07 | Free Match Breakdown carousel (4) + Story + Receipts Story (Dec 5: 17/20) + Matchday Story | Sevilla v Malaga (feature); Sevilla v Malaga, Venezia v Sassuolo, Fiorentina v Cagliari, Alverca v Moreirense (matchday story) | 2026-12-07-1..4.jpg, 2026-12-07-story.jpg, 2026-12-06-receipts.jpg, 2026-12-07-matchday.jpg (built; not scheduled: GoalMetrix IG/FB still not in Buffer; captions in 2026-12-07-captions.md) |
 
 ## Performance notes
 (The daily task updates this from Buffer metrics.)
