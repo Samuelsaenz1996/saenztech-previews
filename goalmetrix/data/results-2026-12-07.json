@@ -1,0 +1,45 @@
+{
+  "day": "2026-12-07",
+  "results": [
+    {
+      "id": "af-1570481",
+      "status": "finished",
+      "home": "Sevilla",
+      "away": "Malaga",
+      "score": {
+        "home": 6,
+        "away": 1
+      }
+    },
+    {
+      "id": "af-1550226",
+      "status": "finished",
+      "home": "Venezia",
+      "away": "Sassuolo",
+      "score": {
+        "home": 2,
+        "away": 1
+      }
+    },
+    {
+      "id": "af-1550219",
+      "status": "finished",
+      "home": "Fiorentina",
+      "away": "Cagliari",
+      "score": {
+        "home": 3,
+        "away": 1
+      }
+    },
+    {
+      "id": "af-1575554",
+      "status": "finished",
+      "home": "Alverca",
+      "away": "Moreirense",
+      "score": {
+        "home": 4,
+        "away": 2
+      }
+    }
+  ]
+}
