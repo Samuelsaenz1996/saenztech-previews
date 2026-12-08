@@ -18,7 +18,7 @@ Every episode has the same structure:
 | **Mr. Henderson**, picky customer | `#7A5BA8`, glasses (two small circles) | Wants every detail in writing. | Holds up a magnifying glass to read the quote. |
 
 ## Season 1 arc (Mike slowly converts)
-Ep 1 Napkin quote (DONE) → Ep 2 Ghosted (Mike never follows up; Rosa's follow-up gets the reply) → Ep 3 Spanish customer (Rosa quotes en español; Don Chuy cries proudly) → Ep 4 Mr. Henderson's magnifying glass (line items and scope win) → Ep 5 Change order (the customer adds a fence mid-job; Rosa updates the quote on site) → Ep 6 Don Chuy secretly tries the app → Ep 7 Mike's calculator breaks → Ep 8 **Finale: Mike sends his first MyTradeDeck quote**: "Accepted ✓", and his hat finally stays ON.
+Ep 1 Napkin quote (DONE) → Ep 2 Ghosted (DONE; Mike never follows up; Rosa's follow-up gets the reply) → Ep 3 Spanish customer (Rosa quotes en español; Don Chuy cries proudly) → Ep 4 Mr. Henderson's magnifying glass (line items and scope win) → Ep 5 Change order (the customer adds a fence mid-job; Rosa updates the quote on site) → Ep 6 Don Chuy secretly tries the app → Ep 7 Mike's calculator breaks → Ep 8 **Finale: Mike sends his first MyTradeDeck quote**: "Accepted ✓", and his hat finally stays ON.
 
 ## Rules
 - Phone screens copy the real app. Before building an episode that shows a feature, check that the feature exists in the repo Samuelsaenz1996/TradeDeck.
@@ -31,3 +31,4 @@ Ep 1 Napkin quote (DONE) → Ep 2 Ghosted (Mike never follows up; Rosa's follow-
 | Ep | Date | Title | File | Result (fill from Buffer metrics) |
 |---|---|---|---|---|
 | 1 | (first post) | Don't send the napkin | examples/napkin-skit.html | |
+| 2 | 2026-12-08 | Ghosted (siding) | src/2026-12-08.html | |

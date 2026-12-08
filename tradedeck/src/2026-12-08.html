@@ -1,0 +1,230 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<!-- Job Site Diaries Ep. 2 "Ghosted" (12 s, 1080x1920). Built on examples/napkin-skit.html. Upgrade: typing indicator before replies. Example jobs, made-up names. -->
+<style>
+html,body{width:1080px;height:1920px}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+.brand{position:absolute;left:84px;top:290px;z-index:5}
+#cap{position:absolute;left:84px;right:84px;top:356px;font-weight:700;font-size:56px;line-height:1.04;letter-spacing:-.03em;z-index:5}
+#cap em{font-style:normal;color:var(--accent)}
+svg#world{position:absolute;inset:0;width:1080px;height:1920px}
+.emo{position:absolute;font-size:64px;opacity:0;transform-origin:center bottom}
+.bub{position:absolute;background:#fff;border:3px solid var(--ink);border-radius:26px;padding:14px 22px;font-weight:600;font-size:30px;line-height:1.2;opacity:0;max-width:330px;z-index:6}
+/* phone */
+#phone{position:absolute;left:255px;top:520px;width:570px;height:730px;border-radius:64px;background:#10141B;padding:16px;box-shadow:0 40px 90px rgba(16,20,27,.28);opacity:0;z-index:4}
+#phone .notch{position:absolute;left:50%;top:26px;width:120px;height:30px;margin-left:-60px;border-radius:20px;background:#10141B;z-index:3}
+#screen{position:relative;width:538px;height:698px;border-radius:50px;overflow:hidden;background:#fff}
+.scr{position:absolute;left:0;top:0;width:300px;height:389px;transform:scale(1.7933);transform-origin:0 0;opacity:0;overflow:hidden;font-family:Inter,sans-serif;background:#fff}
+#owner{position:absolute;top:488px;left:0;right:0;text-align:center;font-weight:700;font-size:22px;letter-spacing:3px;text-transform:uppercase;color:var(--soft);opacity:0;z-index:5}
+/* iMessage-ish */
+.mhd{height:58px;padding-top:20px;text-align:center;border-bottom:1px solid #eee;background:#f7f7f8}
+.mhd .av{width:22px;height:22px;border-radius:50%;margin:0 auto 2px;background:#a7adb8;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.mhd .nm{font-size:10px;font-weight:600}
+.thread{padding:8px 10px;display:flex;flex-direction:column;gap:5px}
+.ts{font-size:8px;color:#8e8e93;text-align:center;margin:3px 0}
+.m{max-width:200px;padding:6px 10px;border-radius:15px;font-size:11.5px;line-height:1.3;opacity:0}
+.in{background:#e9e9eb;color:#111;align-self:flex-start}
+.out{background:#0a84ff;color:#fff;align-self:flex-end}
+.napkin{width:150px;height:105px;background:#fbf8ef;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.2);transform:rotate(-4deg);padding:8px;font-family:Mono;font-size:9px;color:#36302a;line-height:1.35;position:relative}
+.napkin:after{content:'';position:absolute;right:10px;bottom:8px;width:34px;height:34px;border-radius:50%;border:4px solid rgba(120,80,30,.18)}
+.read{font-size:8px;color:#8e8e93;align-self:flex-end;opacity:0}
+/* app */
+.app{background:#F6F7F9;height:100%;padding:34px 12px 12px}
+.card{background:#fff;border:1px solid #E2E6EC;border-radius:10px;padding:12px}
+.ct{display:flex;gap:6px;align-items:center;font-weight:600;font-size:12.5px}
+.ct .n{width:17px;height:17px;border-radius:50%;background:#10141B;color:#fff;font-size:9px;display:grid;place-items:center}
+.cs{font-size:9px;color:#838B99;margin:4px 0 10px}
+.lbl{font-size:8.5px;font-weight:600;color:#454C58;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.chip{font-size:8.5px;padding:4px 7px;border:1px solid #E2E6EC;border-radius:6px;color:#454C58;background:#fff}
+.chip.on{border-color:#2A5BD7;background:#E9EFFC;color:#1B3E9B;font-weight:600}
+.ta{border:1px solid #E2E6EC;border-radius:6px;min-height:62px;padding:7px;font-size:9.5px;line-height:1.45;color:#10141B}
+.caret{display:inline-block;width:1px;height:10px;background:#2A5BD7;vertical-align:-1px}
+.tog{display:flex;border:1px solid #E2E6EC;border-radius:6px;overflow:hidden;margin-top:10px}
+.tog span{flex:1;text-align:center;font-size:8.5px;padding:5px 0;color:#454C58}.tog .on{background:#10141B;color:#fff}
+.gen{margin-top:12px;background:#2A5BD7;color:#fff;border-radius:7px;text-align:center;font-weight:600;font-size:11px;padding:9px}
+.spin{display:inline-block;width:9px;height:9px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;vertical-align:-1px;margin-right:5px}
+/* quote doc in app */
+.bar{display:flex;gap:5px;margin-bottom:8px}.bar span{flex:1;text-align:center;font-size:8.5px;font-weight:600;border:1px solid #E2E6EC;background:#fff;border-radius:6px;padding:5px 0}
+.bar .hl{border-color:#2A5BD7;color:#2A5BD7}
+.doc{background:#fff;border:1px solid #E2E6EC;border-radius:10px;padding:12px;position:relative;overflow:hidden}
+.doc:before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:#2A5BD7}
+.dh{display:flex;justify-content:space-between;border-bottom:1px solid #EDF0F4;padding-bottom:8px;margin-bottom:8px}
+.dco{font-weight:600;font-size:12px;letter-spacing:-.02em}.dtag{font-size:7.5px;color:#838B99;font-style:italic}
+.ml{font-size:6.5px;text-transform:uppercase;letter-spacing:.06em;color:#838B99;font-weight:600;text-align:right}.mv{font-family:Mono;font-size:7.5px;text-align:right}
+.st{font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin:6px 0 4px}
+.lr{display:flex;justify-content:space-between;font-size:8px;padding:4px 0;border-bottom:1px solid #EDF0F4}.lr b{font-weight:600}.lr span:last-child{font-family:Mono}
+.gt{display:flex;justify-content:space-between;border-top:2px solid #10141B;margin-top:6px;padding-top:5px;font-weight:600;font-size:9px;text-transform:uppercase}.gt span:last-child{font-size:12px;text-transform:none}
+/* share sheet */
+.sheetx{position:absolute;left:0;right:0;bottom:0;background:#f2f2f7;border-radius:14px 14px 0 0;padding:10px 12px 18px;transform:translateY(100%)}
+.apps{display:flex;gap:14px;justify-content:center;margin-top:8px}.apps div{text-align:center;font-size:7.5px}.apps i{display:block;width:34px;height:34px;border-radius:9px;margin:0 auto 3px}
+/* customer page (api/q) */
+.cust{background:#F4F5F7;height:100%}
+.cwrap{padding:30px 0 0}
+.sheet{background:#fff;border-top:1px solid #E3E6EB}
+.rule{height:3px;background:#2A5BD7}
+.pad{padding:12px 13px}
+.chd{display:flex;justify-content:space-between}
+.cco{font-size:11.5px;font-weight:700;letter-spacing:-.015em}.cmeta{font-size:7.5px;color:#848B99}
+.cml{font-size:6.5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#848B99;text-align:right}.cmv{font-size:8.5px;font-weight:600;text-align:right;margin-bottom:4px}
+.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:7.5px;font-weight:600;background:#E8F5EE;color:#1E7F4F;opacity:0}
+.h2{font-size:7px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#848B99;margin:11px 0 5px;padding-bottom:4px;border-bottom:1px solid #EFF1F4}
+.scope{font-size:8.5px;color:#4A5160;line-height:1.5}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #EFF1F4}
+.row .nm{font-weight:600;font-size:8.5px}.row .ds{font-size:7.3px;color:#848B99;margin-top:1px}.row .a{font-weight:600;font-size:8.5px;white-space:nowrap;padding-left:8px}
+.tt{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 0 auto;max-width:170px;padding-top:6px;border-top:2px solid #161A23}
+.tt .l{font-size:7px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}.tt .v{font-size:15px;font-weight:700;letter-spacing:-.02em}
+.fine{font-size:7.5px;color:#4A5160;line-height:1.5}
+.acc{background:#F8F9FB;border-top:1px solid #E3E6EB;padding:12px 13px 16px}
+.acc h3{margin:0 0 2px;font-size:10.5px}.acc p{margin:0 0 8px;font-size:7.8px;color:#4A5160}
+.acc .il{font-size:7px;font-weight:600;color:#4A5160;margin-bottom:3px}
+.inp{border:1px solid #E3E6EB;border-radius:6px;background:#fff;padding:7px;font-size:9.5px;min-height:24px}
+.abtn{margin-top:7px;background:#2A5BD7;color:#fff;border-radius:6px;text-align:center;padding:8px;font-weight:600;font-size:9.5px}
+.done{background:#F4FBF7;border-top:1px solid #E3E6EB;padding:12px 13px 16px;display:none}
+.done h3{margin:0 0 2px;font-size:10.5px;color:#1E7F4F}.done p{margin:0;font-size:7.8px;color:#4A5160}
+.foot{text-align:center;font-size:7px;color:#848B99;padding:10px}
+.tap{position:absolute;width:40px;height:40px;border-radius:50%;background:rgba(42,91,215,.25);border:2px solid rgba(42,91,215,.6);opacity:0;z-index:9;pointer-events:none}
+.notif{position:absolute;left:8px;right:8px;top:-80px;background:rgba(255,255,255,.96);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.18);padding:8px 10px;display:flex;gap:8px;align-items:center;z-index:8}
+.notif i{width:22px;height:22px;border-radius:6px;background:#10141B;color:#fff;font-style:normal;font-weight:700;font-size:11px;display:grid;place-items:center;flex-shrink:0}
+.notif b{display:block;font-size:9px}.notif span{font-size:8.5px;color:#454C58}
+/* end */
+#end{position:absolute;inset:0;background:var(--ink);display:none;flex-direction:column;align-items:center;justify-content:center;gap:30px;text-align:center;color:#fff;padding:0 90px;z-index:20}
+#end>*{margin:0!important}
+#end h1{font-size:104px;line-height:.98;letter-spacing:-.045em}
+#end h1 em{font-style:normal;color:#7da2ff}
+#end p{font-size:36px;color:#c2c9d6;line-height:1.35}
+#end .go{background:var(--accent);border-radius:999px;padding:24px 50px;font-weight:700;font-size:40px}
+
+/* Ep. 2 additions */
+.typing{display:flex;gap:3px;padding:8px 10px}
+.typing i{width:5px;height:5px;border-radius:50%;background:#8e8e93;display:block}
+.out .typing i,.typing.o i{background:rgba(255,255,255,.85)}
+.dlv{font-size:8px;color:#8e8e93;align-self:flex-end;opacity:0}
+.qh{font-weight:700;font-size:15px;letter-spacing:-.02em;margin:0 2px 8px}
+.ql{display:flex;flex-direction:column;gap:6px}
+.qr{background:#fff;border:1px solid #E2E6EC;border-radius:10px;padding:9px 10px}
+.qr.hi{border-color:#2A5BD7;box-shadow:0 0 0 2px rgba(42,91,215,.12)}
+.qt{display:flex;justify-content:space-between;align-items:center}
+.qn{font-weight:600;font-size:10.5px}.qa{font-family:Mono;font-size:9.5px;font-weight:500}
+.qs{display:flex;justify-content:space-between;align-items:center;margin-top:5px}
+.qd{font-size:8px;color:#838B99}
+.chipS{font-size:7.5px;font-weight:600;padding:2px 7px;border-radius:999px}
+.sSent{background:#E9EFFC;color:#1B3E9B}.sAcc{background:#E8F5EE;color:#17795A}.sDraft{background:#EEF0F3;color:#5B6474}
+.fub{margin-top:7px;border:1px solid #2A5BD7;color:#2A5BD7;border-radius:6px;text-align:center;font-size:8.5px;font-weight:600;padding:5px 0}
+.ex{text-align:center;font-size:7px;color:#848B99;margin-top:8px}
+.badge2{position:absolute;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:46px;color:#fff;opacity:0;z-index:6}
+</style></head><body><div class="stage">
+<svg id="world" viewBox="0 0 1080 1920">
+ <rect x="0" y="1235" width="1080" height="30" fill="#E2E6EC"/>
+ <g transform="translate(-60 1015)"><path d="M0 95 L100 12 L200 95" fill="none" stroke="#10141B" stroke-width="10" stroke-linejoin="round"/><rect x="22" y="93" width="156" height="127" fill="none" stroke="#10141B" stroke-width="10"/><rect x="82" y="148" width="38" height="72" fill="#10141B"/></g>
+ <g id="figs"></g>
+</svg>
+<div class="brand"><span class="mk">M</span><span>My<em>TradeDeck</em></span></div>
+<div id="cap"></div>
+<div id="owner"></div>
+<div class="badge2" id="gM" style="left:900px;top:820px;background:#C0392B">?!</div>
+<div class="badge2" id="gH" style="left:92px;top:820px;background:#17795A">&#10003;</div>
+<div class="bub" id="b1" style="left:40px;top:560px">Thanks! Let me think about it.</div>
+<div class="bub" id="b2" style="right:40px;top:660px;text-align:right">Cool. I'll check in.</div>
+<div class="bub" id="b3" style="right:16px;top:800px;max-width:220px;text-align:right">wait… how did you remember?</div>
+
+<div id="phone"><div class="notch"></div><div id="screen">
+ <!-- S1: Maria's phone, Mike's thread -->
+ <div class="scr" id="s1"><div class="mhd"><div class="av">M</div><div class="nm">Mike (roofer)</div></div><div class="thread">
+  <div class="ts">Tue, Nov 17</div>
+  <div class="m in">siding = 6k ish</div>
+  <div class="m in">ill check in</div>
+  <div class="ts" id="s1ts">Two weeks later · 11:47 PM</div>
+  <div class="m in">hey u still want the siding done??</div>
+  <div class="m out" id="s1ty" style="padding:0"><div class="typing o"><i></i><i></i><i></i></div></div>
+  <div class="m out">Sorry! Already hired someone.</div>
+ </div></div>
+ <!-- S2: Rosa's phone, My Quotes -->
+ <div class="scr" id="s2"><div class="app">
+  <div class="qh">My Quotes</div>
+  <div class="ql">
+   <div class="qr hi" id="rowM"><div class="qt"><span class="qn">Maria Garcia</span><span class="qa">$6,240</span></div>
+    <div class="qs"><span class="qd">Siding repair · Q-1057</span><span class="chipS sSent" id="stM">Sent · 2 days ago</span></div>
+    <div class="fub" id="fu">Follow up</div></div>
+   <div class="qr"><div class="qt"><span class="qn">Tom Reyes</span><span class="qa">$3,180</span></div><div class="qs"><span class="qd">Interior paint · Q-1055</span><span class="chipS sAcc">Accepted</span></div></div>
+   <div class="qr"><div class="qt"><span class="qn">Lena Park</span><span class="qa">$1,450</span></div><div class="qs"><span class="qd">Deck stain · Q-1052</span><span class="chipS sDraft">Draft</span></div></div>
+  </div>
+  <div class="ex">Example jobs</div>
+ </div></div>
+ <!-- S3: Rosa's follow-up text -->
+ <div class="scr" id="s3"><div class="mhd"><div class="av" style="background:#5B6474">M</div><div class="nm">Maria Garcia</div></div><div class="thread">
+  <div class="ts">Thu 8:05 AM</div>
+  <div class="m out">Hi Maria, just checking in on the siding quote ($6,240). Happy to answer any questions. I have an opening next week if you'd like to lock it in.</div>
+  <div class="dlv" id="dl">Delivered</div>
+  <div class="m in" id="s3ty" style="padding:0"><div class="typing"><i></i><i></i><i></i></div></div>
+  <div class="m in">Yes! Let's do next week.</div>
+ </div></div>
+ <div class="tap" id="tap"></div>
+</div></div>
+
+<div id="end"><h1>Don't get<br><em>ghosted.</em></h1><p>Most jobs are won on the follow-up.<br>MyTradeDeck keeps yours<br>ready to send.</p><div class="go">Try 3 quotes free</div><p style="font-size:30px">mytradedeck.com · English &amp; Español</p><p style="font-size:26px;letter-spacing:4px;color:#F2B33D;font-weight:700">JOB SITE DIARIES · EP. 2<br>NEW EPISODE EVERY TUESDAY</p></div>
+</div>
+<script>
+const G=1235, ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3), lin=t=>t<0?0:t>1?1:t;
+const seg=(t,a,b)=>ease((t-a)/(b-a)), lseg=(t,a,b)=>lin((t-a)/(b-a)), R=d=>d*Math.PI/180, L=(a,b,p)=>a+(b-a)*p, $=id=>document.getElementById(id);
+const back=t=>{const c=1.7;t=t<0?0:t>1?1:t;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+function fig(x,col,o={}){
+  const f=o.face||1,s=1.35,hipY=G-92*s-(o.jump||0);
+  const run=o.run!=null?Math.sin(o.run)*30:12;
+  const l1=o.l1??run,l2=o.l2??-run,a1=o.a1??(o.run!=null?-run:-25),a2=o.a2??(o.run!=null?run:25),lean=o.lean||0;
+  const sh=[x+Math.sin(R(lean))*78*s*f,hipY-Math.cos(R(lean))*78*s];
+  const limb=(p,ang,len)=>`<line x1="${p[0]}" y1="${p[1]}" x2="${p[0]+Math.sin(R(ang))*len*f}" y2="${p[1]+Math.cos(R(ang))*len}"/>`;
+  const hx=sh[0]+Math.sin(R(lean))*30*f, hy=sh[1]-32;
+  let g=`<g stroke="${col}" stroke-width="14" stroke-linecap="round" fill="none">`+limb([x,hipY],l1,92*s)+limb([x,hipY],l2,92*s)+
+    `<line x1="${x}" y1="${hipY}" x2="${sh[0]}" y2="${sh[1]}"/>`+limb(sh,a1,60*s)+limb(sh,a2,60*s)+`</g><circle cx="${hx}" cy="${hy}" r="28" fill="${col}"/>`;
+  if(o.hat){const hp=o.hatOff?[hx+o.hatOff[0],hy+o.hatOff[1]]:[hx,hy];g+=`<path transform="rotate(${o.hatRot||0} ${hp[0]} ${hp[1]-8})" d="M${hp[0]-33} ${hp[1]-6} a33 28 0 0 1 66 0 h10 v8 h-86 v-8z" fill="${o.hat}"/>`}
+  return g;
+}
+function badge(id,t,a,b){const e=$(id),on=t>=a&&t<b;e.style.opacity=on?Math.min(1,(t-a)/.15,(b-t)/.15):0;e.style.transform=`scale(${on?Math.min(back((t-a)/.35),1.1):0})`}
+const bub=(id,t,a,b)=>{const e=$(id),o=Math.min(seg(t,a,a+.25),1-seg(t,b-.2,b));e.style.opacity=o;e.style.transform=`scale(${L(.8,1,back(Math.min(1,(t-a)/.3)))})`};
+function tapAt(t,a,x,y){const e=$('tap');if(t>=a&&t<a+.45){const p=(t-a)/.45;e.style.left=(x-20)+'px';e.style.top=(y-20)+'px';e.style.opacity=1-p;e.style.transform=`scale(${L(.4,1.6,p)})`;return true}return false}
+function dots(el,t){el.querySelectorAll('i').forEach((d,i)=>{d.style.transform=`translateY(${-Math.max(0,Math.sin(t*10-i*.9))*3}px)`})}
+const CAP=[[0,'Sent the quote.<br>Then… <em>nothing.</em>'],[1.9,'Mike, <em>two weeks later:</em>'],[4.7,'Rosa, <em>day 2:</em>']];
+function setT(t){
+  let ci=0;CAP.forEach((c,i)=>{if(t>=c[0])ci=i});$('cap').innerHTML=CAP[ci][1];
+  $('cap').style.opacity=(ci===0?1:seg(t,CAP[ci][0],CAP[ci][0]+.3))*(1-seg(t,10.0,10.2));
+  const ph=$('phone'),po=Math.min(seg(t,1.9,2.25),1-seg(t,9.9,10.2));ph.style.opacity=po;ph.style.transform=`translateY(${(1-po)*120}px)`;
+  const scr=t<4.7?'s1':(t<5.7||t>=8.1)?'s2':'s3';['s1','s2','s3'].forEach(s=>$(s).style.opacity=s===scr?1:0);
+  $('owner').textContent=scr==='s1'?"Maria's phone":"Rosa's phone";$('owner').style.opacity=po;
+  $('tap').style.opacity=0;
+  // S1: Mike's thread
+  const m1=$('s1').querySelectorAll('.m');
+  [2.3,2.6,3.05,3.4,3.95].forEach((a,i)=>{const m=m1[i];let o=seg(t,a,a+.2);if(i===3)o=o*(t<3.95?1:0);m.style.opacity=o;m.style.transform=`translateY(${(1-seg(t,a,a+.2))*10}px)`;m.style.display=(i===3&&t>=3.95)?'none':''});
+  $('s1ts').style.opacity=seg(t,2.85,3.05);dots($('s1ty'),t);
+  // S2: My Quotes, Follow up tap, status flip
+  const acc=t>=8.35;$('stM').className='chipS '+(acc?'sAcc':'sSent');$('stM').textContent=acc?'Accepted':'Sent · 2 days ago';
+  $('stM').style.transform=`scale(${acc?L(1.35,1,seg(t,8.35,8.7)):1})`;
+  $('fu').style.display=t>=8.1?'none':'block';
+  $('fu').style.background=t>5.25&&t<5.7?'#E9EFFC':'#fff';
+  // S3: follow-up thread
+  const m3=$('s3').querySelectorAll('.m');
+  m3[0].style.opacity=seg(t,5.8,6.0);m3[0].style.transform=`translateY(${(1-seg(t,5.8,6.0))*12}px)`;
+  $('dl').style.opacity=seg(t,6.3,6.45);
+  m3[1].style.opacity=t>=7.4?0:seg(t,6.7,6.85);m3[1].style.display=t>=7.4?'none':'';dots($('s3ty'),t);
+  m3[2].style.opacity=seg(t,7.4,7.6);m3[2].style.transform=`translateY(${(1-seg(t,7.4,7.6))*10}px)`;
+  const k=1.7933,P=(x,y)=>[16+x*k,16+y*k];
+  tapAt(t,5.15,...P(150,104));
+  // world
+  const F=[];
+  const cheer=t>8.4&&t<9.9?Math.abs(Math.sin((t-8.4)*9))*40:0;
+  F.push(fig(130,'#5B6474',{a1:t>8.4?160:-25,a2:t>8.4?150:25,jump:cheer}));
+  // Mike: walks in, waits, gets the "already hired" text, hat flies, shuffles off, peeks back at 8.9
+  let ax=t<0.3?1200:t<0.9?L(1200,950,seg(t,.3,.9)):t<4.5?950:t<5.3?L(950,1250,lseg(t,4.5,5.3)):t<8.8?1250:L(1250,1050,seg(t,8.8,9.15));
+  const hatP=seg(t,4.05,4.6);
+  F.push(fig(ax,'#9A8F7A',{face:-1,hat:'#C9B98C',run:(t>.3&&t<.9)||(t>4.5&&t<5.3)?t*12:undefined,lean:t>4.5&&t<5.3?-12:0,
+     hatOff:t>4.05?[L(0,260,hatP),-L(0,520,hatP)]:null,hatRot:t>4.05?L(0,540,hatP):0,a1:t>9.0?-150:undefined}));
+  // Rosa walks in at 4.8, fist pump at 8.4
+  const bx=t<4.8?1250:L(1250,930,seg(t,4.8,5.4));
+  const pump=t>8.4?Math.abs(Math.sin((t-8.4)*8)):0;
+  F.push(fig(bx,'#2A5BD7',{face:-1,hat:'#A8811F',run:t>4.8&&t<5.4?t*12:undefined,a1:t>8.4?L(120,175,pump):undefined}));
+  $('figs').innerHTML=F.join('');
+  bub('b1',t,0.15,1.85); bub('b2',t,0.9,1.9); bub('b3',t,9.0,9.95);
+  badge('gM',t,4.0,4.9); badge('gH',t,8.4,9.9);
+  const e=$('end'),eo=seg(t,10.0,10.35);e.style.opacity=eo;e.style.display=eo>0?'flex':'none';
+}
+setT(0);
+</script></body></html>
