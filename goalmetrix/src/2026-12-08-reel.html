@@ -1,0 +1,93 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../kit/brand.css">
+<!-- Tuesday Reel 1080x1920, 9 s, based on examples/v2-reel.html. "Same shots. Different danger."
+     DATA: data/2026-12-08.json, af-1635618 Aston Villa v Paris Saint Germain (Champions League, freeGame=true).
+     Kickoff 2026-12-08T20:00Z = 1:00 PM MT. Key text kept in y 280-1250. Loops: ends back on the header-only frame. -->
+<style>
+html,body{width:1080px;height:1920px;margin:0;overflow:hidden}
+:root{--home:#94bee5;--home-ink:#0a0e16;--away:#063e73;--away-ink:#ffffff}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0a0e16}
+.bg{position:absolute;left:0;right:0;top:1180px;height:740px;object-fit:cover;width:100%;opacity:.55}
+.bgshade{position:absolute;left:0;right:0;top:1180px;height:740px;background:linear-gradient(#0a0e16 0,rgba(10,14,22,.55) 40%,rgba(10,14,22,.8) 100%)}
+.wm{position:absolute;left:80px;top:290px;height:46px}
+.kick{position:absolute;right:80px;top:296px;font-family:Cond;font-weight:700;font-size:30px;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
+#hook{position:absolute;left:80px;right:60px;top:372px;font-family:Cond;font-weight:800;font-size:98px;line-height:.9;text-transform:uppercase;color:var(--ink)}
+#hook em{font-style:normal;color:var(--gold)}
+#teams{position:absolute;left:0;right:0;top:590px;height:170px}
+.side{position:absolute;top:0;height:170px;width:600px;display:flex;align-items:center;font-family:Cond;font-weight:800;font-size:66px;line-height:.88;text-transform:uppercase}
+#h{left:0;background:var(--home);color:var(--home-ink);padding-left:80px;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+#a{right:0;background:var(--away);color:var(--away-ink);justify-content:flex-end;text-align:right;padding-right:80px;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}
+#vs{position:absolute;left:480px;top:615px;width:120px;height:120px;border-radius:50%;background:#0a0e16;border:5px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:Cond;font-weight:800;font-size:52px;z-index:3}
+#stats{position:absolute;left:80px;right:80px;top:800px;display:flex;flex-direction:column;gap:16px}
+.st .lbl{display:flex;justify-content:space-between;align-items:flex-end;color:var(--ink)}
+.st b{font-family:Cond;font-weight:800;font-size:70px;line-height:.9}
+.st span{font-family:Cond;font-weight:700;font-size:32px;letter-spacing:5px;color:var(--soft);padding-bottom:8px}
+.st.hot span{color:var(--gold)}
+.bars{display:flex;gap:8px;height:22px;margin-top:8px}.bars i{display:block;height:100%;border-radius:8px}
+#end{position:absolute;z-index:5;left:0;right:0;top:360px;height:900px;background:#0a0e16;padding:0 80px;display:none;flex-direction:column;gap:26px}
+#end .k2{font-family:Cond;font-weight:700;font-size:32px;letter-spacing:6px;color:var(--gold);text-transform:uppercase}
+#end h2{margin:0;font-family:Cond;font-weight:800;font-size:118px;line-height:.86;text-transform:uppercase}
+#end h2 em{font-style:normal;color:var(--gold)}
+.row{display:flex;gap:28px;align-items:center}
+.score{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:22px 30px}
+.score .s{font-family:Cond;font-weight:800;font-size:96px;line-height:1}
+.score .l{font-family:Cond;font-weight:700;font-size:26px;letter-spacing:3px;color:var(--soft);text-transform:uppercase}
+.wb{display:flex;height:22px;border-radius:8px;overflow:hidden;margin-top:14px;gap:4px}.wb i{display:block;height:100%}
+.wl{display:flex;justify-content:space-between;font-family:Cond;font-weight:700;font-size:26px;color:var(--ink);margin-top:8px}
+#ring{width:250px;height:250px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+#ring i{width:206px;height:206px;border-radius:50%;background:#0a0e16;display:flex;align-items:center;justify-content:center;font-family:Cond;font-weight:800;font-size:84px;font-style:normal;color:var(--ink)}
+.lean .l{font-family:Cond;font-weight:700;font-size:28px;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
+.lean .c{font-family:Cond;font-weight:800;font-size:54px;line-height:.95;text-transform:uppercase}
+.send{font-family:Cond;font-weight:800;font-size:46px;text-transform:uppercase;color:#0a0e16;background:var(--gold);border-radius:18px;padding:12px 26px;align-self:flex-start}
+.foot{position:absolute;left:80px;right:80px;top:1268px;display:flex;justify-content:space-between;align-items:center;font-family:Cond;font-weight:700;font-size:30px;color:var(--soft);letter-spacing:1px}
+.foot b{color:var(--ink);font-family:Barlow;font-weight:700;font-size:28px;letter-spacing:0}
+.age{border:2px solid var(--soft);border-radius:8px;padding:2px 10px;font-size:26px}
+</style></head><body><div class="stage">
+<img class="bg" src="../kit/photos/stadium-night.webp"><div class="bgshade"></div>
+<img class="wm" src="../kit/brand/wordmark-ball-dark.svg">
+<div class="kick">Champions League · Tue 1:00 PM MT</div>
+<div id="hook">28.9 shots projected.<br><em>Dead even?</em></div>
+<div id="teams"><div class="side" id="h">Aston<br>Villa</div><div class="side" id="a">Paris Saint<br>Germain</div></div>
+<div id="vs">VS</div>
+<div id="stats">
+ <div class="st" data-h="14.0" data-a="14.8" data-d="1"><div class="lbl"><b class="nh">0</b><span>SHOTS</span><b class="na">0</b></div><div class="bars"><i style="background:var(--home)"></i><i style="background:var(--away);box-shadow:inset 0 0 0 2px #2d5f94"></i></div></div>
+ <div class="st" data-h="5.2" data-a="6.3" data-d="1"><div class="lbl"><b class="nh">0</b><span>ON TARGET</span><b class="na">0</b></div><div class="bars"><i style="background:var(--home)"></i><i style="background:var(--away);box-shadow:inset 0 0 0 2px #2d5f94"></i></div></div>
+ <div class="st" data-h="4.6" data-a="4.4" data-d="1"><div class="lbl"><b class="nh">0</b><span>CORNERS</span><b class="na">0</b></div><div class="bars"><i style="background:var(--home)"></i><i style="background:var(--away);box-shadow:inset 0 0 0 2px #2d5f94"></i></div></div>
+ <div class="st hot" data-h="1.30" data-a="1.92" data-d="2"><div class="lbl"><b class="nh">0</b><span>xG</span><b class="na">0</b></div><div class="bars"><i style="background:var(--home)"></i><i style="background:var(--away);box-shadow:inset 0 0 0 2px #2d5f94"></i></div></div>
+</div>
+<div id="end">
+ <div class="k2">Aston Villa v Paris Saint Germain</div>
+ <h2>Same shots.<br><em>Different danger.</em></h2>
+ <div class="score"><div class="row" style="justify-content:space-between"><div><div class="l">Predicted score</div><div class="s">1–2</div></div>
+   <div style="flex:1;max-width:470px"><div class="l" style="font-family:Cond;font-weight:700;font-size:26px;letter-spacing:3px;color:var(--soft)">RESULT CHANCES</div>
+   <div class="wb"><i style="width:25%;background:var(--home)"></i><i style="width:24%;background:#3a4558"></i><i style="width:51%;background:var(--away);box-shadow:inset 0 0 0 2px #2d5f94"></i></div>
+   <div class="wl"><span>Villa 25%</span><span>Draw 24%</span><span>PSG 51%</span></div></div></div></div>
+ <div class="row"><div id="ring"><i>0%</i></div><div class="lean"><div class="l">Top stat lean</div><div class="c">Aston Villa under 19.5 shots</div></div></div>
+ <div class="send">Send this to a Villa fan 👀</div>
+</div>
+<div class="foot"><span>Free breakdown today · goalmetrix.app</span><span><span class="age">21+</span></span></div>
+<div class="foot" style="top:1318px;justify-content:center"><b>We run the numbers. You make the call.</b></div>
+</div>
+<script>
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);
+const seg=(t,a,b)=>ease((t-a)/(b-a));
+function setT(t){
+  const out=1-seg(t,8.55,8.95); // loop: everything except the header fades back out
+  const h=document.getElementById('h'),a=document.getElementById('a'),vs=document.getElementById('vs');
+  h.style.transform=`translateX(${(1-seg(t,.4,1.0))*-700}px)`;
+  a.style.transform=`translateX(${(1-seg(t,.55,1.15))*700}px)`;
+  const s=seg(t,1.0,1.4);vs.style.transform=`scale(${s})`;vs.style.opacity=s*out;
+  document.getElementById('teams').style.opacity=out;
+  document.querySelectorAll('.st').forEach((el,i)=>{
+    const st=1.3+i*.85,p=seg(t,st,st+1.0);el.style.opacity=seg(t,st-.2,st+.2)*out;
+    const H=+el.dataset.h,A=+el.dataset.a,d=+el.dataset.d;
+    el.querySelector('.nh').textContent=(H*p).toFixed(d);el.querySelector('.na').textContent=(A*p).toFixed(d);
+    const [bh,ba]=el.querySelectorAll('.bars i');bh.style.width=(H/(H+A)*100*p)+'%';ba.style.width=(A/(H+A)*100*p)+'%';
+  });
+  const e=document.getElementById('end');const eo=seg(t,5.5,5.9)*out;e.style.opacity=eo;e.style.display=eo>0.001?'flex':'none';
+  e.style.transform=`translateY(${(1-seg(t,5.5,6.0))*40}px)`;
+  const r=seg(t,6.2,7.4)*85;document.getElementById('ring').style.background=`conic-gradient(#f2b33d ${r}%,#1d2636 0)`;
+  document.querySelector('#ring i').textContent=Math.round(r)+'%';
+  document.querySelector('.send').style.transform=`scale(${1+0.06*Math.max(0,Math.sin((t-7.4)*6))*(t>7.4&&t<8.4?1:0)})`;
+}
+setT(0);
+</script></body></html>
