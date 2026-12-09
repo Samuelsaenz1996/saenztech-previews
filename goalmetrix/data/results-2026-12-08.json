@@ -1,0 +1,65 @@
+{
+  "day": "2026-12-08",
+  "results": [
+    {
+      "id": "af-1635618",
+      "status": "finished",
+      "home": "Aston Villa",
+      "away": "Paris Saint Germain",
+      "score": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": "af-1635626",
+      "status": "finished",
+      "home": "Barcelona",
+      "away": "Manchester City",
+      "score": {
+        "home": 2,
+        "away": 1
+      }
+    },
+    {
+      "id": "af-1635696",
+      "status": "finished",
+      "home": "Manchester United",
+      "away": "RB Leipzig",
+      "score": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": "af-1635749",
+      "status": "finished",
+      "home": "Villarreal",
+      "away": "Sabah FA",
+      "score": {
+        "home": 4,
+        "away": 2
+      }
+    },
+    {
+      "id": "af-1635615",
+      "status": "finished",
+      "home": "AS Roma",
+      "away": "Sporting CP",
+      "score": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": "af-1635633",
+      "status": "finished",
+      "home": "Bayern München",
+      "away": "Slavia Praha",
+      "score": {
+        "home": 3,
+        "away": 5
+      }
+    }
+  ]
+}
