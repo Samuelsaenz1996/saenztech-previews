@@ -1,0 +1,18 @@
+/* Shared styles for the 2026-12-09 carousel "Del trabajo al pago" (ES, electrical example) */
+.post{padding:80px;gap:34px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.count{font-weight:700;font-size:26px;color:var(--soft);letter-spacing:2px}
+.post.dark{background:#10141B;color:#fff}
+.dark .brand em{color:#7FA3FF}.dark .count{color:#AEB6C4}
+.post.dark h1{color:#fff}.post.dark h1 em{color:#7FA3FF}.post.dark .sub{color:#AEB6C4}
+.step{display:inline-flex;align-items:center;gap:16px;font-size:26px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent)}
+.step i{font-style:normal;width:54px;height:54px;border-radius:16px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:28px;letter-spacing:0}
+.dark .step{color:#7FA3FF}
+h1{font-size:96px;letter-spacing:-3.5px}
+.sub{font-size:34px;line-height:1.38;margin:0}
+.ex{display:inline-block;font-size:18px;font-weight:800;letter-spacing:2px;color:#fff;background:var(--gold);padding:6px 14px;border-radius:999px;vertical-align:5px}
+.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:26px;font-weight:600;color:var(--soft)}
+.dark .foot{color:#AEB6C4}
+.foot .next{color:var(--accent);font-weight:800;font-size:28px}
+.dark .foot .next{color:#7FA3FF}
+.card{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:32px;box-shadow:0 30px 70px rgba(16,20,27,.12)}
