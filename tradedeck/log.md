@@ -13,6 +13,7 @@
 | 2026-12-07 | F (contractor tip) | "Price the job. Don't guess it." 4 numbers: materials + labor + overhead + profit, concrete patio example ($3,340), light layout | Single image + Story (story.py "NEW POST") |
 | 2026-12-08 | B (follow-up) | Job Site Diaries Ep. 2 "Ghosted": Mike texts 2 weeks later at 11:47 PM and loses the siding job; Rosa follows up on day 2 from My Quotes, Maria says yes, status flips to Accepted (Example jobs, $6,240) | Reel 12 s (Story = same MP4) |
 | 2026-12-09 | E/G (feature spotlight, Spanish) | "Del trabajo al pago": describe the job → itemized quote (Ejemplo: Voltaje Ruiz Eléctrico, panel 200 A, $4,440) → day-2 follow-up + card deposit → paid invoice + CTA; Story: "¿Papel o app?" this-or-that (ES) | Carousel (5) + dedicated Story |
+| 2026-12-10 | C (pain vs solution) | "Quote it before you leave the driveway." Quote later (Fri 10:40 PM, job lost) vs quote now (describe the job in the driveway, PDF $9,860, accepted + card deposit), roofing Example job, dark photo layout, ES subline | Single image + Story (story.py "NEW POST") |
 
 ## Performance notes
 (The daily task updates this from Buffer metrics.)

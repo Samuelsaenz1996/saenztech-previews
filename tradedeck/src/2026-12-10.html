@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<style>
+.post{padding:80px;gap:34px;background:#10141B;color:#fff}
+.photo{position:absolute;right:0;top:0;width:100%;height:620px;background:url(../photos/roofer.webp) center 8%/cover;z-index:-2;opacity:.55}
+.fade{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(180deg,rgba(16,20,27,.55) 0%,rgba(16,20,27,.35) 35%,#10141B 100%);z-index:-1}
+.top{display:flex;justify-content:space-between;align-items:center}
+.ex{font-size:20px;font-weight:800;letter-spacing:2.5px;color:#10141B;background:#E9C46A;padding:10px 20px;border-radius:999px}
+.eyebrow{color:#7FA3FF;font-size:24px}
+.dark .brand em{color:#7FA3FF}
+h1{color:#fff;font-size:96px;letter-spacing:-3.5px;line-height:1}
+h1 em{color:#7FA3FF}
+.es{font-size:28px;color:#AEB6C4;margin:10px 0 0;font-weight:500}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:6px;flex:1;min-height:0}
+.col{border-radius:28px;padding:36px 32px 32px;display:flex;flex-direction:column;gap:0}
+.old{background:#1B212C;border:1px solid #2C3442}
+.new{background:#fff;color:#10141B}
+.col h3{margin:0 0 20px;font-size:24px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.old h3{color:#FF8A7A}.new h3{color:#2A5BD7}
+.step{position:relative;padding:0 0 30px 34px}
+.step::before{content:"";position:absolute;left:6px;top:12px;width:12px;height:12px;border-radius:50%;background:currentColor}
+.step::after{content:"";position:absolute;left:11px;top:30px;bottom:2px;width:2px;background:currentColor;opacity:.3}
+.old .step{color:#5B6474}.new .step{color:#C9D5F5}
+.step small{display:block;font-size:21px;font-weight:700;letter-spacing:.5px}
+.old .step small{color:#8A93A3}.new .step small{color:#5B6474}
+.step b{display:block;font-size:31px;line-height:1.25;letter-spacing:-.3px;margin-top:4px}
+.old .step b{color:#E6E9EE}.new .step b{color:#10141B}
+.step b .m{font-family:Mono,monospace;font-weight:500}
+.res{margin-top:auto;border-radius:18px;padding:20px 22px;font-size:27px;font-weight:700;display:flex;gap:14px;align-items:center;line-height:1.2}
+.res i{font-style:normal;width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff}
+.old .res{background:#2A1E21;color:#FFB4A8}.old .res i{background:#C0392B}
+.new .res{background:#E6F4EE;color:#0F5A42}.new .res i{background:#17795A}
+.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.foot .url{font-weight:700;font-size:32px}
+.pill{font-size:28px}
+</style></head><body><div class="post dark">
+<div class="photo"></div><div class="fade"></div>
+<div class="top"><div class="brand"><span class="mk">M</span><span>My<em>TradeDeck</em></span></div><span class="ex">EXAMPLE JOB</span></div>
+<div style="display:flex;flex-direction:column;gap:16px;margin-top:30px">
+  <span class="eyebrow">Sound familiar?</span>
+  <h1>Quote it before you <em>leave the driveway.</em></h1>
+  <p class="es">Cotiza antes de salir de la entrada.</p>
+</div>
+<div class="cols">
+  <div class="col old">
+    <h3>Quote later</h3>
+    <div class="step"><small>MON · 9:00 AM</small><b>Roof walkthrough</b></div>
+    <div class="step"><small>MON · ON THE WAY OUT</small><b>"I'll text you the price tonight."</b></div>
+    <div class="step"><small>FRI · 10:40 PM</small><b>Quote finally sent</b></div>
+    <div class="res"><i>✕</i>"We already hired someone."</div>
+  </div>
+  <div class="col new">
+    <h3>Quote now</h3>
+    <div class="step"><small>MON · 9:00 AM</small><b>Roof walkthrough</b></div>
+    <div class="step"><small>STILL IN THE DRIVEWAY</small><b>Describe the job in MyTradeDeck</b></div>
+    <div class="step"><small>BEFORE YOU DRIVE OFF</small><b>PDF sent · <span class="m">$9,860</span></b></div>
+    <div class="res"><i>✓</i>Accepted. Deposit paid by card.</div>
+  </div>
+</div>
+<div class="foot"><div class="url">mytradedeck.com</div><div class="pill">Try 3 quotes free</div></div>
+</div></body></html>
