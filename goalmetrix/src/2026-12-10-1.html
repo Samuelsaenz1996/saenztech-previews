@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../kit/brand.css">
+<style>
+:root{--home:#0d67ac;--home-ink:#ffffff;--away:#c73031;--away-ink:#ffffff}
+.half{position:absolute;top:0;bottom:0;left:0;width:100%;z-index:-3}
+.h{background:var(--home);clip-path:polygon(0 0,62% 0,38% 100%,0 100%)}
+.a{background:var(--away);clip-path:polygon(62% 0,100% 0,100% 100%,38% 100%)}
+.stripes{position:absolute;inset:0;z-index:-2;background:repeating-linear-gradient(115deg,rgba(128,128,128,.08) 0 26px,transparent 26px 70px)}
+.shade{background:linear-gradient(180deg,rgba(10,14,22,.15) 0%,rgba(10,14,22,0) 30%,rgba(10,14,22,.6) 58%,rgba(10,14,22,.97) 78%)}
+.teams{position:relative;height:430px;margin-top:30px}
+.tn{position:absolute;font-family:Cond;font-weight:800;font-size:136px;line-height:.85;text-transform:uppercase;letter-spacing:-2px}
+.vsd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;background:#0a0e16;border:6px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:Cond;font-weight:800;font-size:64px;color:var(--gold)}
+.hook{font-family:Cond;font-weight:800;font-size:108px;line-height:.9;text-transform:uppercase}
+.hook em{font-style:normal;color:var(--gold)}
+.chips{display:flex;gap:12px;flex-wrap:wrap}
+.chip{padding:12px 22px;border-radius:14px;background:rgba(19,26,38,.9);border:1px solid var(--line);font-size:26px;font-weight:600}
+.chip b{font-family:Cond;font-size:32px;color:var(--gold);margin-right:6px}
+.tl{font-family:Cond;font-weight:700;font-size:24px;letter-spacing:2px;color:var(--soft);text-transform:uppercase}
+</style></head><body><div class="post">
+<div class="half h"></div><div class="half a"></div><div class="stripes"></div><div class="shade"></div>
+<div class="top"><img class="wm" src="../kit/brand/wordmark-ball-dark.svg" style="filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))"><span class="tag">Free breakdown</span></div>
+<div class="teams">
+  <div class="tn" style="left:0;top:0;font-size:124px;color:var(--home-ink)">Marseille</div>
+  <div class="tn" style="right:0;bottom:20px;text-align:right;color:var(--away-ink)">Celta<br>Vigo</div>
+  <div class="vsd">VS</div>
+</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:22px">
+  <div class="kicker">Europa League · Thu 10:45 AM MT</div>
+  <div class="hook">26.4 shots <em>projected.</em><br>Predicted: 2–1.</div>
+  <div class="chips"><span class="chip"><b>1.66 v 1.46</b>xG</span><span class="chip"><b>42%</b>Marseille win chance</span><span class="chip"><b>85%</b>top stat lean</span></div>
+</div>
+<div class="foot" style="margin-top:0"><span style="font-family:Cond;font-weight:700;font-size:28px;letter-spacing:2px;color:var(--gold)">SWIPE FOR THE NUMBERS →</span><span class="tl">We run the numbers. You make the call.</span><span class="age">21+</span></div>
+</div></body></html>
