@@ -1,0 +1,188 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css"><script src="../../shared/fig.js"></script>
+<style>
+html,body{width:1080px;height:1920px}
+.stage{position:relative;width:1080px;height:1920px;background:#07111F;overflow:hidden}
+.stage .brand{position:absolute;left:84px;top:120px}
+.ep{position:absolute;right:84px;top:126px;font-family:SG;font-weight:700;font-size:24px;letter-spacing:5px;color:#93A4BA}
+.ep b{color:#F2B33D}
+.hook{position:absolute;left:84px;right:84px;top:270px;height:180px}
+.hook div{position:absolute;inset:0;font-family:SG;font-weight:700;font-size:78px;line-height:1.02;letter-spacing:-2.5px;color:#fff}
+.hook em{font-style:normal;color:#F2B33D}
+/* concept website card */
+.card{position:absolute;left:130px;width:820px;top:470px;height:500px;border-radius:34px;background:#F2F5F9;color:#0B1626;box-shadow:0 40px 90px rgba(0,0,0,.55);overflow:hidden}
+.nav{position:absolute;left:28px;right:28px;top:22px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:SG;font-weight:700;font-size:34px;letter-spacing:-1px;display:flex;align-items:center;gap:12px}
+.logo i{width:16px;height:16px;border-radius:50%;background:#C0392B}
+.only{position:absolute;right:0;top:12px;padding:8px 18px;border-radius:999px;border:2px dashed #9aa6b6;color:#6b778a;font-weight:700;font-size:21px;white-space:nowrap}
+.tog{position:absolute;right:0;top:4px;width:178px;height:58px;border-radius:999px;background:#0B1626;display:flex;align-items:center;padding:5px}
+.tog .k{position:absolute;top:5px;left:5px;width:84px;height:48px;border-radius:999px;background:#F2B33D}
+.tog span{position:relative;flex:1;text-align:center;font-family:SG;font-weight:700;font-size:24px;letter-spacing:1px;color:#fff}
+.ripple{position:absolute;width:120px;height:120px;border-radius:50%;border:5px solid #F2B33D;pointer-events:none}
+.hero{position:absolute;left:28px;right:28px;top:100px;height:150px;border-radius:22px;background:url(../assets/restaurants.webp) center 40%/cover;overflow:hidden}
+.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,17,31,.88),rgba(7,17,31,.2))}
+.hero .ht{position:absolute;left:26px;top:24px;font-family:SG;font-weight:700;font-size:36px;line-height:1.05;letter-spacing:-1px;color:#fff;white-space:nowrap}
+.hero .ob{position:absolute;left:26px;bottom:18px;padding:9px 20px;border-radius:999px;background:#F2B33D;color:#0B1626;font-weight:700;font-size:21px;white-space:nowrap}
+.concept{position:absolute;right:14px;bottom:14px;padding:6px 14px;border-radius:8px;background:#0B1626;color:#F2B33D;font-family:SG;font-weight:700;font-size:17px;letter-spacing:3px}
+.mh{position:absolute;left:30px;top:266px;font-size:19px;font-weight:700;letter-spacing:4px;color:#C0392B}
+.item{position:absolute;left:28px;right:28px;height:58px;border-bottom:2px solid #dfe5ee;display:flex;align-items:center;gap:18px}
+.item .d{width:44px;height:44px;border-radius:12px;background-size:cover;background-position:center;flex:none}
+.item .n{font-family:SG;font-weight:700;font-size:27px;white-space:nowrap}
+.item .s{font-size:20px;color:#5b6678;font-weight:500;white-space:nowrap}
+.fl{display:inline-block;transform-origin:50% 50%}
+.bub{position:absolute;background:#fff;border-radius:22px;padding:12px 20px;font-family:Inter;font-weight:700;font-size:30px;color:#07111F;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.bub.g{border:3px solid #F2B33D}
+.end{position:absolute;inset:0;background:#F2B33D;color:#0B1626;display:none;flex-direction:column;align-items:flex-start;padding:330px 90px 0;gap:34px}
+.end .k{font-family:SG;font-weight:700;font-size:26px;letter-spacing:6px}
+.end h2{margin:0;font-family:SG;font-size:128px;line-height:.92;letter-spacing:-4px}
+.end h2 span{display:block;font-size:72px;letter-spacing:-2px;margin-top:18px;opacity:.72}
+.end p{margin:0;font-size:40px;font-weight:600;line-height:1.3;max-width:880px}
+.end .row2{display:flex;gap:18px;align-items:center;margin-top:16px}
+.end .u{padding:22px 40px;border-radius:999px;background:#07111F;color:#fff;font-weight:700;font-size:38px;font-family:SG}
+.end .dd{padding:20px 34px;border-radius:999px;border:4px solid #07111F;font-weight:700;font-size:32px}
+.end .f{font-family:SG;font-weight:700;font-size:30px;margin-top:20px;opacity:.75}
+.end .brand{position:absolute;left:90px;top:120px}
+.end .brand b{color:#07111F;opacity:.6}.end .brand i{background:#07111F}
+</style></head><body><div class="stage">
+<svg id="w" width="1080" height="1920" style="position:absolute;inset:0"></svg>
+<div class="brand"><span>saenz<b>tech</b></span><i></i></div>
+<div class="ep">OPEN FOR BUSINESS · <b>EP. 2</b></div>
+<div class="hook">
+ <div id="h1">Great menu.<br><em>English only.</em></div>
+ <div id="h2">One website.<br><em>Two languages.</em></div>
+ <div id="h3">Same tacos.<br><em>Everyone's welcome.</em></div>
+</div>
+<div class="card" id="card">
+ <div class="nav">
+  <div class="logo"><i></i>Lupe's Tacos</div>
+  <div style="position:relative;width:260px;height:64px">
+   <div class="only" id="only">English only</div>
+   <div class="tog" id="tog"><div class="k" id="knob"></div><span>EN</span><span>ES</span></div>
+  </div>
+ </div>
+ <div class="hero"><div class="concept">CONCEPT</div>
+  <div class="ht"><span class="fl tr" data-en="Tacos made fresh, every day" data-es="Tacos frescos, hechos cada día"></span></div>
+  <div class="ob"><span class="fl tr" data-en="Order online" data-es="Ordena en línea"></span></div>
+ </div>
+ <div class="mh"><span class="fl tr" data-en="MENU" data-es="MENÚ"></span></div>
+ <div class="item" id="i1" style="top:296px"><div class="d" style="background-image:url(../assets/restaurants.webp)"></div><div><div class="n"><span class="fl tr" data-en="Al pastor tacos" data-es="Tacos al pastor"></span></div><div class="s"><span class="fl tr" data-en="Pork, pineapple, onion, cilantro" data-es="Cerdo, piña, cebolla, cilantro"></span></div></div></div>
+ <div class="item" id="i2" style="top:362px"><div class="d" style="background-image:url(../photos/chef-kitchen.webp)"></div><div><div class="n"><span class="fl tr" data-en="Carne asada plate" data-es="Plato de carne asada"></span></div><div class="s"><span class="fl tr" data-en="Rice, beans, fresh tortillas" data-es="Arroz, frijoles, tortillas frescas"></span></div></div></div>
+ <div class="item" id="i3" style="top:428px;border:0"><div class="d" style="background:#F6E7C8"></div><div><div class="n"><span class="fl tr" data-en="Horchata" data-es="Horchata"></span></div><div class="s"><span class="fl tr" data-en="House-made rice drink" data-es="Agua de arroz hecha en casa"></span></div></div></div>
+ <div class="ripple" id="rip"></div>
+</div>
+<div class="bub" id="bD1">Looks good!</div>
+<div class="bub" id="bR1">¿Y en español?</div>
+<div class="bub" id="bR2">…siguiente.</div>
+<div class="bub" id="bL1">Wait! ¡Espérate!</div>
+<div class="bub g" id="bC">Adding español…</div>
+<div class="bub" id="bR3">¡Perfecto!</div>
+<div class="bub" id="bD2">Two orders, please!</div>
+<div class="end" id="end">
+ <div class="brand"><span>saenz<b>tech</b></span><i></i></div>
+ <div class="k">OPEN FOR BUSINESS · EP. 2</div>
+ <h2>One site. Two languages.<span>Un sitio. Dos idiomas.</span></h2>
+ <p>We build websites in English and Spanish, so every customer feels at home.</p>
+ <div class="row2"><div class="u">saenz-tech.com</div><div class="dd">DM “WEBSITE”</div></div>
+ <div class="f">New episode every Thursday</div>
+</div>
+</div>
+<script>
+const G=1330,$=id=>document.getElementById(id);
+const cl=v=>v<0?0:v>1?1:v,ease=t=>1-Math.pow(1-cl(t),3),seg=(t,a,b)=>ease((t-a)/(b-a)),lin=(t,a,b)=>cl((t-a)/(b-a));
+const lerp=(a,b,p)=>a+(b-a)*p;
+const blink=(t,o)=>{const m=(t+o)%2.7;return m<.12?1:0};
+const talk=(t,a,b)=>t>a&&t<b?.35+.55*Math.abs(Math.sin(t*16)):0;
+// squash & stretch jump: returns {y,sx,sy}
+function hop(t,t0){const u=t-t0;if(u<0||u>.75)return{y:0,sx:1,sy:1};
+ if(u<.12){const p=u/.12;return{y:0,sx:1+.1*p,sy:1-.12*p}}            // anticipation squash
+ if(u<.52){const p=(u-.12)/.4;return{y:Math.sin(p*Math.PI)*55,sx:.93,sy:1.09}} // stretch in the air
+ const p=(u-.52)/.23;const k=Math.sin(p*Math.PI);return{y:0,sx:1+.1*k,sy:1-.12*k}} // landing squash
+function sq(svg,x,h){return h.sx==1&&h.sy==1&&!h.y?svg:`<g transform="translate(0 ${-h.y}) translate(${x} ${G}) scale(${h.sx} ${h.sy}) translate(${-x} ${-G})">${svg}</g>`}
+function spark(x,y,r,o){return `<path d="M${x} ${y-r} Q${x} ${y} ${x+r} ${y} Q${x} ${y} ${x} ${y+r} Q${x} ${y} ${x-r} ${y} Q${x} ${y} ${x} ${y-r}z" fill="#F2B33D" opacity="${o}"/>`}
+function scene(t){
+ let s='';
+ s+=`<rect x="0" y="${G}" width="1080" height="${1920-G}" fill="#0c1a2e"/><line x1="0" y1="${G}" x2="1080" y2="${G}" stroke="#F2B33D" stroke-width="4"/>`;
+ for(let i=0;i<8;i++)s+=`<rect x="${i*150+20}" y="${G+70}" width="80" height="10" rx="5" fill="#1b2c46"/>`;
+ // Lupe's storefront
+ const lit=seg(t,9,9.6);
+ s+=`<rect x="30" y="${G-300}" width="250" height="300" fill="#13233b"/>`;
+ s+=`<path d="M20 ${G-300} h270 v48 h-270z" fill="#F2B33D"/>`;
+ for(let i=0;i<10;i++)s+=`<rect x="${20+i*27}" y="${G-300}" width="13.5" height="48" fill="#C0392B"/>`;
+ s+=`<text x="155" y="${G-314}" text-anchor="middle" font-family="SG" font-weight="700" font-size="32" fill="#fff">LUPE'S TACOS</text>`;
+ s+=`<rect x="196" y="${G-270}" width="72" height="30" rx="6" fill="#1e8a4c"/><text x="232" y="${G-249}" text-anchor="middle" font-family="SG" font-weight="700" font-size="17" fill="#fff">${t>9?'ABIERTO':'OPEN'}</text>`;
+ // Lupe (napkin gag while waiting)
+ const lupeTalk=talk(t,3.4,4.3), lupeWave=t>3.3&&t<4.4?150:(t>9.6?120+20*Math.sin(t*10):40);
+ s+=fig(150,G,'#C0392B',{apron:'#fff',a1:lupeWave,a2:t<3.3?60:20,mouth:lupeTalk,blink:blink(t,.4)});
+ if(t<3.3)s+=`<rect x="210" y="${G-178}" width="40" height="32" rx="3" fill="#fff" transform="rotate(-8 230 ${G-160})"/><path d="M215 ${G-166} h26 M215 ${G-158} h20" stroke="#999" stroke-width="2"/>`;
+ // Crew: walk in 4.4-5.4, work, leave quietly 7.9-9.0 (drawn behind customers)
+ if(t>4.3&&t<9.1){
+  [[690,0],[815,.15]].forEach(([x,d],i)=>{
+   let cx,run=null,face=-1;
+   if(t<5.4+d){cx=lerp(1170+i*90,x,ease((t-4.4-d)/1));run=t*14}
+   else if(t<7.9+d)cx=x;
+   else{cx=lerp(x,1200,lin(t,7.9+d,9.0));run=t*14;face=1}
+   const glow=run==null?.22+.08*Math.sin(t*6+i):0;
+   s+=`<ellipse cx="${cx-30}" cy="${G-200}" rx="90" ry="50" fill="#F2B33D" opacity="${glow}"/>`;
+   const o={face,s:1.15,blink:blink(t,i*.9),mouth:i==0?talk(t,5.5,6.6):0};
+   if(run!=null)o.run=run;else{o.a1=80+6*Math.sin(t*20+i);o.a2=60}
+   s+=fig(cx,G,'#3a4e6b',o);
+   if(run==null)s+=`<path d="M${cx-64} ${G-196} h54 l-8 -36 h-38z" fill="#F2B33D"/>`;
+  });
+ }
+ // Dave: walks in 0-1.1, stays, phone up; happy hop at 10.3
+ let dx=t<1.1?lerp(1150,430,ease(t/1.1)):430;
+ const dO={cap:'#2A5BD7',face:-1,blink:blink(t,1.3),mouth:Math.max(talk(t,1.5,2.4),talk(t,10.7,11.6))};
+ if(t<1.1)dO.run=t*14;else{dO.a1=130;dO.a2=-20}
+ let ds=fig(dx,G,'#8a94a6',dO);
+ if(t>=1.1){const hx=dx-Math.sin(130*Math.PI/180)*78,hy=G-92*1.3-78*1.3+Math.cos(130*Math.PI/180)*78;ds+=`<rect x="${hx-14}" y="${hy-46}" width="28" height="46" rx="5" fill="#10141B" stroke="#3a4e6b" stroke-width="2"/>`}
+ s+=sq(ds,dx,hop(t,9.85));
+ // Rosa: walks in 0.3-1.5 to 640, frowns, turns away 3.0-4.2 to 975, waits, returns 8.3-9.5, hops at 9.85
+ let rx,rface=-1,rrun=null;
+ if(t<1.5)rx=lerp(1200,640,ease((t-.3)/1.2)),rrun=t<.3?null:t*14;
+ else if(t<3.0)rx=640;
+ else if(t<4.2){rx=lerp(640,975,ease((t-3)/1.2));rface=1;rrun=t*14}
+ else if(t<8.3){rx=975;rface=t>4.4?-1:1}
+ else if(t<9.5){rx=lerp(975,640,ease((t-8.3)/1.2));rrun=t*14}
+ else rx=640;
+ const rO={scarf:'#F2F5F9',face:rface,blink:blink(t,2.1),mouth:Math.max(talk(t,1.9,2.9),talk(t,3.0,3.8),talk(t,9.7,10.8))};
+ if(rrun!=null)rO.run=rrun;else if(t>9.5){rO.a1=150+15*Math.sin(t*9);rO.a2=-30}else{rO.a1=t>1.5&&t<3?120:20;rO.a2=-20}
+ s+=sq(fig(rx,G,'#2F9E77',rO),rx,hop(t,9.8));
+ // sparkles when both are happy
+ if(t>9.9&&t<11.9){const p=lin(t,9.9,11.9);[[560,0],[640,.2],[720,.1],[380,.3],[470,.15]].forEach(([x,d],i)=>{const q=cl((p-d)/.7);s+=spark(x,G-330-q*140-(i%2)*30,14+6*(i%3),Math.sin(q*Math.PI))})}
+ $('w').innerHTML=s;
+}
+function place(id,x,y){const e=$(id);e.style.left=x+'px';e.style.top=y+'px'}
+function show(id,a,b,t){const e=$(id);const p=Math.min(seg(t,a,a+.25),1-seg(t,b-.2,b));e.style.opacity=p;e.style.transform=`translateY(${(1-p)*24}px) scale(${.9+.1*p})`;return p}
+const trs=[...document.querySelectorAll('.tr')];
+function setLang(t,t0){ // flip each label EN->ES around t0, staggered
+ trs.forEach((e,i)=>{const p=cl((t-t0-i*.05)/.36);const es=p>=.5;
+  const txt=es?e.dataset.es:e.dataset.en;if(e.textContent!==txt)e.textContent=txt;
+  const k=p<=0||p>=1?1:Math.abs(1-2*p);e.style.transform=`scaleY(${Math.max(k,.02)})`})}
+function setT(t){
+ scene(t);
+ [[0,4.4],[4.4,8.3],[8.3,12.0]].forEach((r,i)=>{const e=$('h'+(i+1));
+  const p=i==0?(t<4.2?1:1-seg(t,4.2,4.4)):Math.min(seg(t,r[0],r[0]+.3),1-seg(t,r[1]-.2,r[1]));e.style.opacity=p;e.style.transform=`translateY(${(1-p)*20}px)`});
+ // card: items load in 0.2-1.0
+ ['i1','i2','i3'].forEach((id,i)=>{const p=seg(t,.15+i*.15,.5+i*.15);$(id).style.opacity=p;$(id).style.transform=`translateX(${(1-p)*40}px)`});
+ // English-only tag shakes when Rosa asks, fades as the crew builds
+ const o1=1-seg(t,5.6,5.9);$('only').style.opacity=o1;$('only').style.transform=`rotate(${t>2.0&&t<2.5?Math.sin(t*40)*3:0}deg)`;
+ $('only').style.borderColor=t>2&&t<4.4?'#C0392B':'#9aa6b6';$('only').style.color=t>2&&t<4.4?'#C0392B':'#6b778a';
+ // toggle pops in 6.0
+ const tg=seg(t,6.0,6.35);$('tog').style.opacity=tg;$('tog').style.transform=`scale(${.6+.4*tg+.08*Math.sin(Math.PI*tg)})`;
+ // knob slides to ES at 8.7 (Rosa taps from the street)
+ const kn=seg(t,8.7,9.0);$('knob').style.left=(5+kn*84)+'px';
+ const rp=lin(t,8.6,9.1);$('rip').style.opacity=rp>0&&rp<1?1-rp:0;$('rip').style.left=(820-28-89-60+44)+'px';$('rip').style.top=(22+4+29-60)+'px';$('rip').style.transform=`scale(${.4+rp*.9})`;
+ setLang(t,8.8);
+ // card pulse on build
+ const pulse=1-lin(t,6.0,6.4);$('card').style.transform=`scale(${1+.015*(t>6?pulse:0)})`;
+ // bubbles
+ show('bD1',1.4,2.5,t);place('bD1',300,984);
+ show('bR1',1.9,3.0,t);place('bR1',560,984);
+ show('bR2',3.0,4.0,t);place('bR2',780,990);
+ show('bL1',3.4,4.4,t);place('bL1',300,984);
+ show('bC',5.4,7.6,t);place('bC',560,984);
+ show('bR3',9.7,11.9,t);place('bR3',650,984);
+ show('bD2',10.65,11.9,t);place('bD2',300,984);
+ const e=seg(t,11.95,12.3);const en=$('end');en.style.opacity=e;en.style.display=e>0?'flex':'none';en.style.transform=`translateY(${(1-e)*60}px)`;
+}
+setT(0);
+</script></body></html>

@@ -21,3 +21,4 @@ Ep 1 Dave can't find Lupe on Google → Google profile fixed, Dave arrives → E
 | Ep | Date | Title | File | Result |
 |---|---|---|---|---|
 | 1 | 2026-12-03 | The Invisible Taco Shop (Google Business Profile) | src/2026-12-03.html | upgrade: blinking eyes + talking mouths |
+| 2 | 2026-12-10 | Menu in Two Languages (bilingual EN/ES website) | src/2026-12-10.html | upgrade: squash & stretch hops; new recurring customer Rosa (#2F9E77, white scarf), Spanish speaker; gags reused: Lupe's napkin, "…next" walk-away ("…siguiente") |
