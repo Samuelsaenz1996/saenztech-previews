@@ -1,0 +1,167 @@
+{
+  "day": "2026-12-09",
+  "results": [
+    {
+      "id": "af-1635637",
+      "status": "finished",
+      "home": "Real Betis",
+      "away": "Como",
+      "score": {
+        "home": 0,
+        "away": 0
+      },
+      "shots": {
+        "home": 10,
+        "away": 14
+      },
+      "shotsOnTarget": {
+        "home": 0,
+        "away": 3
+      },
+      "corners": {
+        "home": 6,
+        "away": 5
+      },
+      "fouls": {
+        "home": 14,
+        "away": 19
+      },
+      "cards": 7
+    },
+    {
+      "id": "af-1635610",
+      "status": "finished",
+      "home": "Arsenal",
+      "away": "Real Madrid",
+      "score": {
+        "home": 2,
+        "away": 4
+      },
+      "shots": {
+        "home": 17,
+        "away": 11
+      },
+      "shotsOnTarget": {
+        "home": 3,
+        "away": 6
+      },
+      "corners": {
+        "home": 9,
+        "away": 4
+      },
+      "fouls": {
+        "home": 14,
+        "away": 4
+      },
+      "cards": 5
+    },
+    {
+      "id": "af-1635650",
+      "status": "finished",
+      "home": "Borussia Dortmund",
+      "away": "Inter",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "shots": {
+        "home": 9,
+        "away": 11
+      },
+      "shotsOnTarget": {
+        "home": 5,
+        "away": 4
+      },
+      "corners": {
+        "home": 4,
+        "away": 6
+      },
+      "fouls": {
+        "home": 11,
+        "away": 9
+      },
+      "cards": 4
+    },
+    {
+      "id": "af-1635740",
+      "status": "finished",
+      "home": "Stuttgart",
+      "away": "Lille",
+      "score": {
+        "home": 0,
+        "away": 1
+      },
+      "shots": {
+        "home": 12,
+        "away": 13
+      },
+      "shotsOnTarget": {
+        "home": 0,
+        "away": 5
+      },
+      "corners": {
+        "home": 9,
+        "away": 3
+      },
+      "fouls": {
+        "home": 17,
+        "away": 11
+      },
+      "cards": 5
+    },
+    {
+      "id": "af-1570410",
+      "status": "finished",
+      "home": "Rayo Vallecano",
+      "away": "Athletic Club",
+      "score": {
+        "home": 0,
+        "away": 5
+      },
+      "shots": {
+        "home": 14,
+        "away": 8
+      },
+      "shotsOnTarget": {
+        "home": 5,
+        "away": 6
+      },
+      "corners": {
+        "home": 2,
+        "away": 5
+      },
+      "fouls": {
+        "home": 7,
+        "away": 18
+      },
+      "cards": 3
+    },
+    {
+      "id": "af-1635680",
+      "status": "finished",
+      "home": "Lens",
+      "away": "Bodo/Glimt",
+      "score": {
+        "home": 4,
+        "away": 0
+      },
+      "shots": {
+        "home": 14,
+        "away": 12
+      },
+      "shotsOnTarget": {
+        "home": 7,
+        "away": 2
+      },
+      "corners": {
+        "home": 3,
+        "away": 6
+      },
+      "fouls": {
+        "home": 9,
+        "away": 13
+      },
+      "cards": 1
+    }
+  ]
+}
