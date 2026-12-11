@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<style>
+html,body{width:1080px;height:1920px}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(1200px 800px at 100% 0%,#E9EFFC 0%,rgba(233,239,252,0) 60%),#F6F7F9;color:#10141B}
+.photo{position:absolute;left:0;right:0;bottom:0;height:760px;background:url(../photos/plumber-torch.webp) center/cover;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 40%);mask-image:linear-gradient(180deg,transparent 0%,#000 40%)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,20,27,0) 0%,rgba(16,20,27,.35) 100%)}
+.topbar{position:absolute;left:80px;right:80px;top:150px;display:flex;justify-content:space-between;align-items:center}
+.ex{font-size:20px;font-weight:800;letter-spacing:2.5px;color:#fff;background:#A8811F;padding:10px 20px;border-radius:999px}
+.head{position:absolute;left:80px;right:80px;top:280px}
+.hook{font-weight:700;font-size:74px;line-height:1.02;letter-spacing:-2.8px;margin:0}
+.hook em{font-style:normal;color:#2A5BD7}
+.es{margin:10px 0 0;font-size:28px;font-weight:500;color:#5B6474}
+.doc{position:absolute;left:80px;right:80px;top:480px;background:#fff;border:1px solid #E2E6EC;border-radius:30px;box-shadow:0 40px 90px rgba(16,20,27,.16);padding:30px 40px 24px}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:16px;border-bottom:2px solid #10141B}
+.dh b{display:block;font-size:32px;letter-spacing:-.5px}
+.dh small{display:block;font-size:22px;color:#5B6474;margin-top:6px;font-weight:500}
+.st{position:relative;font-size:21px;font-weight:800;letter-spacing:2px;padding:10px 18px;border-radius:999px;white-space:nowrap;margin-top:4px}
+.li{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:12px 0;border-bottom:1px solid #E2E6EC}
+.li span{font-size:29px;font-weight:600;line-height:1.2}
+.li span small{display:block;font-size:21px;font-weight:500;color:#5B6474;margin-top:5px}
+.li b{font-family:Mono,monospace;font-weight:500;font-size:29px;white-space:nowrap}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px}
+.tot span{font-size:26px;font-weight:800;letter-spacing:2px;color:#5B6474}
+.tot b{font-family:Mono,monospace;font-weight:500;font-size:62px;letter-spacing:-2px}
+.stamp{position:absolute;right:250px;top:330px;padding:16px 30px;border:6px solid #17795A;color:#17795A;border-radius:18px;font-weight:800;font-size:54px;letter-spacing:3px;transform:rotate(-8deg);background:rgba(255,255,255,.9)}
+.end{position:absolute;inset:0;background:#10141B;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:34px;padding:0 80px 260px}
+.end .brand{color:#fff}.end .brand .mk{background:#fff;color:#10141B}.end .brand em{color:#7FA3FF}
+.end h2{margin:0;font-size:112px;line-height:1;letter-spacing:-4px}
+.end h2 em{font-style:normal;color:#7FA3FF}
+.end p{margin:0;font-size:38px;line-height:1.35;color:#AEB6C4}
+.end .row{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.end .u{padding:24px 40px;border-radius:999px;background:#2A5BD7;color:#fff;font-weight:800;font-size:40px}
+.end .f{font-size:32px;font-weight:700;color:#fff}
+</style></head><body><div class="stage">
+<div class="photo"></div>
+<div class="topbar"><div class="brand"><span class="mk">M</span><span>My<em>TradeDeck</em></span></div><span class="ex">EXAMPLE JOB</span></div>
+<div class="head" id="head">
+  <h1 class="hook">What a water heater quote <em>should include.</em></h1>
+  <p class="es">Lo que debe incluir una cotización de plomería.</p>
+</div>
+<div class="doc" id="doc">
+  <div class="dh"><div><b>Cobre Plumbing Co.</b><small>Quote #204 · Client: Dana Whitfield</small></div><span class="st" id="st">DRAFT</span></div>
+  <div class="li" data-v="1650"><span>50-gal gas water heater<small>Size and type in writing</small></span><b>$0</b></div>
+  <div class="li" data-v="180"><span>Remove &amp; haul away old tank<small>Who hauls it? Say so.</small></span><b>$0</b></div>
+  <div class="li" data-v="165"><span>Expansion tank<small>Add-ons listed, not assumed</small></span><b>$0</b></div>
+  <div class="li" data-v="210"><span>Gas line, shutoff &amp; venting<small>The parts customers miss</small></span><b>$0</b></div>
+  <div class="li" data-v="125"><span>Permit &amp; inspection<small>Shows you do it right</small></span><b>$0</b></div>
+  <div class="li" data-v="540"><span>Labor · 2 plumbers, half day<small>Labor on its own line</small></span><b>$0</b></div>
+  <div class="tot"><span>TOTAL</span><b id="total">$0</b></div>
+  <div class="stamp" id="stamp">PAID</div>
+</div>
+<div class="end" id="end">
+  <div class="brand"><span class="mk">M</span><span>My<em>TradeDeck</em></span></div>
+  <h2>Itemize it. <em>Win it.</em></h2>
+  <p>Describe the job. Get a professional quote in seconds. English &amp; Español.</p>
+  <div class="row"><span class="u">mytradedeck.com</span><span class="f">3 quotes free</span></div>
+</div>
+</div>
+<script>
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);const seg=(t,a,b)=>ease((t-a)/(b-a));
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const ST=[[0,'DRAFT','#E2E6EC','#5B6474'],[6.7,'SENT ✓','#2A5BD7','#fff'],[7.4,'ACCEPTED ✓','#A8811F','#fff'],[8.1,'PAID · CARD ✓','#17795A','#fff']];
+function setT(T){
+  const t=T>9.6?0:T;
+  const lis=document.querySelectorAll('.li');let tot=0;
+  lis.forEach((li,i)=>{const a=0.5+i*0.85;const p=seg(t,a,a+0.45);li.style.opacity=.12+.88*p;li.style.transform=`translateY(${(1-p)*14}px)`;
+    li.style.background=(t>a&&t<a+0.9)?'linear-gradient(90deg,#E9EFFC,rgba(233,239,252,0))':'none';
+    const v=+li.dataset.v*seg(t,a+0.1,a+0.7);tot+=v;li.querySelector('b').textContent=fmt(v)});
+  document.getElementById('total').textContent=fmt(tot);
+  let s=ST[0];for(const x of ST)if(t>=x[0])s=x;const st=document.getElementById('st');
+  st.textContent=s[1];st.style.background=s[2];st.style.color=s[3];
+  const pop=s[0]>0?seg(t,s[0],s[0]+.25):1;st.style.transform=`scale(${.7+.3*pop})`;
+  const sp=seg(t,8.1,8.4);const sm=document.getElementById('stamp');sm.style.opacity=sp;sm.style.transform=`rotate(-8deg) scale(${1.6-.6*sp})`;
+  // end card slides up, then slides away so the loop returns to the opening frame
+  const e=document.getElementById('end');const up=seg(T,9.0,9.4),down=seg(T,11.6,11.95);
+  e.style.transform=`translateY(${(1-up)*100+down*-100}%)`;e.style.display=(up>0&&down<1)?'flex':'none';
+}
+setT(0);
+</script></body></html>
