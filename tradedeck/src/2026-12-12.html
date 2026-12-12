@@ -1,0 +1,71 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<style>
+.post{padding:80px;gap:30px;background:linear-gradient(180deg,#F6F7F9 0%,#E9EFFC 100%)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.ex{font-size:20px;font-weight:800;letter-spacing:2.5px;color:#10141B;background:#E9C46A;padding:10px 20px;border-radius:999px}
+h1{font-size:84px;letter-spacing:-3px;line-height:1.02}
+.en{margin:0;font-size:28px;color:var(--soft);font-weight:500}
+.cols{display:grid;grid-template-columns:330px 1fr;gap:30px;align-items:start;margin-top:8px}
+.lab{font-size:22px;font-weight:800;letter-spacing:2.5px;margin:0 0 16px;display:flex;align-items:center;gap:10px}
+.lab.b{color:var(--bad)}.lab.a{color:var(--accent)}
+.lab i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:18px}
+.lab.b i{background:var(--bad)}.lab.a i{background:var(--accent)}
+.napkin{position:relative;background:#FBF6EA;border-radius:10px;padding:30px 26px 34px;transform:rotate(-3deg);box-shadow:0 18px 40px rgba(16,20,27,.16);font-family:"Comic Relief",cursive;color:#3A332B;font-size:29px;line-height:1.45;margin-top:14px;
+ background-image:repeating-linear-gradient(180deg,transparent 0 41px,rgba(120,100,70,.13) 41px 42px)}
+.napkin s{color:#8A7F72}
+.napkin .q{color:#B0443A}
+.napkin .tot{font-weight:700;font-size:38px;margin-top:8px;display:inline-block;border:3px solid #3A332B;border-radius:40% 50% 45% 55%;padding:2px 14px}
+.ring{position:absolute;right:18px;bottom:110px;width:96px;height:96px;border-radius:50%;border:7px solid rgba(140,95,40,.16)}
+.note{margin-top:30px;font-size:24px;line-height:1.35;color:var(--soft);font-weight:500}
+.note b{color:var(--ink)}
+.doc{padding:30px 32px 26px;position:relative}
+.qh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:16px;gap:12px}
+.qh b{font-size:25px}.qh small{display:block;color:var(--soft);font-size:17px;margin-top:4px}
+.li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:22px}
+.li b{font-weight:600}
+.li span{color:var(--soft);font-size:17px;grid-column:1}
+.li .amt{grid-row:1/3;grid-column:2;align-self:center;font-weight:500;font-family:Mono,monospace;font-size:22px}
+.tot2{display:flex;justify-content:space-between;align-items:baseline;padding-top:16px;font-size:19px;color:var(--soft);gap:10px}
+.tot2 b{font-size:40px;letter-spacing:-1px;color:var(--ink);font-family:Mono,monospace;font-weight:500}
+.st{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.chip{font-size:18px;font-weight:700;padding:8px 14px;border-radius:999px;background:#E6F4EE;color:#0F5A42}
+.chip.blue{background:var(--accent-soft);color:var(--accent-ink)}
+.cta .pill{font-size:26px}
+</style></head><body><div class="post">
+<div class="top"><div class="brand"><span class="mk">M</span><span>My<em>TradeDeck</em></span></div><span class="ex">EJEMPLO</span></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+  <span class="eyebrow">Antes y después · Pisos</span>
+  <h1>Tu cotización es tu <em>primera impresión.</em></h1>
+  <p class="en">Your quote is your first impression.</p>
+</div>
+<div class="cols">
+  <div>
+    <p class="lab b"><i>✕</i>ANTES</p>
+    <div class="napkin">
+      piso sala + 2 cuartos<br>
+      <s>500</s> 600 pies?<br>
+      quitar alfombra<br>
+      vinil <span class="q">¿cuál?</span><br>
+      zoclo <span class="q">??</span><br>
+      <span class="tot">$5,750</span>
+      <div class="ring"></div>
+    </div>
+    <p class="note">El cliente piensa:<br><b>"¿Y qué incluye?"</b></p>
+    <p class="note" style="margin-top:22px;padding-top:22px;border-top:2px solid var(--line)">Mismo precio.<br><b>Otra impresión.</b></p>
+  </div>
+  <div>
+    <p class="lab a"><i>✓</i>DESPUÉS</p>
+    <div class="doc">
+      <div class="qh"><div><b>Pisos Delgado</b><small>Cotización #2087 · Ejemplo</small></div><div style="text-align:right"><b>Sra. Herrera</b><small>Sala + 2 recámaras</small></div></div>
+      <div class="li"><b>Retiro de alfombra</b><span>600 ft², desecho incluido</span><b class="amt">$480</b></div>
+      <div class="li"><b>Nivelación de subpiso</b><span>Puntos bajos, autonivelante</span><b class="amt">$350</b></div>
+      <div class="li"><b>Piso vinílico (LVP)</b><span>Material + bajo piso, 600 ft²</span><b class="amt">$2,280</b></div>
+      <div class="li"><b>Instalación</b><span>600 ft², cortes y transiciones</span><b class="amt">$2,100</b></div>
+      <div class="li" style="border:0"><b>Zócalos nuevos</b><span>180 ft lineales, pintados</span><b class="amt">$540</b></div>
+      <div class="tot2"><span>Total · depósito 30%</span><b>$5,750</b></div>
+      <div class="st"><span class="chip">Aceptada</span><span class="chip blue">Depósito pagado con tarjeta</span></div>
+    </div>
+  </div>
+</div>
+<div class="cta"><div class="url">mytradedeck.com</div><div class="pill">Prueba 3 cotizaciones gratis</div></div>
+</div></body></html>
