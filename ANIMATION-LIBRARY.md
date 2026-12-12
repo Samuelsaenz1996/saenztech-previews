@@ -57,7 +57,7 @@ Characters must look identical every time: same colors, hat and accessory.
 - [x] Faces: blinking eyes, and mouths that open when a character talks (Saenztech Ep. 1, 2026-12-03)
 - [x] Squash and stretch on jumps, and anticipation before a kick (Saenztech Ep. 2, 2026-12-10: hop() helper with anticipation squash, stretch in the air, landing squash)
 - [x] Camera moves: a quick zoom-in on the punchline, a small shake on goals (Matchday FC Ep. 1, 2026-12-05: zoom + shake when the ref books the defender)
-- [ ] Motion trail behind the ball, and its shadow on the grass
+- [x] Motion trail behind the ball, and its shadow on the grass (Matchday FC Ep. 2, 2026-12-12)
 - [x] Speech-bubble typing ("…") before a text appears (TradeDeck Ep. 2, 2026-12-08)
 - [ ] Backgrounds per trade or setting (a roof with ladder, a kitchen, a taco truck, a stadium at night)
 - [ ] A "Previously on…" 1-second cold open showing the last episode's gag

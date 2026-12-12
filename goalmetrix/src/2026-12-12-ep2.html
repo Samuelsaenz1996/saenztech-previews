@@ -1,0 +1,139 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../kit/brand.css"><script src="../../shared/fig.js"></script>
+<!-- Matchday FC Ep. 2 (2026-12-12): "Corner Machine", built on Fulham v Brentford real projections (data/2026-12-12.json af-1557511, free game).
+     Nico (gold headband, Fulham colour) takes corner after corner while Fulham's projected 5.8 corners tick up flag by flag.
+     Gus (Brentford colour, oversized round gloves) catches the first ones, gets dizzy, and goes horizontal. Uncle Ray (gold, red scarf) loses it.
+     Then the real projections + Ray's Gut vs The Model (season scoreboard from real Ep. 1 result: Chelsea 3–0 Liverpool -> Ray had the winner, the model didn't).
+     Upgrade from the backlog: motion trail behind the ball and its shadow on the grass.
+     Fulham's primaryColor is #010101 (near black), so figures and bars get a thin light outline for contrast on the dark stage.
+     13 s, 1080x1920, text in y 280–1250. -->
+<style>
+html,body{width:1080px;height:1920px;margin:0}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 60% at 50% 35%,#16304a 0,#0a0e16 70%)}
+.wm{position:absolute;left:80px;top:290px;height:46px}
+#cap{position:absolute;left:80px;right:80px;top:356px;font-family:Cond;font-weight:800;font-size:88px;line-height:.92;text-transform:uppercase;color:#eef2f8}
+#cap em{font-style:normal;color:var(--gold)}
+svg#w{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#hud{position:absolute;left:80px;right:80px;top:556px;display:flex;align-items:center;gap:22px;font-family:Cond;text-transform:uppercase;opacity:0}
+#hud .lb{font-weight:700;font-size:30px;letter-spacing:3px;color:#96a3b8;line-height:1}
+#hud .lb b{display:block;color:#eef2f8;font-size:40px;letter-spacing:1px}
+#flags{display:flex;gap:10px;flex:1}
+.fl{width:44px;height:64px;position:relative;opacity:0}
+.fl i{position:absolute;left:4px;top:0;width:5px;height:64px;background:#eef2f8;border-radius:3px}
+.fl s{position:absolute;left:9px;top:2px;width:32px;height:24px;background:#f2b33d;clip-path:polygon(0 0,100% 50%,0 100%)}
+#cv{font-weight:800;font-size:96px;color:#f2b33d;line-height:.9}
+.bub{position:absolute;background:#fff;border-radius:22px;padding:12px 20px;font-family:Barlow;font-weight:800;font-size:34px;color:#0a0e16;opacity:0;line-height:1.1}
+#ph2,#ph3{position:absolute;left:80px;right:80px;top:500px;opacity:0;font-family:Cond;text-transform:uppercase;color:#eef2f8}
+#ph2 .hd,#ph3 .hd{font-weight:700;font-size:32px;letter-spacing:3px;color:#96a3b8}
+#ph2 .tt,#ph3 .tt{font-weight:800;font-size:104px;line-height:.92;margin:8px 0 26px}#ph2 .tt b,#ph3 .tt b{color:#f2b33d}
+.tm{display:grid;grid-template-columns:1fr 1fr;font-weight:800;font-size:44px;margin-bottom:4px}.tm span:last-child{text-align:right}
+.sr{display:grid;grid-template-columns:120px 1fr 120px;align-items:center;gap:18px;margin-top:22px}
+.sr b{font-weight:800;font-size:66px;line-height:1}.sr b.r{text-align:right}
+.sr .mid span{display:block;text-align:center;font-weight:700;font-size:28px;letter-spacing:4px;color:#96a3b8;margin-bottom:6px}
+.bars{display:flex;gap:6px;height:28px}.bars i{display:block;height:100%;border-radius:14px;width:0}
+.bars i.h{box-shadow:inset 0 0 0 3px #eef2f8}
+#lean{margin-top:34px;display:flex;align-items:center;gap:20px;background:#131a26;border:3px solid #f2b33d;border-radius:22px;padding:14px 22px}
+#lean .rv{font-weight:800;font-size:84px;color:#f2b33d;line-height:1}
+#lean .lt{font-weight:800;font-size:48px;line-height:1}#lean .lt span{display:block;font-weight:700;font-size:22px;letter-spacing:3px;color:#96a3b8;margin-bottom:4px}
+#ray{margin-top:30px;display:flex;flex-wrap:wrap;gap:20px}#ray .g{flex:1;background:#131a26;border-radius:26px;padding:24px 28px;font-weight:800;font-size:64px;line-height:1}#ray .g span{display:block;font-size:30px;letter-spacing:3px;color:#96a3b8;margin-bottom:8px}#ray .m{border:3px solid #f2b33d}
+#ray .sb{width:100%;margin-top:10px;font-weight:700;font-size:36px;line-height:1.3;letter-spacing:2px;color:#96a3b8}#ray .sb b{color:#f2b33d}
+#ask{margin-top:22px;font-family:Barlow;font-weight:800;font-size:52px;line-height:1.15;color:#eef2f8;text-transform:none}
+#end{position:absolute;inset:0;background:#0a0e16;display:none;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:330px;gap:28px;text-align:center}
+#end .k{font-family:Cond;font-weight:700;font-size:40px;letter-spacing:8px;color:var(--gold)}
+#end h1{font-family:Cond;font-weight:800;font-size:130px;line-height:.9;color:#eef2f8;text-transform:uppercase;margin:0}
+#end .s{font-size:36px;color:#96a3b8}
+#end .cta{padding:22px 44px;border-radius:999px;background:var(--gold);color:#0a0e16;font-family:Cond;font-weight:800;font-size:44px;text-transform:uppercase}
+#end .tg{font-family:Barlow;font-weight:800;font-size:40px;color:#eef2f8}
+</style></head><body><div class="stage">
+<svg id="w" viewBox="0 0 1080 1920"><defs><filter id="ol" x="-30%" y="-30%" width="160%" height="160%"><feMorphology in="SourceAlpha" operator="dilate" radius="3" result="d"/><feFlood flood-color="#eef2f8" flood-opacity=".85"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g id="sc"></g></svg>
+<img class="wm" src="../kit/brand/wordmark-ball-dark.svg">
+<div id="cap"></div>
+<div id="hud"><div class="lb">Fulham<b>corners</b></div><div id="flags"></div><div id="cv">0.0</div></div>
+<div class="bub" id="b1" style="left:430px;top:640px">ANOTHER ONE! 🧣</div>
+<div class="bub" id="b2" style="left:430px;top:640px">GUS?? GUS!! 😂</div>
+<div id="ph2">
+ <div class="hd">Fulham v Brentford · projected</div>
+ <div class="tt">More shots. <b>Less xG?</b></div>
+ <div class="tm"><span>Fulham</span><span>Brentford</span></div>
+ <div class="sr" data-h="5.8" data-a="4.0"><b class="nh">5.8</b><div class="mid"><span>CORNERS</span><div class="bars"><i class="h"></i><i class="a"></i></div></div><b class="r">4.0</b></div>
+ <div class="sr" data-h="16.6" data-a="10.8"><b class="nh">16.6</b><div class="mid"><span>SHOTS</span><div class="bars"><i class="h"></i><i class="a"></i></div></div><b class="r">10.8</b></div>
+ <div class="sr" data-h="5.3" data-a="2.9"><b class="nh">5.3</b><div class="mid"><span>ON TARGET</span><div class="bars"><i class="h"></i><i class="a"></i></div></div><b class="r">2.9</b></div>
+ <div class="sr" data-h="1.11" data-a="1.27"><b class="nh">1.11</b><div class="mid"><span>xG</span><div class="bars"><i class="h"></i><i class="a"></i></div></div><b class="r">1.27</b></div>
+ <div id="lean"><div class="rv">85%</div><div class="lt"><span>Top stat lean</span>Over 6.5 total corners</div></div>
+ </div>
+<div id="ph3">
+ <div class="hd">Matchday FC · season scoreboard</div>
+ <div class="tt">Ray's gut<br>vs <b>the model</b></div>
+ <div id="ray"><div class="g"><span>Ray's gut 🧣</span>Fulham 3–0</div><div class="g m"><span>The model</span>Fulham 1–1<br>Brentford</div><div class="sb">Season so far: <b>Ray 1 – 0 Model</b><br>Ep. 1: Chelsea won 3–0. Ray had the winner. The model didn't.</div></div>
+ <div id="ask">Who's right? Drop your score 👇</div>
+</div>
+<div id="end"><img src="../kit/brand/wordmark-ball-dark.svg" style="height:56px"><div class="k">Matchday FC · Ep. 2 · Every Saturday</div><h1>Corner machine.<br>Dizzy keeper.</h1><div class="s">Fulham v Brentford · Premier League<br>Sat 8:00 AM MT · free match on goalmetrix.app</div><div class="cta">Send this to a Fulham fan</div><div class="tg">We run the numbers. You make the call.</div><div class="s" style="font-size:28px">goalmetrix.app · Stats, not advice · 21+</div></div></div>
+<script>
+// DATA from data/2026-12-12.json (af-1557511 Fulham v Brentford, Premier League, kickoff 15:00 UTC = 8:00 AM MT):
+// corners 5.8 / 4.0 (9.8), shots 16.6 / 10.8, on target 5.3 / 2.9, xG 1.11 / 1.27, predicted 1–1, lean "Over 6.5 total corners" 0.846
+const HOME='#010101', AWAY='#c30707', HC=5.8, TC=9.8;
+const G=1200, GX=330, FX=985, ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3), lin=t=>t<0?0:t>1?1:t;
+const seg=(t,a,b)=>ease((t-a)/(b-a)), lseg=(t,a,b)=>lin((t-a)/(b-a)), L=(a,b,p)=>a+(b-a)*p, $=id=>document.getElementById(id);
+const CAP=[[0,'<em>9.8 corners</em><br>projected.'],[1.5,'Fulham take<br><em>5.8</em> of them.'],[3.4,'Gus is getting<br><em>dizzy.</em>'],[5.1,'Corner<br><em>machine.</em>']];
+const C=[0.6,1.5,2.4,3.3,4.2];                       // corner kick starts
+$('flags').innerHTML=[...Array(6)].map((_,i)=>`<div class="fl" style="${i===5?'clip-path:inset(0 '+(100-(HC%1)*100)+'% 0 0)':''}"><i></i><s></s></div>`).join('');
+document.querySelectorAll('.sr').forEach(r=>{r.querySelector('.h').style.background=HOME;r.querySelector('.a').style.background=AWAY});
+const arc=(p,a,b,h)=>[L(a[0],b[0],p),L(a[1],b[1],p)-Math.sin(Math.PI*p)*h];
+function gusJump(t){let j=0;C.forEach(c=>{j=Math.max(j,70*Math.sin(Math.PI*lseg(t,c+.4,c+.95)))});return t>5.0?0:j}
+function ballAt(t){                                   // [x,y] or null
+  for(let k=C.length-1;k>=0;k--){const c=C[k];if(t<c)continue;
+    if(t<c+.2)return [FX-12,G-15];
+    const end=k===4?[GX+10,G-292-gusJump(c+.75)]:[GX+60,G-300-gusJump(c+.75)];
+    if(t<c+.75)return arc(lseg(t,c+.2,c+.75),[FX-12,G-15],end,330);
+    if(k<4)return t<c+.88?[GX+60,G-300-gusJump(t)]:null;      // caught, then tossed away
+    if(t<c+1.35)return arc(lseg(t,c+.75,c+1.35),end,[640,G-15],160); // bonk -> bounces out
+    return t<6.2?[640,G-15]:null;}
+  return [FX-12,G-15];
+}
+const ball=(p,r=15,o=1)=>`<g transform="translate(${p[0]} ${p[1]})" opacity="${o}"><circle r="${r}" fill="#fff"/><path d="M0-${r*.4} l${r*.38} ${r*.27} -${r*.15} ${r*.45}h-${r*.46}l-${r*.15}-${r*.45}z" fill="#0a0e16"/></g>`;
+function setT(t){
+  let ci=0;CAP.forEach((c,i)=>{if(t>=c[0])ci=i});$('cap').innerHTML=CAP[ci][1];$('cap').style.opacity=seg(t,CAP[ci][0],CAP[ci][0]+.25)*(1-seg(t,6.2,6.45));
+  let s=`<rect x="0" y="${G}" width="1080" height="720" fill="#1f6b3a"/>${[...Array(9)].map((_,i)=>`<rect x="${i*120}" y="${G}" width="60" height="720" fill="#1c6235"/>`).join('')}<line x1="0" y1="${G}" x2="1080" y2="${G}" stroke="#e9f2ea" stroke-width="4" opacity=".7"/>`;
+  // stands: neutral crowd + Uncle Ray front row (gold, red scarf — same look as Ep. 1)
+  const hype=C.some(c=>t>c+.75&&t<c+1.15)||(t>5.0&&t<6.2);
+  for(let r=0;r<2;r++)for(let i=0;i<26;i++){const x=20+i*41+r*20,c=(i+r)%4?'#2a3a52':'#33465f';s+=`<circle cx="${x}" cy="${760-r*34-(hype&&i%2?Math.abs(Math.sin(t*14+i))*10:0)}" r="13" fill="${c}"/>`}
+  s+=fig(560,880,'#f2b33d',{s:.8,scarf:'#DA291C',a1:hype?170:-20,a2:hype?160:20,jump:hype?Math.abs(Math.sin(t*12))*18:0,mouth:hype?1:0,blink:(t%2.3)<.12?1:0});
+  // goal (left) with net
+  let net='';for(let i=0;i<8;i++)net+=`<line x1="${130+i*17}" y1="945" x2="${130+i*17}" y2="${G}"/>`;for(let i=0;i<8;i++)net+=`<line x1="120" y1="${960+i*32}" x2="260" y2="${960+i*32}"/>`;
+  s+=`<g stroke="#cfd8e3" stroke-width="2" opacity=".4">${net}</g><path d="M260 ${G} V940 H110 V${G}" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>`;
+  // corner flag (right)
+  s+=`<line x1="1040" y1="${G}" x2="1040" y2="${G-110}" stroke="#fff" stroke-width="5"/><path d="M1040 ${G-110} l-40 14 l40 14z" fill="#f2b33d"/>`;
+  // Gus (Brentford colour, oversized gloves): catches, wobbles more each corner, then goes horizontal after the 5th
+  const j=gusJump(t),dz=t<3.2?0:Math.min(1,(t-3.2)/1.2);
+  let gus;
+  if(t>4.95){const f=seg(t,4.95,5.35);gus=fig(GX,G,AWAY,{gloves:'#eef2f8',rot:-82*f,jump:-L(0,58,f),a1:L(170,120,f),a2:L(150,60,f),l1:L(10,40,f),l2:-10,mouth:.6});}
+  else{const reach=C.some(c=>t>c+.3&&t<c+.95);gus=fig(GX,G,AWAY,{gloves:'#eef2f8',jump:j,a1:reach?170:-35,a2:reach?150:35,l1:j?-25:12,l2:j?25:-12,rot:Math.sin(t*9)*14*dz,mouth:reach?.5:0,blink:(t%1.9)<.1?1:0});}
+  s+=gus;
+  if(t>3.4&&t<4.95)s+=`<text x="${GX-40}" y="${G-330+Math.sin(t*8)*6}" font-size="54">💫</text>`;
+  if(t>5.2&&t<6.3)s+=`<text x="${GX+80}" y="${G-150+Math.sin(t*8)*6}" font-size="70">😵‍💫</text>`;
+  // Nico (Fulham colour, gold headband): wind-up, kick, repeat; fist pump at the end
+  let nico;const kc=C.find(c=>t>=c&&t<c+.5);
+  if(t>5.0)nico=fig(FX,G,HOME,{face:-1,headband:'#f2b33d',a1:L(-20,170,seg(t,5.0,5.2)),a2:20,jump:Math.abs(Math.sin((t-5)*9))*24,mouth:1});
+  else if(kc!=null){const w=seg(t,kc,kc+.18),k=seg(t,kc+.18,kc+.3);nico=fig(FX,G,HOME,{face:-1,headband:'#f2b33d',l1:k>0?L(-40,75,k):L(10,-40,w),l2:-8,a1:-55,a2:45,lean:-6});}
+  else nico=fig(FX,G,HOME,{face:-1,headband:'#f2b33d',l1:10,l2:-10,blink:(t%2.1)<.1?1:0});
+  s+=`<g filter="url(#ol)">${nico}</g>`;
+  // ball: shadow on the grass + motion trail (backlog upgrade)
+  const b=ballAt(t);
+  if(b){const h=G-15-b[1];s+=`<ellipse cx="${b[0]}" cy="${G+6}" rx="${Math.max(6,22-h/30)}" ry="${Math.max(2.5,7-h/110)}" fill="#000" opacity="${Math.max(.12,.5-h/900)}"/>`;
+    for(let k=7;k>=1;k--){const p=ballAt(t-k*.022);if(p&&Math.hypot(p[0]-b[0],p[1]-b[1])>4)s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${15-k*1.4}" fill="#f2b33d" opacity="${.42-k*.05}"/>`}
+    s+=ball(b);}
+  $('sc').innerHTML=s;
+  const z=1+.18*Math.min(seg(t,4.85,5.15),1-seg(t,5.9,6.2)),sk=(t>4.95&&t<5.3)?Math.sin(t*90)*9*(5.3-t)/.35:0;
+  $('w').style.transformOrigin=`${GX}px ${G-150}px`;$('w').style.transform=`translate(${sk}px,${sk*.6}px) scale(${z})`;$('w').style.opacity=1-seg(t,6.2,6.5);
+  // HUD: a flag per corner, counter to the real 5.8
+  $('hud').style.opacity=seg(t,.5,.8)*(1-seg(t,6.2,6.45));
+  document.querySelectorAll('.fl').forEach((f,i)=>{const a=i<5?C[i]+.75:5.15,p=seg(t,a,a+.2);f.style.opacity=p;f.style.transform=`translateY(${(1-p)*-30}px)`});
+  const n=C.filter(c=>t>c+.75).length;$('cv').textContent=(t>5.15?L(5,HC,seg(t,5.15,5.4)):n).toFixed(1);
+  [['b1',2.3,4.1],['b2',5.25,6.2]].forEach(([id,a,e])=>{const o=Math.min(seg(t,a,a+.2),1-seg(t,e-.2,e));$(id).style.opacity=o;$(id).style.transform=`scale(${L(.7,1,o)})`});
+  // phase 2: the real numbers
+  const p2=Math.min(seg(t,6.45,6.75),1-seg(t,8.7,8.9));$('ph2').style.opacity=p2;$('ph3').style.opacity=Math.min(seg(t,8.9,9.2),1-seg(t,10.7,11.0));
+  document.querySelectorAll('.sr').forEach((r,i)=>{const H=+r.dataset.h,A=+r.dataset.a,p=seg(t,6.7+i*.35,7.4+i*.35);r.querySelector('.h').style.width=(H/(H+A)*100*p)+'%';r.querySelector('.a').style.width=(A/(H+A)*100*p)+'%';r.style.opacity=seg(t,6.6+i*.35,6.8+i*.35)});
+  $('lean').style.opacity=seg(t,8.0,8.25);$('ray').style.opacity=seg(t,9.1,9.4);$('ask').style.opacity=seg(t,9.7,10.0);
+  const e=$('end'),eo=seg(t,11.0,11.4);e.style.opacity=eo;e.style.display=eo>0?'flex':'none';
+}
+setT(0);
+</script></body></html>

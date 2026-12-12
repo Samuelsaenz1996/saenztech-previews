@@ -45,6 +45,7 @@ Fans already argue about these every weekend, so the bit hooks them and the stat
 | Ep | Date | Match | Segment | Ray vs Model | Result |
 |---|---|---|---|---|---|
 | 1 | 2026-12-05 | Chelsea v Liverpool (Premier League) | The Dive (25.6 fouls: Liverpool 18.2 / Chelsea 7.3; 5.6 cards) + camera zoom/shake upgrade | Ray: Chelsea 4–0 · Model: Chelsea 1–2 Liverpool (season 0–0) | posts/2026-12-05-ep1.mp4 (built; not yet scheduled: GoalMetrix channels missing from Buffer) |
+| 2 | 2026-12-12 | Fulham v Brentford (Premier League) | Corner Machine (Fulham 5.8 / Brentford 4.0 corners, 9.8 total; Gus goes dizzy) + ball motion trail and grass shadow upgrade | Ray: Fulham 3–0 · Model: Fulham 1–1 Brentford (season Ray 1–0 Model: Ep. 1 real result Chelsea 3–0, Ray had the winner) | posts/2026-12-12-ep2.mp4 (built; not scheduled: GoalMetrix channels missing from Buffer) |
 | – | (template) | sample: white vs purple | The Dive | — | examples/dive.html |
 | 0 | (template) | North City vs Riverside (sample) | Shot / corner / save | — | examples/stick-reel.html |
 
