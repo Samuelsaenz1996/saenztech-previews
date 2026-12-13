@@ -1,0 +1,65 @@
+{
+  "day": "2026-12-12",
+  "results": [
+    {
+      "id": "af-1557511",
+      "status": "live",
+      "home": "Fulham",
+      "away": "Brentford",
+      "score": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": "af-1557513",
+      "status": "live",
+      "home": "Ipswich",
+      "away": "Newcastle",
+      "score": {
+        "home": 0,
+        "away": 3
+      }
+    },
+    {
+      "id": "af-1557514",
+      "status": "live",
+      "home": "Liverpool",
+      "away": "Leeds",
+      "score": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": "af-1557515",
+      "status": "live",
+      "home": "Manchester City",
+      "away": "Chelsea",
+      "score": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": "af-1570488",
+      "status": "live",
+      "home": "Levante",
+      "away": "Alaves",
+      "score": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": "af-1570492",
+      "status": "live",
+      "home": "Villarreal",
+      "away": "Rayo Vallecano",
+      "score": {
+        "home": 0,
+        "away": 0
+      }
+    }
+  ]
+}
