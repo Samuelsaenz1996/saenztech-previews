@@ -16,6 +16,7 @@
 | 2026-12-10 | C (pain vs solution) | "Quote it before you leave the driveway." Quote later (Fri 10:40 PM, job lost) vs quote now (describe the job in the driveway, PDF $9,860, accepted + card deposit), roofing Example job, dark photo layout, ES subline | Single image + Story (story.py "NEW POST") |
 | 2026-12-11 | A (quote example, plumbing) | "What a water heater quote should include." Line items build with why-it-matters notes, total counts to $2,870, status Draft → Sent → Accepted → Paid by card (Example: Cobre Plumbing Co.), light layout, ES subline, loops back to start | Reel 12 s (Story = same MP4) |
 | 2026-12-12 | D/G (before/after, Spanish) | "Tu cotización es tu primera impresión." Napkin flooring estimate vs itemized quote, same price (Ejemplo: Pisos Delgado, LVP sala + 2 recámaras, $5,750, Aceptada + depósito con tarjeta), light layout, EN subline | Single image + Story (story.py "NUEVO") |
+| 2026-12-13 | I (poll) | "When do you follow up?" A next day / B day 2-3 / C day 7 / D wait for them to call, dark timeline layout with laptop-phone photo, EN with ES subline; Story: Spanish day-2 follow-up script "Copia este mensaje" (Ejemplo: Sra. Ortega, pintura interior, card deposit link) | Single image + dedicated Story |
 ## Performance notes
 (The daily task updates this from Buffer metrics.)
 - 2026-12-03 check: too little data to rank (reach 0-3 per post). Best so far: 12-01 roofing Reel (reach 3, 1 like, avg watch 13.7 s, i.e. rewatched). 12-02 carousel reach 2, 12-03 ES image reach 1. No shares/saves yet.
