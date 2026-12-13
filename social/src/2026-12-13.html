@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<style>
+.post{gap:0;padding:80px 88px 76px}
+.top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.tag{font-size:20px;font-weight:700;letter-spacing:3px;color:var(--gold);text-transform:uppercase;border:2px solid rgba(242,179,61,.55);border-radius:999px;padding:10px 20px}
+.eyebrow{margin-top:44px;position:relative;z-index:2}
+h1{font-size:78px;letter-spacing:-2.6px;line-height:1.03;margin-top:16px;position:relative;z-index:2}
+.stage{position:relative;height:600px;margin-top:46px}
+.glow{left:-120px;top:-160px}
+.glow.b{left:520px;top:120px;width:700px;height:700px;background:radial-gradient(closest-side,rgba(116,160,255,.12),transparent)}
+/* laptop */
+.lap{position:absolute;left:0;top:0;width:780px}
+.lap .laptop{border-color:#2B3F5C}
+.scr{width:780px;height:488px;overflow:hidden;position:relative;background:#FBF7F2}
+.site{width:1280px;height:800px;transform:scale(.609375);transform-origin:0 0;background:#FBF7F2;color:#2A2420;font-family:Inter}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:34px 64px}
+.logo{font-family:SG;font-weight:700;font-size:36px;letter-spacing:-.5px;color:#2A2420}
+.logo span{color:#B9825B}
+.links{display:flex;gap:40px;font-size:21px;color:#6B5E55;align-items:center}
+.links .bk{background:#2A2420;color:#FBF7F2;padding:14px 28px;border-radius:999px;font-weight:600}
+.heroS{display:grid;grid-template-columns:1fr 520px;gap:56px;padding:20px 64px 0;align-items:center}
+.heroS .k{font-size:18px;font-weight:700;letter-spacing:3px;color:#B9825B;text-transform:uppercase}
+.heroS h2{font-family:SG;font-weight:700;font-size:72px;line-height:1.02;letter-spacing:-2px;margin:16px 0 20px}
+.heroS p{font-size:24px;line-height:1.45;color:#6B5E55;margin:0 0 32px}
+.btns{display:flex;gap:16px}
+.btns b{background:#B9825B;color:#fff;padding:20px 34px;border-radius:999px;font-size:22px}
+.btns i{font-style:normal;border:2px solid #D9CBBE;padding:18px 30px;border-radius:999px;font-size:22px;font-weight:600;color:#2A2420}
+.pic{height:430px;border-radius:30px;background:url(../assets/salons.webp) center 38%/cover}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:34px 64px 0}
+.cards div{background:#fff;border:1px solid #EADFD5;border-radius:20px;padding:22px 26px;font-size:22px;font-weight:700;display:flex;justify-content:space-between}
+.cards span{font-weight:500;color:#9A8A7E}
+.base{height:22px;width:880px;margin:-2px 0 0 -50px;background:linear-gradient(#2A3A52,#141F30);border-radius:0 0 26px 26px;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+/* phone */
+.ph{position:absolute;right:-6px;top:30px;width:290px;height:570px;border:10px solid #1B2433;border-radius:44px;background:#FBF7F2;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.75),0 0 0 2px #33445E;color:#2A2420}
+.ph .hd{padding:26px 20px 12px;border-bottom:1px solid #EADFD5}
+.ph .hd small{display:block;font-size:13px;font-weight:700;letter-spacing:2px;color:#B9825B;text-transform:uppercase}
+.ph .hd b{display:block;font-family:SG;font-size:24px;margin-top:4px}
+.ph .tr{margin:16px 16px 0;padding:14px 16px;border-radius:16px;background:#fff;border:1.5px solid #B9825B;display:flex;justify-content:space-between;font-size:16px;font-weight:700}
+.ph .tr span{font-weight:500;color:#9A8A7E}
+.lbl{font-size:13px;font-weight:700;letter-spacing:2px;color:#9A8A7E;text-transform:uppercase;margin:15px 16px 9px}
+.days{display:flex;gap:8px;padding:0 16px}
+.days div{flex:1;text-align:center;border-radius:14px;background:#fff;border:1px solid #EADFD5;padding:9px 0;font-size:12px;color:#9A8A7E;font-weight:600}
+.days div b{display:block;font-size:19px;color:#2A2420;margin-top:2px}
+.days .on{background:#2A2420;border-color:#2A2420;color:#D9CBBE}.days .on b{color:#fff}
+.who{display:flex;gap:10px;padding:0 16px}
+.who div{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #EADFD5;border-radius:14px;padding:9px 10px;font-size:14px;font-weight:600}
+.who i{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#E8C9AE,#B9825B);flex:0 0 auto}
+.who .on{border:1.5px solid #B9825B}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px}
+.slots div{text-align:center;border-radius:12px;border:1px solid #EADFD5;background:#fff;padding:10px 0;font-size:15px;font-weight:600}
+.slots .on{background:#B9825B;border-color:#B9825B;color:#fff}
+.slots .x{color:#C9BCB1;text-decoration:line-through}
+.ph .go{margin:14px 16px;padding:15px;border-radius:14px;background:#2A2420;color:#fff;text-align:center;font-weight:700;font-size:16px}
+/* toast */
+.toast{position:absolute;left:36px;top:478px;width:430px;background:#fff;color:var(--ink);border-radius:22px;padding:18px 22px;display:flex;gap:16px;align-items:center;box-shadow:0 30px 60px rgba(0,0,0,.5);z-index:3}
+.toast i{flex:0 0 auto;width:50px;height:50px;border-radius:14px;background:var(--navy);display:flex;align-items:center;justify-content:center}
+.toast i:after{content:"";width:18px;height:18px;border:3px solid var(--gold);border-radius:50%;border-top-color:transparent;transform:rotate(30deg)}
+.toast b{display:block;font-family:SG;font-size:22px}
+.toast span{font-size:17px;color:#5B6B80}
+/* features */
+.feats{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.feats div{display:flex;align-items:center;gap:12px;padding:13px 22px 13px 14px;border-radius:999px;background:#0F1E33;border:1.5px solid #24364F;font-size:23px;font-weight:600;color:var(--text)}
+.feats i{width:30px;height:30px;border-radius:50%;background:var(--gold);display:inline-flex;align-items:center;justify-content:center}
+.feats i:after{content:"";width:6px;height:12px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+</style></head>
+<body><div class="post">
+  <div class="glow"></div><div class="glow b"></div>
+  <div class="top"><div class="brand"><span>saenz<b>tech</b></span><i></i></div><div class="tag">Concept</div></div>
+  <div class="eyebrow">Industry idea · Spa &amp; skin care</div>
+  <h1>A spa website that<br><em>books the next facial.</em></h1>
+  <div class="stage">
+    <div class="lap">
+      <div class="laptop"><div class="bar"><i></i><i></i><i></i></div>
+        <div class="scr"><div class="site">
+          <div class="nav"><div class="logo">Solace<span>.</span> Skin Studio</div><div class="links"><span>Treatments</span><span>Team</span><span>Gift cards</span><span class="bk">Book now</span></div></div>
+          <div class="heroS">
+            <div><div class="k">Facials · Brows · Skin care</div><h2>Skin care that fits your week.</h2><p>See every treatment, pick your esthetician and book in under a minute.</p><div class="btns"><b>Book a facial</b><i>Gift cards</i></div></div>
+            <div class="pic"></div>
+          </div>
+          <div class="cards"><div>Signature Facial <span>60 min</span></div><div>Hydrating Facial <span>50 min</span></div><div>Brow &amp; Lash <span>30 min</span></div></div>
+        </div></div>
+      </div>
+      <div class="base"></div>
+    </div>
+    <div class="ph">
+      <div class="hd"><small>Solace · Book</small><b>Pick a time</b></div>
+      <div class="tr">Signature Facial <span>60 min</span></div>
+      <div class="lbl">Esthetician</div>
+      <div class="who"><div class="on"><i></i>Ana</div><div><i></i>Mia</div></div>
+      <div class="lbl">December</div>
+      <div class="days"><div>Mon<b>14</b></div><div class="on">Tue<b>15</b></div><div>Wed<b>16</b></div><div>Thu<b>17</b></div></div>
+      <div class="lbl">Open times</div>
+      <div class="slots"><div class="x">10:00</div><div class="on">11:30</div><div>1:00</div><div>3:30</div></div>
+      <div class="go">Confirm 11:30 AM</div>
+    </div>
+    <div class="toast"><i></i><div><b>Time for your next facial?</b><span>Automatic rebook reminder · Solace</span></div></div>
+  </div>
+  <div class="feats">
+    <div><i></i>Book by treatment</div>
+    <div><i></i>Choose your esthetician</div>
+    <div><i></i>Gift cards online</div>
+    <div><i></i>Rebook reminders</div>
+  </div>
+  <div class="cta"><div class="url">saenz-tech.com</div><div class="pill">DM “WEBSITE”</div></div>
+</div></body></html>
