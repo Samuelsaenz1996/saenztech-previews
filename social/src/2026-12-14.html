@@ -1,0 +1,163 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<style>
+html,body{width:1080px;height:1920px}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#07111F}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;filter:saturate(.7)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,17,31,.96) 0%,rgba(7,17,31,.88) 40%,rgba(7,17,31,.80) 62%,rgba(7,17,31,.55) 82%,rgba(7,17,31,.85) 100%)}
+.glow{left:-200px;top:520px;opacity:.75}
+.top{position:absolute;left:84px;right:84px;top:110px;display:flex;justify-content:space-between;align-items:center}
+.tag{padding:10px 22px;border:2px solid rgba(242,179,61,.6);border-radius:999px;color:#F2B33D;font-weight:700;font-size:22px;letter-spacing:3px}
+.hooks{position:absolute;left:84px;right:84px;top:286px;height:220px}
+.hk{position:absolute;inset:0;font-family:SG;font-weight:700;font-size:86px;line-height:1.02;letter-spacing:-3px;color:#fff}
+.hk em{font-style:normal;color:#F2B33D}
+/* phone */
+.ph{position:absolute;left:84px;top:540px;width:404px;height:720px;border:12px solid #1B2433;border-radius:52px;background:#F4F2F6;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 0 2px #2A3A52}
+.ph .nt{position:absolute;left:50%;transform:translateX(-50%);top:0;width:120px;height:26px;background:#1B2433;border-radius:0 0 16px 16px;z-index:3}
+.pa{height:116px;background:#742774;color:#fff;padding:44px 24px 0;display:flex;align-items:center;gap:12px;font-weight:600;font-size:23px}
+.pa .ic{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.22)}
+.form{padding:20px 22px;display:flex;flex-direction:column;gap:13px;color:#24182A}
+.fl label{display:block;font-size:15px;font-weight:600;color:#6E6176;margin-bottom:5px}
+.fl .in{height:44px;border:2px solid #DCD3E0;border-radius:8px;background:#fff;padding:0 12px;display:flex;align-items:center;font-size:19px;font-weight:500;overflow:hidden;white-space:nowrap}
+.fl .in span{display:inline-block;overflow:hidden;white-space:nowrap}
+.sub{margin-top:6px;height:54px;border-radius:8px;background:#742774;color:#fff;font-weight:700;font-size:21px;display:flex;align-items:center;justify-content:center}
+.st{position:absolute;left:22px;right:22px;bottom:26px;height:60px;border-radius:12px;display:flex;align-items:center;gap:12px;padding:0 16px;font-weight:700;font-size:19px}
+.st.pend{background:#FFF3D6;color:#8A5A00}
+.st.ok{background:#DDF5E6;color:#14653A}
+.dot{width:14px;height:14px;border-radius:50%;background:currentColor}
+/* flow */
+.flow{position:absolute;left:530px;right:84px;top:540px;height:720px}
+.rail{position:absolute;left:33px;top:40px;width:6px;height:620px;background:#1E2C42;border-radius:3px}
+.fill{position:absolute;left:33px;top:40px;width:6px;height:0;background:#F2B33D;border-radius:3px;box-shadow:0 0 18px rgba(242,179,61,.7)}
+.nd{position:absolute;left:0;right:0;height:130px;display:flex;gap:20px;align-items:flex-start}
+.nd .n{flex:0 0 72px;height:72px;border-radius:50%;background:#132037;border:3px solid #2A3A52;display:flex;align-items:center;justify-content:center;font-family:SG;font-weight:700;font-size:32px;color:#5D6E86}
+.nd .tx{padding-top:4px}
+.nd b{display:block;font-family:SG;font-weight:700;font-size:31px;line-height:1.08;letter-spacing:-.5px;color:#5D6E86}
+.nd small{display:block;margin-top:8px;font-size:21px;font-weight:600;color:#3E4E66;letter-spacing:.3px}
+.nd.on .n{background:#F2B33D;border-color:#F2B33D;color:#0B1626;box-shadow:0 0 0 10px rgba(242,179,61,.16)}
+.nd.on b{color:#fff}.nd.on small{color:#F2B33D}
+/* approval card */
+.card{position:absolute;left:170px;top:870px;width:740px;padding:34px 36px;border-radius:22px;background:#fff;color:#1F1A24;box-shadow:0 50px 120px rgba(0,0,0,.75);z-index:8}
+.card .hd{display:flex;align-items:center;gap:14px;font-size:21px;font-weight:700;color:#742774;letter-spacing:.5px}
+.card .hd i{width:30px;height:30px;border-radius:8px;background:#742774}
+.card h3{margin:16px 0 8px;font-family:SG;font-size:42px;letter-spacing:-1px;line-height:1.08}
+.card p{margin:0;font-size:22px;color:#5F5866;line-height:1.45}
+.btns{display:flex;gap:16px;margin-top:26px}
+.btns div{flex:1;height:72px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px}
+.ap{background:#742774;color:#fff;position:relative}
+.rj{border:2px solid #D8D0DD;color:#5F5866}
+.done{position:absolute;inset:0;border-radius:22px;background:#14653A;color:#fff;display:flex;align-items:center;justify-content:center;gap:18px;font-family:SG;font-size:50px;font-weight:700;opacity:0}
+.tap{position:absolute;width:90px;height:90px;border-radius:50%;border:5px solid #F2B33D;opacity:0;z-index:9}
+.log{position:absolute;left:84px;right:84px;top:1330px;border-radius:20px;background:rgba(13,23,38,.92);border:2px solid #24364F;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.log .lh{display:flex;justify-content:space-between;align-items:center;padding:20px 28px;font-family:SG;font-weight:700;font-size:26px;color:#fff;border-bottom:2px solid #1E2C42}
+.log .lh span{font-family:Inter;font-size:18px;font-weight:700;letter-spacing:2px;color:#93A4BA}
+.lr{display:grid;grid-template-columns:1.5fr 1.4fr .9fr 1.1fr;gap:12px;padding:16px 28px;font-size:21px;color:#93A4BA;border-bottom:1px solid #16243A;align-items:center}
+.lr:last-child{border-bottom:0}
+.lr .ok{justify-self:start;padding:6px 14px;border-radius:999px;background:rgba(47,158,119,.18);color:#5FD3A3;font-weight:700;font-size:18px}
+.lr.new{background:rgba(242,179,61,.12);color:#fff}
+.end .steps{display:flex;gap:14px;margin-top:40px;font-weight:700;font-size:26px}
+.end .steps span{padding:14px 22px;border-radius:14px;background:rgba(7,17,31,.1)}
+/* end */
+.end{position:absolute;inset:0;background:#F2B33D;color:#0B1626;display:none;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:360px 84px 0;gap:34px;z-index:20}
+.end .bd{font-family:SG;font-weight:700;font-size:34px}.end .bd b{color:#fff}
+.end h2{margin:0;font-family:SG;font-size:112px;line-height:.98;letter-spacing:-4px}
+.end p{margin:0;font-size:38px;font-weight:600;line-height:1.35;max-width:880px}
+.end .row{display:flex;gap:20px;align-items:center;margin-top:20px}
+.end .u{padding:24px 40px;border-radius:999px;background:#07111F;color:#fff;font-family:SG;font-weight:700;font-size:42px}
+.end .dm{padding:22px 32px;border-radius:999px;border:4px solid #07111F;font-weight:700;font-size:30px}
+.end .cc{font-size:24px;font-weight:700;letter-spacing:3px;opacity:.65}
+</style></head><body><div class="stage">
+<img class="bg" src="../photos/warehouse.webp">
+<div class="shade"></div><div class="glow"></div>
+<div class="top"><div class="brand"><span>saenz<b>tech</b></span><i></i></div><div class="tag">CONCEPT</div></div>
+<div class="hooks">
+ <div class="hk" id="h1">Purchase requests <em>stuck in an inbox?</em></div>
+ <div class="hk" id="h2">Approved in one tap. <em>Logged automatically.</em></div>
+</div>
+
+<div class="ph"><div class="nt"></div>
+ <div class="pa"><div class="ic"></div>Purchase Request</div>
+ <div class="form">
+  <div class="fl"><label>Requested by</label><div class="in"><span id="f1">J. Ortiz</span></div></div>
+  <div class="fl"><label>Item</label><div class="in"><span id="f2">Tile saw blades</span></div></div>
+  <div class="fl"><label>Quantity</label><div class="in"><span id="f3">6</span></div></div>
+  <div class="fl"><label>Job</label><div class="in"><span id="f4">Maple St. remodel</span></div></div>
+  <div class="fl"><label>Needed by</label><div class="in"><span id="f5">Fri, Dec 18</span></div></div>
+  <div class="sub" id="sb">Submit request</div>
+ </div>
+ <div class="st pend" id="st"><span class="dot"></span><span id="stt">Waiting to submit</span></div>
+</div>
+
+<div class="flow">
+ <div class="rail"></div><div class="fill" id="fill"></div>
+ <div class="nd" id="n1" style="top:0"><div class="n">1</div><div class="tx"><b>Request submitted</b><small>POWER APPS</small></div></div>
+ <div class="nd" id="n2" style="top:190px"><div class="n">2</div><div class="tx"><b>Manager gets an approval card</b><small>TEAMS + OUTLOOK</small></div></div>
+ <div class="nd" id="n3" style="top:400px"><div class="n">3</div><div class="tx"><b>Approved in one tap</b><small>POWER AUTOMATE</small></div></div>
+ <div class="nd" id="n4" style="top:580px"><div class="n">4</div><div class="tx"><b>Logged + requester notified</b><small>SHAREPOINT LIST</small></div></div>
+</div>
+
+<div class="log" id="log">
+ <div class="lh">Purchase Log<span>SHAREPOINT LIST</span></div>
+ <div class="lr new" id="lnew"><b>Tile saw blades</b><span>Maple St. remodel</span><span>J. Ortiz</span><span class="ok">Approved</span></div>
+ <div class="lr"><span>Drywall screws</span><span>Oak Ave. addition</span><span>L. Chen</span><span class="ok">Approved</span></div>
+ <div class="lr"><span>Safety glasses</span><span>Shop stock</span><span>R. Diaz</span><span class="ok">Approved</span></div>
+</div>
+
+<div class="card" id="card">
+ <div class="hd"><i></i>APPROVAL REQUESTED</div>
+ <h3>Tile saw blades &times; 6</h3>
+ <p>J. Ortiz &middot; Maple St. remodel<br>Sent from the Purchase Request app</p>
+ <div class="btns"><div class="ap" id="ap">Approve</div><div class="rj">Reject</div></div>
+ <div class="done" id="done"><svg width="54" height="54" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Approved</div>
+</div>
+<div class="tap" id="tap"></div>
+
+<div class="end" id="end">
+ <div class="bd">saenz<b>tech</b></div>
+ <div class="cc">POWER APPS &middot; POWER AUTOMATE</div>
+ <h2>Stop chasing approvals.</h2>
+ <p>We build approval apps and flows for teams already on Microsoft 365.</p>
+ <div class="row"><div class="u">saenz-tech.com</div><div class="dm">DM &ldquo;APPS&rdquo;</div></div>
+ <div class="steps"><span>Request</span><span>Approve</span><span>Log</span><span>Notify</span></div>
+</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);const seg=(t,a,b)=>ease((t-a)/(b-a));
+const full={f1:'J. Ortiz',f2:'Tile saw blades',f3:'6',f4:'Maple St. remodel',f5:'Fri, Dec 18'};
+function setT(t){
+  // hooks
+  const hs=seg(t,6.4,6.9);
+  $('h1').style.opacity=1-hs;$('h1').style.transform=`translateY(${-30*hs}px)`;
+  $('h2').style.opacity=hs;$('h2').style.transform=`translateY(${30*(1-hs)}px)`;
+  // typing
+  ['f1','f2','f3','f4','f5'].forEach((id,i)=>{const p=Math.max(0,Math.min(1,(t-(0.2+i*0.38))/0.34));const s=full[id];$(id).textContent=s.slice(0,Math.round(s.length*p))});
+  // submit press
+  const pr=t>2.2&&t<2.45;$('sb').style.transform=pr?'scale(.95)':'none';$('sb').style.filter=pr?'brightness(1.25)':'none';
+  // status
+  const st=$('st'),stt=$('stt');
+  if(t<2.4){st.className='st pend';stt.textContent='Waiting to submit';st.style.opacity=.55}
+  else if(t<5.3){st.className='st pend';stt.textContent='Pending approval';st.style.opacity=1}
+  else if(t<6.5){st.className='st ok';stt.textContent='Approved by M. Reyes';st.style.opacity=1}
+  else {st.className='st ok';stt.textContent='Logged to Purchase Log';st.style.opacity=1}
+  // nodes
+  const on=[2.5,3.2,5.4,6.3];
+  ['n1','n2','n3','n4'].forEach((id,i)=>$(id).classList.toggle('on',t>=on[i]));
+  const fh=[0,190,400,580];let h=0;
+  for(let i=0;i<3;i++){const p=seg(t,on[i],on[i+1]);h=fh[i]+(fh[i+1]-fh[i])*p;if(p<1)break}
+  $('fill').style.height=(t<on[0]?0:Math.min(620,h+40))+'px';
+  // approval card
+  const ci=seg(t,3.4,3.85),co=seg(t,5.6,6.0);const c=$('card');
+  c.style.opacity=ci*(1-co);c.style.transform=`translateY(${(1-ci)*80-co*40}px) scale(${0.92+0.08*ci-0.06*co})`;c.style.display=(ci>0&&co<1)?'block':'none';
+  // tap
+  const tp=$('tap');const tt=(t-4.6)/0.5;
+  if(tt>0&&tt<1){tp.style.opacity=1-tt;const s=0.6+tt*0.9;tp.style.left='323px';tp.style.top='1084px';tp.style.transform=`scale(${s})`}else tp.style.opacity=0;
+  $('ap').style.filter=(t>4.6&&t<4.9)?'brightness(1.35)':'none';
+  $('done').style.opacity=seg(t,4.95,5.2);
+  // log
+  const lg=seg(t,0.2,0.8);$('log').style.opacity=.55+.45*seg(t,6.3,6.7);$('log').style.transform=`translateY(${(1-lg)*60}px)`;
+  const ln=seg(t,6.3,6.8);const r=$('lnew');r.style.display=t>=6.3?'grid':'none';r.style.opacity=ln;r.style.transform=`translateX(${(1-ln)*-40}px)`;
+  // end card
+  const e=seg(t,8.6,9.0);const en=$('end');en.style.display=e>0?'flex':'none';en.style.opacity=e;en.style.transform=`translateY(${(1-e)*40}px)`;
+}
+setT(0);
+</script></body></html>
