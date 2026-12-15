@@ -59,7 +59,7 @@ Characters must look identical every time: same colors, hat and accessory.
 - [x] Camera moves: a quick zoom-in on the punchline, a small shake on goals (Matchday FC Ep. 1, 2026-12-05: zoom + shake when the ref books the defender)
 - [x] Motion trail behind the ball, and its shadow on the grass (Matchday FC Ep. 2, 2026-12-12)
 - [x] Speech-bubble typing ("…") before a text appears (TradeDeck Ep. 2, 2026-12-08)
-- [ ] Backgrounds per trade or setting (a roof with ladder, a kitchen, a taco truck, a stadium at night)
+- [x] Backgrounds per trade or setting (a roof with ladder, a kitchen, a taco truck, a stadium at night) (TradeDeck Ep. 3, 2026-12-15: tiled bathroom with tub and shower)
 - [ ] A "Previously on…" 1-second cold open showing the last episode's gag
 - [ ] A seamless loop: the last frame matches the first
 - [ ] Sound-ready: an optional SFX track (whistle, cash, crowd) mixed with ffmpeg. The video must still work muted
