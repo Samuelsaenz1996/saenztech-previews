@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<style>
+html,body{width:1080px;height:1920px}
+.stage{position:relative;width:1080px;height:1920px;background:#0D1118;overflow:hidden;color:#fff;padding:110px 80px 0;display:flex;flex-direction:column;gap:30px}
+.photo{position:absolute;left:0;top:0;width:100%;height:1920px;object-fit:cover;opacity:.6;z-index:0}
+.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,17,24,.55) 0%,rgba(13,17,24,.92) 34%,rgba(13,17,24,.95) 66%,rgba(13,17,24,.35) 88%,rgba(13,17,24,.25) 100%);z-index:0}
+.stage>*:not(.photo):not(.veil):not(.end){position:relative;z-index:1}
+.brand{color:#fff}.brand .mk{background:#fff;color:#10141B}.brand em{color:#7FA3FF}
+.hook{font-weight:700;font-size:96px;line-height:1.02;letter-spacing:-3px;margin-top:10px}.hook em{font-style:normal;color:#7FA3FF}
+.es{font-size:34px;color:#B9C3D6;font-weight:500;margin-top:-6px}
+.doc{background:#fff;color:#10141B;border-radius:28px;padding:36px 40px 30px;box-shadow:0 40px 90px rgba(0,0,0,.45);margin-top:14px}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:22px;border-bottom:2px solid #10141B}
+.dh .t{font-size:24px;font-weight:700;letter-spacing:2px;color:#5B6474}
+.dh .n{font-size:36px;font-weight:700;margin-top:6px;letter-spacing:-.5px}
+.dh .c{font-size:24px;color:#5B6474;margin-top:6px}
+.ex{padding:8px 16px;border-radius:999px;background:#FBF3DF;color:#7A5D12;font-weight:700;font-size:20px;letter-spacing:1.5px}
+.li{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid #E2E6EC}
+.li .nm{font-size:31px;font-weight:600;line-height:1.2}
+.li .q{font-family:Mono;font-size:24px;color:#5B6474;margin-top:6px}
+.li b{font-family:Mono;font-size:34px;font-weight:500}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:22px}
+.tot span{font-size:30px;font-weight:700}
+.tot b{font-family:Mono;font-size:70px;font-weight:500;color:#2A5BD7}
+.steps{display:flex;gap:16px;margin-top:6px}
+.st{flex:1;display:flex;align-items:center;gap:14px;padding:22px 22px;border-radius:20px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);font-size:27px;font-weight:700;color:#8C97AC}
+.st .dot{width:34px;height:34px;flex:none;border-radius:50%;border:3px solid #5B6474;display:grid;place-items:center;font-size:20px;color:transparent}
+.st.on{background:#fff;color:#10141B;border-color:#fff}
+.st.on .dot{background:#17795A;border-color:#17795A;color:#fff}
+.end{position:absolute;inset:0;z-index:5;background:#2A5BD7;display:none;flex-direction:column;justify-content:center;align-items:center;gap:40px;text-align:center;padding:80px}
+.end .brand{font-size:44px}.end .brand .mk{width:68px;height:68px;font-size:36px;border-radius:16px;background:#fff;color:#2A5BD7}.end .brand em{color:#fff;opacity:.85}
+.end h2{margin:0;font-size:112px;line-height:1.02;letter-spacing:-3px}
+.end p{margin:0;font-size:42px;line-height:1.35;opacity:.92}
+.end .u{padding:26px 50px;border-radius:999px;background:#fff;color:#1B3E9B;font-weight:800;font-size:44px}
+</style></head><body><div class="stage">
+<img class="photo" src="../photos/house-dusk.webp"><div class="veil"></div>
+<div class="brand"><span class="mk">M</span><span>My<em>TradeDeck</em></span></div>
+<div class="hook" id="hook">8 windows.<br><em>One clean quote.</em></div>
+<div class="es" id="es">8 ventanas. Una cotización clara.</div>
+<div class="doc" id="doc">
+ <div class="dh"><div><div class="t">QUOTE #1042</div><div class="n">Northpine Windows</div><div class="c">For: J. Navarro · Window replacement</div></div><span class="ex">EXAMPLE</span></div>
+ <div class="li" data-q="8" data-u="585"><div><div class="nm">Vinyl double-hung, Low-E glass</div><div class="q">0 × $585</div></div><b>$0</b></div>
+ <div class="li" data-q="8" data-u="195"><div><div class="nm">Remove old windows &amp; install</div><div class="q">0 × $195</div></div><b>$0</b></div>
+ <div class="li" data-q="8" data-u="70"><div><div class="nm">Exterior trim capping</div><div class="q">0 × $70</div></div><b>$0</b></div>
+ <div class="li" data-q="1" data-u="180"><div><div class="nm">Haul-away &amp; cleanup</div><div class="q">1 job</div></div><b>$0</b></div>
+ <div class="tot"><span>Total</span><b id="total">$0</b></div>
+</div>
+<div class="steps"><div class="st" id="s1"><span class="dot">✓</span>Sent</div><div class="st" id="s2"><span class="dot">✓</span>Accepted</div><div class="st" id="s3"><span class="dot">✓</span>Deposit paid</div></div>
+<div class="end" id="end"><div class="brand"><span class="mk">M</span><span>My<em>TradeDeck</em></span></div><h2>Every window. Every line.</h2><p>Describe the job, get the quote.<br>English &amp; Español · 3 quotes free</p><div class="u">mytradedeck.com</div></div>
+</div>
+<script>
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);const seg=(t,a,b)=>ease((t-a)/(b-a));
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const $=id=>document.getElementById(id);
+function fade(el,p,dy){el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dy}px)`}
+function setT(t){
+  fade($('hook'),seg(t,0,.6),40);fade($('es'),seg(t,.4,1),30);
+  fade($('doc'),seg(t,1.0,1.6),90);
+  let tot=0;
+  document.querySelectorAll('.li').forEach((li,i)=>{
+    const a=1.7+i*.85,p=seg(t,a,a+.3),k=Math.max(0,Math.min(1,(t-a-.1)/.65));
+    li.style.opacity=p;li.style.transform=`translateX(${(1-p)*-40}px)`;
+    const Q=+li.dataset.q,U=+li.dataset.u,q=Q>1?Math.round(k*Q):(k>0?1:0);
+    if(Q>1)li.querySelector('.q').textContent=`${q} × $${U}`;
+    const v=Q>1?q*U:k*U;tot+=v;li.querySelector('b').textContent=fmt(v);
+  });
+  $('total').textContent=fmt(tot);
+  const pulse=t>5.3&&t<5.7?1+.06*Math.sin((t-5.3)/.4*Math.PI):1;$('total').style.display='inline-block';$('total').style.transform=`scale(${pulse})`;
+  [['s1',6.0],['s2',6.8],['s3',7.6]].forEach(([id,a])=>{const e=$(id),on=t>=a;e.classList.toggle('on',on);const p=seg(t,a,a+.3);e.style.transform=`scale(${on?.92+.08*p:1})`});
+  const e=seg(t,8.7,9.2);$('end').style.opacity=e;$('end').style.display=e>0?'flex':'none';
+}
+setT(0);
+</script></body></html>
