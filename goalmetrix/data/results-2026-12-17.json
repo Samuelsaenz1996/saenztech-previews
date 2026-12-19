@@ -1,0 +1,167 @@
+{
+  "day": "2026-12-17",
+  "results": [
+    {
+      "id": "af-1636380",
+      "status": "finished",
+      "home": "Ajax",
+      "away": "Getafe",
+      "score": {
+        "home": 1,
+        "away": 2
+      },
+      "shots": {
+        "home": 13,
+        "away": 30
+      },
+      "shotsOnTarget": {
+        "home": 6,
+        "away": 9
+      },
+      "corners": {
+        "home": 2,
+        "away": 6
+      },
+      "fouls": {
+        "home": 9,
+        "away": 13
+      },
+      "cards": 6
+    },
+    {
+      "id": "af-1636384",
+      "status": "finished",
+      "home": "Atalanta",
+      "away": "Mjallby AIF",
+      "score": {
+        "home": 4,
+        "away": 0
+      },
+      "shots": {
+        "home": 25,
+        "away": 4
+      },
+      "shotsOnTarget": {
+        "home": 10,
+        "away": 1
+      },
+      "corners": {
+        "home": 8,
+        "away": 3
+      },
+      "fouls": {
+        "home": 11,
+        "away": 6
+      },
+      "cards": 2
+    },
+    {
+      "id": "af-1636436",
+      "status": "finished",
+      "home": "Kauno Žalgiris",
+      "away": "Freiburg",
+      "score": {
+        "home": 0,
+        "away": 3
+      },
+      "shots": {
+        "home": 6,
+        "away": 10
+      },
+      "shotsOnTarget": {
+        "home": 2,
+        "away": 3
+      },
+      "corners": {
+        "home": 2,
+        "away": 7
+      },
+      "fouls": {
+        "home": 10,
+        "away": 11
+      },
+      "cards": 2
+    },
+    {
+      "id": "af-1636455",
+      "status": "finished",
+      "home": "Monaco",
+      "away": "Lincoln Red Imps",
+      "score": {
+        "home": 6,
+        "away": 0
+      },
+      "shots": {
+        "home": 33,
+        "away": 5
+      },
+      "shotsOnTarget": {
+        "home": 15,
+        "away": 1
+      },
+      "corners": {
+        "home": 12,
+        "away": 2
+      },
+      "fouls": {
+        "home": 5,
+        "away": 11
+      },
+      "cards": 4
+    },
+    {
+      "id": "af-1636463",
+      "status": "finished",
+      "home": "Panathinaikos",
+      "away": "Brighton",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "shots": {
+        "home": 19,
+        "away": 19
+      },
+      "shotsOnTarget": {
+        "home": 4,
+        "away": 4
+      },
+      "corners": {
+        "home": 6,
+        "away": 6
+      },
+      "fouls": {
+        "home": 11,
+        "away": 21
+      },
+      "cards": 4
+    },
+    {
+      "id": "af-1636387",
+      "status": "finished",
+      "home": "Borac Banja Luka",
+      "away": "Riga",
+      "score": {
+        "home": 0,
+        "away": 6
+      },
+      "shots": {
+        "home": 9,
+        "away": 18
+      },
+      "shotsOnTarget": {
+        "home": 5,
+        "away": 9
+      },
+      "corners": {
+        "home": 2,
+        "away": 8
+      },
+      "fouls": {
+        "home": 18,
+        "away": 24
+      },
+      "cards": 4
+    }
+  ]
+}
