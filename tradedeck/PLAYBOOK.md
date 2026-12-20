@@ -31,6 +31,7 @@ Mon trade quote example · Tue Reel · Wed carousel (tips/scripts) · Thu pain-v
 
 ## Learnings
 (The daily task adds dated, data-backed bullets here on Sundays.)
+- 2026-12-20: Reach is still 0-5 per post after three weeks, too little to rank pillars. Only weak signal so far: Reels (12-01, 12-04, 12-08) got the highest reach in week 1-2. Keep the format mix; revisit when posts pass reach 20.
 
 ## Marketing strategy beyond posting (research Dec 2026)
 - **Referral loop = cheapest growth.** In construction tech, referrals cost about $150 per customer vs $600–1,200 from paid channels. Two-sided rewards (both people get something) get about 4x the participation of referrer-only rewards. Ask for the referral only AFTER the user has had a quote accepted. Post "Invite a contractor, you both get a free month" (only once the program exists in the app).

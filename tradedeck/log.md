@@ -23,6 +23,7 @@
 | 2026-12-17 | B (follow-up) | "Job's done. Not paid? Copy this text." Past-due invoice reminder side by side in EN + ES, invoice card with Pay by card, then paid (Example: final cleaning, Invoice #218, $1,240), solid blue layout | Single image + Story (story.py "NEW POST") |
 | 2026-12-18 | A (quote example, windows) | "8 windows. One clean quote." Window replacement quote builds line by line with qty tick-ups (Example: Northpine Windows, 8 vinyl double-hung Low-E, install, trim capping, haul-away, $6,980), Sent → Accepted → Deposit paid, dark house-dusk photo layout, ES subline | Reel 11 s (Story = same MP4) |
 | 2026-12-19 | G/E (Spanish, describe the job) | "Escríbelo como lo dices. Mándalo como profesional." Casual job description typed in Spanish (carpenter photo) becomes an itemized framing quote (Ejemplo: Carpintería Ramos, cuarto de sótano 12x16, $3,300, Enviada + Aceptada), light layout | Single image + Story (story.py "NUEVO") |
+| 2026-12-20 | I (poll) | "How do customers pay your deposit?" A cash or check / B bank transfer / C card from a link / D no deposit, light 2x2 card layout with faded paperwork photo, EN with ES subline; Story: Spanish invoice tip "Tu factura debe decir 3 cosas" (Ejemplo: Techos Villa, Factura #104, $2,150, vence + Pagar con tarjeta) | Single image + dedicated Story |
 ## Performance notes
 (The daily task updates this from Buffer metrics.)
 - 2026-12-03 check: too little data to rank (reach 0-3 per post). Best so far: 12-01 roofing Reel (reach 3, 1 like, avg watch 13.7 s, i.e. rewatched). 12-02 carousel reach 2, 12-03 ES image reach 1. No shares/saves yet.
@@ -31,3 +32,4 @@
 - 2026-12-14 check: still tiny data (reach 0-5). Top: 12-08 Ep. 2 Reel (reach 5, avg watch 3.0 s), 12-04 before/after Reel (reach 4, avg watch 5.5 s), 12-05 ES landscaping image (reach 4). Bottom: every feed post 12-09 to 12-14 shows reach 0. No likes/shares/saves.
 - 2026-12-15 check: still tiny data. Posts since 12-07: 12-08 Ep. 2 Reel leads (reach 5, avg watch 3.0 s), 12-07 pricing tip reach 1. Every feed post 12-09 to 12-15 shows reach 0; Stories get 0-2 views. No likes/shares/saves.
 - 2026-12-16 check: still tiny data. 12-16 scope-creep carousel reach 1; feed posts 12-10 to 12-15 reach 0 (12-11 Reel avg watch 1.7 s). Stories 0-2 views. No likes/shares/saves.
+- 2026-12-19 check: still tiny data. Posts 12-10 to 12-19: only the 12-16 carousel reached anyone (reach 1); every other feed post reach 0, Stories 0-2 views, 12-11 Reel avg watch 1.7 s. No likes/shares/saves.
