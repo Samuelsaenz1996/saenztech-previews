@@ -1,0 +1,140 @@
+{
+  "day": "2026-12-18",
+  "results": [
+    {
+      "id": "af-1550241",
+      "status": "finished",
+      "home": "Frosinone",
+      "away": "Lazio",
+      "score": {
+        "home": 2,
+        "away": 6
+      },
+      "shots": {
+        "home": 21,
+        "away": 17
+      },
+      "shotsOnTarget": {
+        "home": 8,
+        "away": 9
+      },
+      "corners": {
+        "home": 5,
+        "away": 4
+      },
+      "fouls": {
+        "home": 13,
+        "away": 10
+      },
+      "cards": 5
+    },
+    {
+      "id": "af-1550243",
+      "status": "finished",
+      "home": "Lecce",
+      "away": "Inter",
+      "score": {
+        "home": 1,
+        "away": 5
+      },
+      "shots": {
+        "home": 18,
+        "away": 8
+      },
+      "shotsOnTarget": {
+        "home": 8,
+        "away": 7
+      },
+      "corners": {
+        "home": 8,
+        "away": 1
+      },
+      "fouls": {
+        "home": 14,
+        "away": 8
+      },
+      "cards": 0
+    },
+    {
+      "id": "af-1575257",
+      "status": "finished",
+      "home": "Bayern München",
+      "away": "Werder Bremen",
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "shots": {
+        "home": 19,
+        "away": 7
+      },
+      "shotsOnTarget": {
+        "home": 9,
+        "away": 4
+      },
+      "corners": {
+        "home": 8,
+        "away": 1
+      },
+      "fouls": {
+        "home": 3,
+        "away": 4
+      },
+      "cards": 0
+    },
+    {
+      "id": "af-1657004",
+      "status": "finished",
+      "home": "Vancouver Whitecaps",
+      "away": "New England Revolution",
+      "score": {
+        "home": 1,
+        "away": 0
+      },
+      "shots": {
+        "home": 22,
+        "away": 5
+      },
+      "shotsOnTarget": {
+        "home": 10,
+        "away": 3
+      },
+      "corners": {
+        "home": 10,
+        "away": 3
+      },
+      "fouls": {
+        "home": 14,
+        "away": 5
+      },
+      "cards": 2
+    },
+    {
+      "id": "af-1552268",
+      "status": "finished",
+      "home": "Telstar",
+      "away": "Willem II",
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "shots": {
+        "home": 10,
+        "away": 15
+      },
+      "shotsOnTarget": {
+        "home": 2,
+        "away": 4
+      },
+      "corners": {
+        "home": 1,
+        "away": 2
+      },
+      "fouls": {
+        "home": 13,
+        "away": 15
+      },
+      "cards": 2
+    }
+  ]
+}
