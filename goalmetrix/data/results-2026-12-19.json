@@ -1,0 +1,167 @@
+{
+  "day": "2026-12-19",
+  "results": [
+    {
+      "id": "af-1557519",
+      "status": "finished",
+      "home": "Brentford",
+      "away": "Newcastle",
+      "score": {
+        "home": 1,
+        "away": 4
+      },
+      "shots": {
+        "home": 16,
+        "away": 19
+      },
+      "shotsOnTarget": {
+        "home": 3,
+        "away": 10
+      },
+      "corners": {
+        "home": 3,
+        "away": 8
+      },
+      "fouls": {
+        "home": 8,
+        "away": 7
+      },
+      "cards": 4
+    },
+    {
+      "id": "af-1557518",
+      "status": "finished",
+      "home": "Bournemouth",
+      "away": "Coventry",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "shots": {
+        "home": 22,
+        "away": 7
+      },
+      "shotsOnTarget": {
+        "home": 8,
+        "away": 3
+      },
+      "corners": {
+        "home": 14,
+        "away": 3
+      },
+      "fouls": {
+        "home": 8,
+        "away": 7
+      },
+      "cards": 2
+    },
+    {
+      "id": "af-1557522",
+      "status": "finished",
+      "home": "Leeds",
+      "away": "Fulham",
+      "score": {
+        "home": 3,
+        "away": 0
+      },
+      "shots": {
+        "home": 15,
+        "away": 5
+      },
+      "shotsOnTarget": {
+        "home": 7,
+        "away": 2
+      },
+      "corners": {
+        "home": 5,
+        "away": 1
+      },
+      "fouls": {
+        "home": 8,
+        "away": 11
+      },
+      "cards": 4
+    },
+    {
+      "id": "af-1557524",
+      "status": "finished",
+      "home": "Manchester City",
+      "away": "Hull City",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "shots": {
+        "home": 25,
+        "away": 6
+      },
+      "shotsOnTarget": {
+        "home": 5,
+        "away": 4
+      },
+      "corners": {
+        "home": 5,
+        "away": 4
+      },
+      "fouls": {
+        "home": 11,
+        "away": 8
+      },
+      "cards": 5
+    },
+    {
+      "id": "af-1557523",
+      "status": "finished",
+      "home": "Liverpool",
+      "away": "Tottenham",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "shots": {
+        "home": 21,
+        "away": 18
+      },
+      "shotsOnTarget": {
+        "home": 7,
+        "away": 7
+      },
+      "corners": {
+        "home": 7,
+        "away": 5
+      },
+      "fouls": {
+        "home": 13,
+        "away": 13
+      },
+      "cards": 7
+    },
+    {
+      "id": "af-1570501",
+      "status": "finished",
+      "home": "Sevilla",
+      "away": "Racing Santander",
+      "score": {
+        "home": 4,
+        "away": 0
+      },
+      "shots": {
+        "home": 23,
+        "away": 11
+      },
+      "shotsOnTarget": {
+        "home": 10,
+        "away": 3
+      },
+      "corners": {
+        "home": 6,
+        "away": 2
+      },
+      "fouls": {
+        "home": 19,
+        "away": 7
+      },
+      "cards": 5
+    }
+  ]
+}
