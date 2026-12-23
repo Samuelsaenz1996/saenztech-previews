@@ -1,0 +1,38 @@
+/* Shared styles for the 2026-12-23 carousel "Cotizaciones sin respuesta" (ES follow-up scripts, year-end) */
+.post{padding:80px;gap:34px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.count{font-weight:700;font-size:26px;color:var(--soft);letter-spacing:2px}
+.post.dark{background:linear-gradient(170deg,#10141B 0%,#16283A 100%);color:#fff}
+.dark .brand em,.post.dark h1 em{color:#8FB0FF}.dark .count,.post.dark .sub{color:#B9C1CE}.post.dark h1{color:#fff}
+.dark .eyebrow{color:#E9C46A}
+h1{font-size:90px;letter-spacing:-3.5px;line-height:1.02}
+.hd{display:flex;flex-direction:column;gap:20px}
+.eyebrow{font-size:25px}
+.sub{font-size:34px;line-height:1.38}
+.ex{display:inline-block;font-size:20px;font-weight:700;letter-spacing:2px;color:#10141B;background:#E9C46A;padding:8px 16px;border-radius:999px}
+.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:26px;font-weight:600;color:var(--soft)}
+.dark .foot{color:#B9C1CE}
+.next{color:var(--accent);font-weight:700;font-size:30px}.dark .next{color:#8FB0FF}
+.card{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:32px;box-shadow:0 30px 70px rgba(16,20,27,.14)}
+/* text thread */
+.thread{padding:34px 36px 36px;display:flex;flex-direction:column;gap:18px}
+.th{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.th b{font-size:28px;display:block}.th small{font-size:22px;color:var(--soft);display:block;margin-top:4px}
+.av{width:62px;height:62px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:26px;flex:0 0 62px}
+.who{display:flex;gap:18px;align-items:center}
+.b{max-width:90%;padding:24px 28px;border-radius:30px;font-size:33px;line-height:1.38}
+.me{align-self:flex-end;background:#2A5BD7;color:#fff;border-bottom-right-radius:8px}
+.meta{align-self:flex-end;font-size:21px;color:#8A93A3;font-weight:500}
+.why{display:flex;gap:20px;align-items:flex-start;font-size:30px;line-height:1.36;font-weight:500}
+.why i{font-style:normal;flex:0 0 52px;height:52px;border-radius:14px;background:var(--gold);color:#fff;display:grid;place-items:center;font-weight:700;font-size:28px;margin-top:2px}
+.why b{font-weight:700}
+.mono{font-family:Mono,monospace}
+/* sizing pass */
+h1{font-size:108px;letter-spacing:-4px}
+.thread{padding:40px 42px 42px;gap:22px}
+.b{font-size:40px;padding:30px 34px;max-width:94%}
+.th b{font-size:32px}.th small{font-size:24px}
+.meta{font-size:24px}
+.why{font-size:35px}
+.why i{flex-basis:58px;height:58px}
+.hd{gap:24px}
