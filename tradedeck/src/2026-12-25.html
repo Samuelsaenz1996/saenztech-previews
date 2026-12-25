@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<style>
+html,body{width:1080px;height:1920px}
+.stage{position:relative;width:1080px;height:1920px;background:#F6F7F9;overflow:hidden;color:#10141B;padding:110px 80px 0;display:flex;flex-direction:column;gap:28px}
+.photo{position:absolute;left:0;bottom:0;width:100%;height:520px;object-fit:cover;z-index:0;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 40%);mask-image:linear-gradient(180deg,transparent 0%,#000 40%);object-position:50% 18%}
+.stage>*:not(.photo):not(.end){position:relative;z-index:1}
+.hook{font-weight:700;font-size:100px;line-height:1.02;letter-spacing:-3px;margin-top:8px}.hook em{font-style:normal;color:#2A5BD7}
+.es{font-size:36px;color:#5B6474;font-weight:500;margin-top:-4px}
+.doc{background:#fff;border:1px solid #E2E6EC;border-radius:28px;padding:34px 40px 30px;box-shadow:0 40px 90px rgba(16,20,27,.16);margin-top:10px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.tg{display:flex;background:#EEF1F5;border-radius:999px;padding:6px;position:relative;font-weight:700;font-size:26px}
+.tg span{position:relative;z-index:1;width:96px;text-align:center;padding:12px 0;color:#5B6474}
+.tg .knob{position:absolute;top:6px;left:6px;width:96px;height:calc(100% - 12px);border-radius:999px;background:#2A5BD7;z-index:0}
+.ex{padding:8px 16px;border-radius:999px;background:#FBF3DF;color:#7A5D12;font-weight:700;font-size:20px;letter-spacing:1.5px}
+.dh{padding-bottom:22px;border-bottom:2px solid #10141B}
+.dh .t{font-size:24px;font-weight:700;letter-spacing:2px;color:#5B6474}
+.dh .n{font-size:38px;font-weight:700;margin-top:6px;letter-spacing:-.5px}
+.dh .c{font-size:25px;color:#5B6474;margin-top:6px}
+.li{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 0;border-bottom:1px solid #E2E6EC}
+.li .nm{font-size:30px;font-weight:600;line-height:1.2}
+.li .q{font-family:Mono;font-size:23px;color:#5B6474;margin-top:6px}
+.li b{font-family:Mono;font-size:33px;font-weight:500;flex:none}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:22px}
+.tot span{font-size:30px;font-weight:700}
+.tot b{font-family:Mono;font-size:68px;font-weight:500;color:#2A5BD7}
+.f{display:block;transform-origin:50% 50%}
+.status{display:flex;gap:16px}
+.st{display:flex;align-items:center;gap:14px;padding:22px 28px;border-radius:20px;background:#fff;border:2px solid #E2E6EC;font-size:28px;font-weight:700;color:#8C97AC}
+.st .dot{width:34px;height:34px;flex:none;border-radius:50%;border:3px solid #C3CAD6;display:grid;place-items:center;font-size:20px;color:transparent}
+.st.on{background:#10141B;color:#fff;border-color:#10141B}
+.st.on .dot{background:#17795A;border-color:#17795A;color:#fff}
+.end{position:absolute;inset:0;z-index:5;background:#2A5BD7;color:#fff;display:none;flex-direction:column;justify-content:center;align-items:center;gap:40px;text-align:center;padding:80px}
+.end .brand{font-size:44px;color:#fff}.end .brand .mk{width:68px;height:68px;font-size:36px;border-radius:16px;background:#fff;color:#2A5BD7}.end .brand em{color:#fff;opacity:.85}
+.end h2{margin:0;font-size:104px;line-height:1.03;letter-spacing:-3px}
+.end h3{margin:-14px 0 0;font-size:48px;font-weight:600;opacity:.85;letter-spacing:-1px}
+.end p{margin:0;font-size:40px;line-height:1.35;opacity:.92}
+.end .u{padding:26px 50px;border-radius:999px;background:#fff;color:#1B3E9B;font-weight:800;font-size:44px}
+</style></head><body><div class="stage">
+<img class="photo" src="../photos/roofer.webp">
+<div class="brand"><span class="mk">M</span><span>My<em>TradeDeck</em></span></div>
+<div class="hook" id="hook">One quote.<br><em>Two languages.</em></div>
+<div class="es" id="es">Una cotización. Dos idiomas.</div>
+<div class="doc" id="doc">
+ <div class="top"><div class="tg" id="tg"><div class="knob" id="knob"></div><span id="ten">EN</span><span id="tes">ES</span></div><span class="ex f" data-en="EXAMPLE" data-es="EJEMPLO">EXAMPLE</span></div>
+ <div class="dh"><div class="t f" data-en="QUOTE #2087" data-es="COTIZACIÓN #2087">QUOTE #2087</div><div class="n">Cresta Gutters</div><div class="c f" data-en="For: L. Ortega · Gutter replacement" data-es="Para: L. Ortega · Cambio de canaletas">For: L. Ortega · Gutter replacement</div></div>
+ <div class="li" data-v="1680"><div><div class="nm f" data-en="6&quot; seamless aluminum gutters" data-es="Canaletas de aluminio sin costura 6&quot;">6" seamless aluminum gutters</div><div class="q f" data-en="140 ft × $12" data-es="140 pies × $12">140 ft × $12</div></div><b>$0</b></div>
+ <div class="li" data-v="570"><div><div class="nm f" data-en="Downspouts, 3×4 in" data-es="Bajantes, 3×4 pulg.">Downspouts, 3×4 in</div><div class="q f" data-en="6 × $95" data-es="6 × $95">6 × $95</div></div><b>$0</b></div>
+ <div class="li" data-v="980"><div><div class="nm f" data-en="Gutter guards" data-es="Protectores de canaleta">Gutter guards</div><div class="q f" data-en="140 ft × $7" data-es="140 pies × $7">140 ft × $7</div></div><b>$0</b></div>
+ <div class="li" data-v="350"><div><div class="nm f" data-en="Remove &amp; haul away old gutters" data-es="Retiro y desecho de canaletas viejas">Remove &amp; haul away old gutters</div><div class="q f" data-en="1 job" data-es="1 trabajo">1 job</div></div><b>$0</b></div>
+ <div class="tot"><span class="f" data-en="Total" data-es="Total">Total</span><b id="total">$0</b></div>
+</div>
+<div class="status"><div class="st" id="s1"><span class="dot">✓</span><span class="f" id="s1t">Enviada</span></div><div class="st" id="s2"><span class="dot">✓</span><span class="f" id="s2t">Aceptada</span></div></div>
+<div class="end" id="end"><div class="brand"><span class="mk">M</span><span>My<em>TradeDeck</em></span></div><h2>Quote in English.<br>Send in Spanish.</h2><h3>Cotiza en inglés. Envía en español.</h3><p>3 quotes free · 3 cotizaciones gratis</p><div class="u">mytradedeck.com</div></div>
+</div>
+<script>
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);const seg=(t,a,b)=>ease((t-a)/(b-a));
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const $=id=>document.getElementById(id);
+function fade(el,p,dy){el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dy}px)`}
+const FL=[...document.querySelectorAll('#doc .f')];
+function setT(t){
+  fade($('hook'),seg(t,0,.6),40);fade($('es'),seg(t,.4,1),30);
+  fade($('doc'),seg(t,.9,1.5),90);
+  let tot=0;
+  document.querySelectorAll('.li').forEach((li,i)=>{const a=1.5+i*.35,p=seg(t,a,a+.4);li.style.opacity=p;const v=+li.dataset.v*p;tot+=v;li.querySelector('b').textContent=fmt(v)});
+  $('total').textContent=fmt(tot);
+  // toggle EN -> ES
+  const k=seg(t,3.6,4.0);$('knob').style.transform=`translateX(${k*96}px)`;
+  $('ten').style.color=k<.5?'#fff':'#5B6474';$('tes').style.color=k<.5?'#5B6474':'#fff';
+  // flip each text, top to bottom
+  FL.forEach((el,i)=>{const a=4.0+i*.12,p=Math.max(0,Math.min(1,(t-a)/.3));
+    el.textContent=p<.5?el.dataset.en:el.dataset.es;el.style.transform=`scaleY(${Math.abs(1-2*p)})`;
+    el.style.color=p>0&&p<1?'#2A5BD7':''});
+  fade(document.querySelector('.status'),seg(t,6.1,6.5),30);
+  [['s1',6.6],['s2',7.5]].forEach(([id,a])=>{const e=$(id),on=t>=a;e.classList.toggle('on',on);const p=seg(t,a,a+.3);e.style.transform=`scale(${on?.92+.08*p:1})`});
+  const e=seg(t,8.9,9.4);$('end').style.opacity=e;$('end').style.display=e>0?'flex':'none';
+}
+setT(0);
+</script></body></html>
