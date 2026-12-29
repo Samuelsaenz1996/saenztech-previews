@@ -61,6 +61,6 @@ Characters must look identical every time: same colors, hat and accessory.
 - [x] Speech-bubble typing ("…") before a text appears (TradeDeck Ep. 2, 2026-12-08)
 - [x] Backgrounds per trade or setting (a roof with ladder, a kitchen, a taco truck, a stadium at night) (TradeDeck Ep. 3, 2026-12-15: tiled bathroom with tub and shower)
 - [x] A "Previously on…" 1-second cold open showing the last episode's gag (TradeDeck Ep. 4, 2026-12-22: dark scanline open with "el bathroom-o" and Mike's hat flying)
-- [ ] A seamless loop: the last frame matches the first
+- [x] A seamless loop: the last frame matches the first (TradeDeck Ep. 5, 2026-12-29: end card fades back into the exact t=0 frame)
 - [ ] Sound-ready: an optional SFX track (whistle, cash, crowd) mixed with ffmpeg. The video must still work muted
 - [ ] A season scoreboard and episode counter as a lower-third

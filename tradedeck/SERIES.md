@@ -35,3 +35,4 @@ Ep 1 Napkin quote (DONE) → Ep 2 Ghosted (DONE; Mike never follows up; Rosa's f
 | 2 | 2026-12-08 | Ghosted (siding) | src/2026-12-08.html | |
 | 3 | 2026-12-15 | En español (bathroom remodel, fully Spanish) | src/2026-12-15.html | |
 | 4 | 2026-12-22 | The magnifying glass (interior painting, EN) | src/2026-12-22.html | |
+| 5 | 2026-12-29 | Change order (fence staining add-on, EN) | src/2026-12-29.html | |
