@@ -1,0 +1,91 @@
+{
+  "day": "2026-12-27",
+  "results": [
+    {
+      "id": "af-1557528",
+      "status": "finished",
+      "home": "Coventry",
+      "away": "Chelsea",
+      "score": {
+        "home": 1,
+        "away": 3
+      },
+      "shots": {
+        "home": 11,
+        "away": 13
+      },
+      "shotsOnTarget": {
+        "home": 4,
+        "away": 4
+      },
+      "corners": {
+        "home": 5,
+        "away": 1
+      },
+      "fouls": {
+        "home": 15,
+        "away": 11
+      },
+      "cards": 5
+    },
+    {
+      "id": "af-1557534",
+      "status": "finished",
+      "home": "Manchester United",
+      "away": "Nottingham Forest",
+      "score": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": "af-1557529",
+      "status": "finished",
+      "home": "Crystal Palace",
+      "away": "Arsenal",
+      "score": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": "af-1575588",
+      "status": "finished",
+      "home": "Santa Clara",
+      "away": "Estrela",
+      "score": {
+        "home": 4,
+        "away": 0
+      },
+      "shots": {
+        "home": 13,
+        "away": 6
+      },
+      "shotsOnTarget": {
+        "home": 7,
+        "away": 0
+      },
+      "corners": {
+        "home": 6,
+        "away": 2
+      },
+      "fouls": {
+        "home": 15,
+        "away": 10
+      },
+      "cards": 5
+    },
+    {
+      "id": "af-1575587",
+      "status": "scheduled",
+      "home": "Moreirense",
+      "away": "Academico Viseu"
+    },
+    {
+      "id": "af-1575589",
+      "status": "scheduled",
+      "home": "Vitória",
+      "away": "Rio Ave"
+    }
+  ]
+}
