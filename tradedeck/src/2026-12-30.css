@@ -1,0 +1,17 @@
+/* 2026-12-30 carousel: Spanish siding quote example, line by line */
+.post{padding:80px;gap:34px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.count{font-weight:700;font-size:26px;color:var(--soft);letter-spacing:2px}
+.post.dark{background:linear-gradient(170deg,#10141B 0%,#16283A 100%);color:#fff}
+.dark .brand em,.post.dark h1 em{color:#8FB0FF}.dark .count,.post.dark .sub{color:#C3CAD6}.post.dark h1{color:#fff}
+.dark .eyebrow{color:#E9C46A}
+h1{font-size:96px;letter-spacing:-3.5px;line-height:1.02}
+.hd{display:flex;flex-direction:column;gap:22px}
+.eyebrow{font-size:25px}
+.sub{font-size:34px;line-height:1.38}
+.ex{display:inline-block;font-size:20px;font-weight:800;letter-spacing:2px;color:#10141B;background:#E9C46A;padding:9px 18px;border-radius:999px}
+.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:26px;font-weight:600;color:var(--soft)}
+.dark .foot{color:#C3CAD6}
+.next{color:var(--accent);font-weight:700;font-size:30px}.dark .next{color:#8FB0FF}
+.card{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:30px;box-shadow:0 30px 70px rgba(16,20,27,.14)}
+.mono{font-family:Mono,monospace}
