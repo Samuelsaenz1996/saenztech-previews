@@ -1,0 +1,86 @@
+{
+  "day": "2026-12-28",
+  "results": [
+    {
+      "id": "af-1575586",
+      "status": "finished",
+      "home": "Maritimo",
+      "away": "Braga",
+      "score": {
+        "home": 0,
+        "away": 2
+      },
+      "shots": {
+        "home": 17,
+        "away": 18
+      },
+      "shotsOnTarget": {
+        "home": 4,
+        "away": 5
+      },
+      "corners": {
+        "home": 4,
+        "away": 3
+      },
+      "fouls": {
+        "home": 13,
+        "away": 12
+      },
+      "cards": 5
+    },
+    {
+      "id": "af-1575585",
+      "status": "finished",
+      "home": "GIL Vicente",
+      "away": "Arouca",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "shots": {
+        "home": 14,
+        "away": 16
+      },
+      "shotsOnTarget": {
+        "home": 3,
+        "away": 5
+      },
+      "corners": {
+        "home": 8,
+        "away": 4
+      },
+      "fouls": {
+        "home": 13,
+        "away": 15
+      },
+      "cards": 4
+    },
+    {
+      "id": "af-1575584",
+      "status": "finished",
+      "home": "Porto",
+      "away": "Nacional",
+      "score": {
+        "home": 3,
+        "away": 1
+      },
+      "shots": {
+        "home": 13,
+        "away": 7
+      },
+      "shotsOnTarget": {
+        "home": 4,
+        "away": 2
+      },
+      "corners": {
+        "home": 8,
+        "away": 2
+      },
+      "fouls": {
+        "home": 8,
+        "away": 7
+      },
+      "cards": 1
+    }
+  ]
+}
