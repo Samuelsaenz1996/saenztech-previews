@@ -1,0 +1,41 @@
+{
+  "day": "2026-12-30",
+  "results": [
+    {
+      "id": "af-1557538",
+      "status": "scheduled",
+      "home": "Coventry",
+      "away": "Brentford"
+    },
+    {
+      "id": "af-1557539",
+      "status": "scheduled",
+      "home": "Crystal Palace",
+      "away": "Bournemouth"
+    },
+    {
+      "id": "af-1557541",
+      "status": "scheduled",
+      "home": "Fulham",
+      "away": "Arsenal"
+    },
+    {
+      "id": "af-1557544",
+      "status": "scheduled",
+      "home": "Manchester United",
+      "away": "Sunderland"
+    },
+    {
+      "id": "af-1557545",
+      "status": "scheduled",
+      "home": "Newcastle",
+      "away": "Nottingham Forest"
+    },
+    {
+      "id": "af-1557537",
+      "status": "scheduled",
+      "home": "Aston Villa",
+      "away": "Liverpool"
+    }
+  ]
+}
