@@ -1,0 +1,109 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<style>
+html,body{width:1080px;height:1920px}
+.stage{position:relative;width:1080px;height:1920px;background:linear-gradient(180deg,#10141B 0%,#18202E 100%);overflow:hidden;color:#fff;padding:110px 80px 0;display:flex;flex-direction:column;gap:26px}
+.photo{position:absolute;left:0;bottom:0;width:100%;height:560px;object-fit:cover;z-index:0;opacity:.6;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%);mask-image:linear-gradient(180deg,transparent 0%,#000 55%)}
+.stage>*:not(.photo):not(.end){position:relative;z-index:1}
+.brand{color:#fff}.brand .mk{background:#fff;color:#10141B}.brand em{color:#7FA3FF}
+.hook{font-weight:700;font-size:96px;line-height:1.02;letter-spacing:-3px;margin-top:6px}.hook em{font-style:normal;color:#7FA3FF}
+.es{font-size:36px;color:#AEB7C7;font-weight:500;margin-top:-2px}
+.swap{position:relative;height:960px;margin-top:14px}
+.card{position:absolute;inset:0;border-radius:28px;overflow:hidden}
+/* BEFORE: notes on paper */
+.paper{background:#F4EFE7;color:#4A4438;padding:46px 50px;background-image:repeating-linear-gradient(180deg,transparent 0 71px,#D9CFBE 71px 73px);background-position:0 30px;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.paper .pl{font-size:42px;line-height:73px;font-weight:500;font-style:italic;letter-spacing:-.5px;white-space:nowrap}
+.paper .pl s{color:#9A8F7A}
+.paper .q{color:#B0412F;font-weight:700}
+.paper .circle{display:inline-block;border:4px solid #B0412F;border-radius:50%;padding:0 18px;line-height:60px;transform:rotate(-3deg)}
+.chip{position:absolute;top:30px;right:34px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:24px;letter-spacing:2px;z-index:3}
+.chip.b{background:#B0412F;color:#fff}
+.chip.a{background:#17795A;color:#fff}
+.stamp{position:absolute;right:46px;bottom:60px;font-weight:800;font-size:46px;letter-spacing:3px;color:#B0412F;border:6px solid #B0412F;border-radius:14px;padding:10px 24px;transform:rotate(-8deg)}
+/* AFTER: quote doc */
+.doc{background:#fff;color:#10141B;padding:40px 44px 34px;display:flex;flex-direction:column}
+.ex{align-self:flex-start;padding:8px 16px;border-radius:999px;background:#FBF3DF;color:#7A5D12;font-weight:700;font-size:20px;letter-spacing:1.5px;margin-bottom:18px}
+.dh{padding-bottom:20px;border-bottom:2px solid #10141B}
+.dh .t{font-size:24px;font-weight:700;letter-spacing:2px;color:#5B6474}
+.dh .n{font-size:40px;font-weight:700;margin-top:6px;letter-spacing:-.5px}
+.dh .c{font-size:26px;color:#5B6474;margin-top:6px}
+.li{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:18px 0;border-bottom:1px solid #E2E6EC}
+.li .nm{font-size:30px;font-weight:600;line-height:1.2}
+.li .qq{font-family:Mono;font-size:23px;color:#5B6474;margin-top:5px}
+.li b{font-family:Mono;font-size:32px;font-weight:500;flex:none}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:20px}
+.tot span{font-size:30px;font-weight:700}
+.tot b{font-family:Mono;font-size:66px;font-weight:500;color:#2A5BD7}
+.bar{position:absolute;top:-20px;bottom:-20px;width:14px;border-radius:7px;background:#7FA3FF;box-shadow:0 0 40px #7FA3FF;z-index:4}
+.status{display:flex;gap:16px;margin-top:10px}
+.st{display:flex;align-items:center;gap:14px;padding:22px 28px;border-radius:20px;background:#1E2636;border:2px solid #2C3648;font-size:30px;font-weight:700;color:#8C97AC}
+.st .dot{width:36px;height:36px;flex:none;border-radius:50%;border:3px solid #4A5568;display:grid;place-items:center;font-size:20px;color:transparent}
+.st.on{background:#fff;color:#10141B;border-color:#fff}
+.st.on .dot{background:#17795A;border-color:#17795A;color:#fff}
+.end{position:absolute;inset:0;z-index:5;background:#2A5BD7;color:#fff;display:none;flex-direction:column;justify-content:center;align-items:center;gap:40px;text-align:center;padding:80px}
+.end .brand{font-size:44px;color:#fff}.end .brand .mk{width:68px;height:68px;font-size:36px;border-radius:16px;background:#fff;color:#2A5BD7}.end .brand em{color:#fff;opacity:.85}
+.end h2{margin:0;font-size:108px;line-height:1.03;letter-spacing:-3px}
+.end h3{margin:-14px 0 0;font-size:48px;font-weight:600;opacity:.85;letter-spacing:-1px}
+.end p{margin:0;font-size:40px;line-height:1.35;opacity:.92}
+.end .u{padding:26px 50px;border-radius:999px;background:#fff;color:#1B3E9B;font-weight:800;font-size:44px}
+</style></head><body><div class="stage">
+<img class="photo" src="../photos/landscaping.webp">
+<div class="brand"><span class="mk">M</span><span>My<em>TradeDeck</em></span></div>
+<div class="hook" id="hook">New year.<br><em>Retire the napkin.</em></div>
+<div class="es" id="es">Año nuevo. Adiós a la servilleta.</div>
+<div class="swap" id="swap">
+ <div class="card paper" id="before">
+  <div class="chip b">2026</div>
+  <div class="pl">backyard - hollis</div>
+  <div class="pl">rip out grass + level</div>
+  <div class="pl">sod <span class="q">?? ft</span></div>
+  <div class="pl">pavers <s>2500</s> like 3k+</div>
+  <div class="pl">plants / mulch / beds</div>
+  <div class="pl">drip?? <span class="q">ask</span></div>
+  <div class="pl">total <span class="circle">~7500??</span></div>
+  <div class="pl">cash ok</div>
+  <div class="pl" style="color:#9A8F7A">text him tonight</div>
+  <div class="stamp" id="stamp">NO ANSWER</div>
+ </div>
+ <div class="card doc" id="after">
+  <div class="chip a">2027</div>
+  <div class="ex">EXAMPLE</div>
+  <div class="dh"><div class="t">QUOTE #3014</div><div class="n">Verde Vista Landscaping</div><div class="c">For: J. Hollis · Backyard refresh</div></div>
+  <div class="li" data-v="1000"><div><div class="nm">Remove old lawn &amp; grade</div><div class="qq">800 ft² × $1.25</div></div><b>$0</b></div>
+  <div class="li" data-v="1280"><div><div class="nm">New sod, installed</div><div class="qq">800 ft² × $1.60</div></div><b>$0</b></div>
+  <div class="li" data-v="3696"><div><div class="nm">Paver patio, 12 × 14 ft</div><div class="qq">168 ft² × $22</div></div><b>$0</b></div>
+  <div class="li" data-v="1140"><div><div class="nm">Plants &amp; mulch beds</div><div class="qq">3 beds</div></div><b>$0</b></div>
+  <div class="li" data-v="850"><div><div class="nm">Drip irrigation for beds</div><div class="qq">1 zone</div></div><b>$0</b></div>
+  <div class="tot"><span>Total</span><b id="total">$0</b></div>
+ </div>
+ <div class="bar" id="bar"></div>
+</div>
+<div class="status" id="status"><div class="st" id="s1"><span class="dot">✓</span><span>Sent</span></div><div class="st" id="s2"><span class="dot">✓</span><span>Accepted</span></div></div>
+<div class="end" id="end"><div class="brand"><span class="mk">M</span><span>My<em>TradeDeck</em></span></div><h2>New year.<br>Clean quotes.</h2><h3>Año nuevo. Cotizaciones claras.</h3><p>3 quotes free · 3 cotizaciones gratis</p><div class="u">mytradedeck.com</div></div>
+</div>
+<script>
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);const seg=(t,a,b)=>ease((t-a)/(b-a));
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const $=id=>document.getElementById(id);
+function fade(el,p,dy){el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dy}px)`}
+const W=920;
+function setT(t){
+  fade($('hook'),seg(t,0,.5),40);fade($('es'),seg(t,.3,.9),30);
+  // paper appears line by line
+  const bf=seg(t,.6,1.1);$('before').style.opacity=bf;$('before').style.transform=`translateY(${(1-bf)*80}px) rotate(${-1.5*bf}deg)`;
+  document.querySelectorAll('#before .pl').forEach((l,i)=>{l.style.opacity=seg(t,.9+i*.18,1.2+i*.18)});
+  const sp=seg(t,2.9,3.15);$('stamp').style.opacity=sp;$('stamp').style.transform=`rotate(-8deg) scale(${1.8-.8*sp})`;
+  // wipe
+  const w=Math.max(0,Math.min(1,(t-3.8)/.9));const we=w<.5?2*w*w:1-Math.pow(-2*w+2,2)/2;
+  $('after').style.clipPath=`inset(0 ${(1-we)*100}% 0 0 round 28px)`;
+  $('after').style.visibility=w>0?'visible':'hidden';
+  $('bar').style.left=(we*W-7)+'px';if(w>=1)$('before').style.opacity=0;$('bar').style.opacity=w>0&&w<1?1:0;
+  // line items
+  let tot=0;
+  document.querySelectorAll('#after .li').forEach((li,i)=>{const a=4.7+i*.35,p=seg(t,a,a+.4);li.style.opacity=.15+.85*p;const v=+li.dataset.v*p;tot+=v;li.querySelector('b').textContent=fmt(v)});
+  $('total').textContent=fmt(tot);
+  fade($('status'),seg(t,6.8,7.2),30);
+  [['s1',7.2],['s2',8.0]].forEach(([id,a])=>{const e=$(id),on=t>=a;e.classList.toggle('on',on);const p=seg(t,a,a+.3);e.style.transform=`scale(${on?.92+.08*p:1})`});
+  const e=seg(t,9.0,9.5);$('end').style.opacity=e;$('end').style.display=e>0?'flex':'none';
+}
+setT(0);
+</script></body></html>
